@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <title>BENSON v4.7 // OBSIDIAN CEPHALOPOD TERMINAL</title>
+  <title>BENSON v4.8 // CLOAKING CEPHALOPOD TERMINAL</title>
   <style>
     * { box-sizing: border-box; image-rendering: pixelated; }
     html { overflow-y: scroll; }
@@ -48,14 +48,24 @@
       display: block;
     }
     #yinYang {
-      width: 40px;
-      height: 40px;
-      opacity: 0.5;
+      width: 42px;
+      height: 42px;
+      opacity: 0.72;
+      cursor: pointer;
       animation: spin 16s linear infinite;
+      transition: transform 0.2s ease, filter 0.3s ease;
+    }
+    #yinYang:hover {
+      opacity: 1;
+      filter: drop-shadow(0 0 9px #38bdf8);
     }
     #yinYang.ai-live {
       opacity: 1;
       filter: drop-shadow(0 0 7px #2ee673);
+    }
+    #yinYang.yy-burst {
+      animation: spin 0.45s linear infinite;
+      filter: drop-shadow(0 0 16px #f59e0b) drop-shadow(0 0 10px #2ee673);
     }
     @keyframes spin {
       from { transform: rotate(0deg); }
@@ -151,6 +161,8 @@
     #btnMusic { min-width: 205px; }
     #btnVoice { min-width: 142px; }
     #btnLogic { min-width: 116px; }
+    #btnOctoToggle { min-width: 148px; }
+    #btnOctoWander { min-width: 168px; }
     button.active, button.adv-on {
       background: #042f24;
       border-color: #2ee673;
@@ -171,7 +183,7 @@
       border-color: #f59e0b;
       color: #fde68a;
     }
-    button.gw-on {
+    button.gw-on, button.octo-on {
       background: #062836;
       border-color: #22d3ee;
       color: #a5f3fc;
@@ -483,17 +495,32 @@
       text-align: center;
       cursor: pointer;
       user-select: none;
-      width: 140px;
+      width: 150px;
+      transition: opacity 0.9s ease-in-out;
+    }
+    #octoDock.cloaked {
+      opacity: 0.08;
+      filter: blur(1px) drop-shadow(0 0 8px #38bdf8);
     }
     #octoSvg {
-      width: 110px;
-      height: 82px;
-      animation: octoFloat 2.8s ease-in-out infinite alternate;
+      width: 120px;
+      height: 92px;
+      overflow: visible;
+      animation: octoFloat 2.6s ease-in-out infinite alternate;
       filter: drop-shadow(0 0 5px #38bdf8);
     }
     @keyframes octoFloat {
-      0% { transform: translate(-6px, 0px) rotate(-4deg); }
-      100% { transform: translate(6px, -5px) rotate(4deg); }
+      0% { transform: translate(-7px, 0px) rotate(-5deg); }
+      100% { transform: translate(7px, -6px) rotate(5deg); }
+    }
+    .octo-arm {
+      transform-origin: 72px 56px;
+      animation: armWiggle 0.95s ease-in-out infinite alternate;
+    }
+    .octo-arm:nth-child(odd) { animation-duration: 0.72s; animation-direction: alternate-reverse; }
+    @keyframes armWiggle {
+      0% { transform: rotate(-9deg) skewX(-4deg); }
+      100% { transform: rotate(9deg) skewX(4deg); }
     }
     #octoBubble {
       display: none;
@@ -510,7 +537,7 @@
     .ink-px {
       fill: #020408;
       stroke: #22d3ee;
-      stroke-width: 1.6;
+      stroke-width: 1.8;
       opacity: 0;
     }
     .ink-px.puff {
@@ -518,8 +545,11 @@
     }
     @keyframes inkCloud {
       0% { opacity: 1; transform: translate(0, 0) scale(1); }
-      40% { opacity: 0.95; transform: translate(-14px, -16px) scale(1.7); }
-      100% { opacity: 0; transform: translate(-28px, -34px) scale(2.4); }
+      45% { opacity: 0.95; transform: translate(-16px, -18px) scale(1.8); }
+      100% { opacity: 0; transform: translate(-32px, -38px) scale(2.6); }
+    }
+    .octo-part {
+      transition: transform 1.4s cubic-bezier(0.2, 0.8, 0.3, 1), opacity 1.4s ease-out;
     }
   </style>
   <script>
@@ -540,10 +570,10 @@
   <div class="topbar">
     <div class="brand">
       <div>
-        <h1>BENSON // v4.7</h1>
-        <span class="sub-tag">OBSIDIAN CEPHALOPOD TERMINAL</span>
+        <h1>BENSON // v4.8</h1>
+        <span class="sub-tag">CLOAKING CEPHALOPOD TERMINAL</span>
       </div>
-      <svg id="yinYang" viewBox="0 0 100 100" title="Balance">
+      <svg id="yinYang" viewBox="0 0 100 100" title="Click for Frequency Roulette">
         <circle cx="50" cy="50" r="47" fill="#2ee673"
           stroke="#38bdf8" stroke-width="3" />
         <path d="M50,2 A47,47 0 0,1 50,98 A23.5,23.5 0 0,1 50,50
@@ -577,10 +607,12 @@
           <option value="1.5">1.5 Hz (Focus 21 / Bridge State)</option>
           <option value="2.5">2.5 Hz (Focus 15 / No-Time)</option>
           <option value="4">4.0 Hz (Focus 12 / Expanded)</option>
+          <option value="7">7.0 Hz (Theta / Fringe Reference)</option>
           <option value="7.5" selected>7.5 Hz (Focus 10 / Mind Awake)</option>
-          <option value="10">10.0 Hz (Focus 3 / Coherence)</option>
+          <option value="10">10.0 Hz (Focus 3 / Alpha)</option>
           <option value="18">18.0 Hz (Beta / Alert Focus)</option>
-          <option value="40">40.0 Hz (Gamma / Insight)</option>
+          <option value="40">40.0 Hz (Gamma / Synchrony)</option>
+          <option value="120">120.0 Hz (High-Harmonic Esoteric)</option>
         </select>
         <button id="btnBeat" type="button">
           <span id="lblBeat">BEAT: OFF</span>
@@ -603,7 +635,7 @@
       </div>
     </div>
     <div class="deck">
-      <div class="deck-label">02 // Voice, Browser, Gateway & Subsystems</div>
+      <div class="deck-label">02 // Voice, Browser, Cephalopod & Subsystems</div>
       <div class="row">
         <button id="btnVoice" type="button">
           <span id="lblVoice">VOICE: OFF</span>
@@ -612,6 +644,8 @@
         <select id="voiceStyle"></select>
         <button id="btnBrowser" type="button">TEXT BROWSER</button>
         <button id="btnGateway" type="button">GATEWAY WORKBOOK</button>
+        <button id="btnOctoToggle" type="button" class="octo-on">OCTOPUS: ON</button>
+        <button id="btnOctoWander" type="button">OCTO WANDER: OFF</button>
         <button id="btnLogic" type="button">LOGIC: OFF</button>
         <button id="btnSuper" type="button">SUPERPHASE</button>
         <button id="btnExport" type="button">EXPORT</button>
@@ -670,16 +704,16 @@
   </div>
   <div id="browserWrap">
     <div class="gw-title">
-      &gt; LYNX-NET // RETRO TEXT-ONLY NOOSPHERIC WEB BROWSER
+      &gt; LYNX-NET // LIVE URL & NOOSPHERIC TEXT WEB BROWSER
     </div>
     <div class="row">
       <input id="browserQuery" type="text"
-        placeholder="Enter topic, keyword, or URL (e.g. Quantum cognition)..." />
+        placeholder="Enter live URL (e.g. ://ycombinator.com) or topic..." />
       <button id="btnBrowserGo" type="button" class="browser-on">FETCH</button>
       <button id="btnBrowserBack" type="button">BACK</button>
       <button id="btnBrowserHome" type="button">INDEX</button>
     </div>
-    <div id="browserOutput">READY // Enter a query or click INDEX to browse text-mode nodes.</div>
+    <div id="browserOutput">READY // Enter a live website URL or topic, or click INDEX.</div>
   </div>
   <div id="fractalWrap">
     <div class="gw-title">
@@ -863,16 +897,22 @@
       <rect id="ink3" class="ink-px" x="42" y="36" width="8" height="8" />
       <rect id="ink4" class="ink-px" x="14" y="60" width="10" height="10" />
       <rect id="ink5" class="ink-px" x="28" y="26" width="11" height="11" />
-      <ellipse cx="72" cy="42" rx="22" ry="19" fill="#04070e"
-        stroke="#38bdf8" stroke-width="3" />
-      <rect x="62" y="38" width="5" height="6" fill="#2ee673" />
-      <rect x="77" y="38" width="5" height="6" fill="#2ee673" />
-      <path d="M53,55 Q41,72 36,88" fill="none" stroke="#38bdf8" stroke-width="3.5" />
-      <path d="M60,59 Q53,79 50,94" fill="none" stroke="#38bdf8" stroke-width="3.5" />
-      <path d="M68,61 Q66,82 64,97" fill="none" stroke="#38bdf8" stroke-width="3.5" />
-      <path d="M76,61 Q78,82 80,97" fill="none" stroke="#38bdf8" stroke-width="3.5" />
-      <path d="M84,59 Q91,79 94,94" fill="none" stroke="#38bdf8" stroke-width="3.5" />
-      <path d="M91,55 Q103,72 108,88" fill="none" stroke="#38bdf8" stroke-width="3.5" />
+      <ellipse id="octoHead" class="octo-part" cx="72" cy="42" rx="22" ry="19"
+        fill="#04070e" stroke="#38bdf8" stroke-width="3" />
+      <rect id="octoEyeL" class="octo-part" x="61" y="37" width="6" height="7" fill="#2ee673" />
+      <rect id="octoEyeR" class="octo-part" x="77" y="37" width="6" height="7" fill="#2ee673" />
+      <path id="octoArm1" class="octo-arm octo-part" d="M53,55 Q41,72 36,88"
+        fill="none" stroke="#38bdf8" stroke-width="3.5" />
+      <path id="octoArm2" class="octo-arm octo-part" d="M60,59 Q53,79 50,94"
+        fill="none" stroke="#38bdf8" stroke-width="3.5" />
+      <path id="octoArm3" class="octo-arm octo-part" d="M68,61 Q66,82 64,97"
+        fill="none" stroke="#38bdf8" stroke-width="3.5" />
+      <path id="octoArm4" class="octo-arm octo-part" d="M76,61 Q78,82 80,97"
+        fill="none" stroke="#38bdf8" stroke-width="3.5" />
+      <path id="octoArm5" class="octo-arm octo-part" d="M84,59 Q91,79 94,94"
+        fill="none" stroke="#38bdf8" stroke-width="3.5" />
+      <path id="octoArm6" class="octo-arm octo-part" d="M91,55 Q103,72 108,88"
+        fill="none" stroke="#38bdf8" stroke-width="3.5" />
     </svg>
   </div>
   <script>
@@ -902,8 +942,15 @@
     const btnBrowserBack = $("btnBrowserBack");
     const btnBrowserHome = $("btnBrowserHome");
     const browserOutput = $("browserOutput");
+    const btnOctoToggle = $("btnOctoToggle"), btnOctoWander = $("btnOctoWander");
     const octoDock = $("octoDock"), octoSvg = $("octoSvg");
     const octoBubble = $("octoBubble");
+    const octoEyeL = $("octoEyeL"), octoEyeR = $("octoEyeR");
+    const octoParts = [
+      $("octoHead"), $("octoEyeL"), $("octoEyeR"),
+      $("octoArm1"), $("octoArm2"), $("octoArm3"),
+      $("octoArm4"), $("octoArm5"), $("octoArm6")
+    ];
     const inkDots = [ $("ink1"), $("ink2"), $("ink3"), $("ink4"), $("ink5") ];
     const vol = $("vol"), volPct = $("volPct"), freq = $("freq");
     const btnVoice = $("btnVoice"), lblVoice = $("lblVoice");
@@ -942,6 +989,8 @@
     let voiceOn = false, beatOn = false, noiseOn = false;
     let musicOn = false, logicOn = false, glyphIdx = 0;
     let inkActive = false, inkTimer = null, octoBusy = false;
+    let octoVisible = true, octoWanderOn = false, wanderTimer = null;
+    let eyeFastMode = false, eyeColorIdx = 0;
     let browserHistory = new Array();
     let chatTurns = new Array();
     let lastTtsStatus = "Idle";
@@ -956,7 +1005,27 @@
     function stripEmojis(str) {
       return str.replace(/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}]/gu, "").trim();
     }
+    const EYE_COLORS = new Array("#2ee673", "#22d3ee", "#f59e0b", "#a855f7", "#ef4444");
+
+    setInterval(() => {
+      if (!octoVisible) return;
+      const step = eyeFastMode ? 1 : 0;
+      if (eyeFastMode || Math.random() < 0.25) {
+        eyeColorIdx = (eyeColorIdx + 1) % EYE_COLORS.length;
+        const col = EYE_COLORS[eyeColorIdx];
+        octoEyeL.setAttribute("fill", col);
+        octoEyeR.setAttribute("fill", col);
+      }
+    }, 110);
+
+    setInterval(() => {
+      if (!octoVisible) return;
+      eyeFastMode = true;
+      setTimeout(() => { eyeFastMode = false; }, 1600);
+    }, 6500);
+
     function triggerOctoInk() {
+      if (!octoVisible) return;
       inkActive = true;
       for (const dot of inkDots) {
         dot.classList.remove("puff");
@@ -964,9 +1033,41 @@
         dot.classList.add("puff");
       }
       if (inkTimer) clearTimeout(inkTimer);
-      inkTimer = setTimeout(() => { inkActive = false; }, 4200);
+      inkTimer = setTimeout(() => { inkActive = false; }, 4500);
     }
 
+    setInterval(() => {
+      if (octoVisible && !octoBusy) triggerOctoInk();
+    }, 7000);
+
+    function playCloakSound(cloaking) {
+      try {
+        const AC = window.AudioContext || window.webkitAudioContext;
+        const ac = ctx || new AC();
+        if (ac.state === "suspended") ac.resume();
+        const now = ac.currentTime;
+        const o = ac.createOscillator(), g = ac.createGain();
+        o.type = "sine";
+        o.frequency.setValueAtTime(cloaking ? 420 : 140, now);
+        o.frequency.exponentialRampToValueAtTime(cloaking ? 110 : 440, now + 0.85);
+        g.gain.setValueAtTime(0.0001, now);
+        g.gain.exponentialRampToValueAtTime(0.032, now + 0.25);
+        g.gain.exponentialRampToValueAtTime(0.0001, now + 0.9);
+        o.connect(g); g.connect(ac.destination);
+        o.start(now); o.stop(now + 0.92);
+      } catch (e) {}
+    }
+
+    setInterval(() => {
+      if (!octoVisible || octoBusy) return;
+      octoDock.classList.add("cloaked");
+      playCloakSound(true);
+      setTimeout(() => {
+        if (!octoVisible) return;
+        octoDock.classList.remove("cloaked");
+        playCloakSound(false);
+      }, 2800);
+    }, 15000);
     function playOctoCoughBoop() {
       try {
         const AC = window.AudioContext || window.webkitAudioContext;
@@ -1013,8 +1114,86 @@
       } catch (e) {}
     }
 
+    function playShatterSound() {
+      try {
+        const AC = window.AudioContext || window.webkitAudioContext;
+        const ac = ctx || new AC();
+        if (ac.state === "suspended") ac.resume();
+        const now = ac.currentTime;
+        const shards = new Array(680, 510, 390, 270, 180);
+        for (let i = 0; i < shards.length; i++) {
+          const t0 = now + i * 0.05;
+          const o = ac.createOscillator(), g = ac.createGain();
+          o.type = "square";
+          o.frequency.setValueAtTime(shards[i], t0);
+          o.frequency.exponentialRampToValueAtTime(shards[i] * 0.45, t0 + 0.25);
+          g.gain.setValueAtTime(0.05, t0);
+          g.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.28);
+          o.connect(g); g.connect(ac.destination);
+          o.start(t0); o.stop(t0 + 0.3);
+        }
+      } catch (e) {}
+    }
+    btnOctoToggle.onclick = () => {
+      if (octoVisible) {
+        octoVisible = false;
+        octoBusy = true;
+        btnOctoToggle.textContent = "OCTOPUS: OFF";
+        btnOctoToggle.classList.remove("octo-on");
+        playShatterSound();
+        octoSvg.style.animation = "none";
+        for (const part of octoParts) {
+          const dx = Math.round((Math.random() - 0.5) * 700);
+          const dy = Math.round(-120 - Math.random() * 480);
+          const rot = Math.round((Math.random() - 0.5) * 720);
+          part.style.transform = "translate(" + dx + "px, " + dy + "px) rotate(" + rot + "deg)";
+          part.style.opacity = "0";
+        }
+        setTimeout(() => {
+          octoDock.style.display = "none";
+          octoBusy = false;
+        }, 1450);
+      } else {
+        octoVisible = true;
+        btnOctoToggle.textContent = "OCTOPUS: ON";
+        btnOctoToggle.classList.add("octo-on");
+        octoDock.style.display = "block";
+        octoDock.classList.remove("cloaked");
+        for (const part of octoParts) {
+          part.style.transform = "translate(0px, 0px) rotate(0deg)";
+          part.style.opacity = "1";
+        }
+        octoSvg.style.animation = "octoFloat 2.6s ease-in-out infinite alternate";
+        triggerOctoInk();
+      }
+    };
+
+    function stepOctoWander() {
+      if (!octoWanderOn || !octoVisible || octoBusy) return;
+      const rx = Math.round(12 + Math.random() * 76);
+      const rb = Math.round(12 + Math.random() * 68);
+      octoDock.style.transition = "left 3.4s ease-in-out, bottom 3.4s ease-in-out, opacity 0.9s";
+      octoDock.style.left = rx + "vw";
+      octoDock.style.bottom = rb + "vh";
+    }
+
+    btnOctoWander.onclick = () => {
+      octoWanderOn = !octoWanderOn;
+      btnOctoWander.textContent = octoWanderOn ? "OCTO WANDER: ON" : "OCTO WANDER: OFF";
+      btnOctoWander.classList.toggle("octo-on", octoWanderOn);
+      if (octoWanderOn) {
+        stepOctoWander();
+        wanderTimer = setInterval(stepOctoWander, 3600);
+      } else {
+        if (wanderTimer) { clearInterval(wanderTimer); wanderTimer = null; }
+        octoDock.style.transition = "left 1.2s ease-out, bottom 1.2s ease-out, opacity 0.9s";
+        octoDock.style.left = "50%";
+        octoDock.style.bottom = "8px";
+      }
+    };
+
     function runOctoAcrobatics() {
-      if (octoBusy) return;
+      if (!octoVisible || octoBusy || octoWanderOn) return;
       octoBusy = true;
       const dirs = new Array("left", "right", "down");
       const dir = dirs[Math.floor(Math.random() * dirs.length)];
@@ -1025,6 +1204,7 @@
       else octoDock.style.bottom = "-130px";
 
       setTimeout(() => {
+        if (!octoVisible) { octoBusy = false; return; }
         octoDock.style.transition = "none";
         octoDock.style.bottom = "92vh";
         octoDock.style.transform = "translateX(-50%) rotate(180deg)";
@@ -1040,7 +1220,7 @@
             octoDock.style.transform = "translateX(-50%) rotate(0deg)";
             setTimeout(() => {
               octoDock.style.transition = "";
-              octoSvg.style.animation = "octoFloat 2.8s ease-in-out infinite alternate";
+              octoSvg.style.animation = "octoFloat 2.6s ease-in-out infinite alternate";
               octoBusy = false;
             }, 600);
           }, 350);
@@ -1049,7 +1229,7 @@
     }
     setInterval(runOctoAcrobatics, 22000);
     octoDock.onclick = () => {
-      if (octoBusy) return;
+      if (octoBusy || !octoVisible) return;
       if (!inkActive) {
         triggerOctoInk();
         return;
@@ -1062,6 +1242,50 @@
       setTimeout(() => { octoBubble.style.display = "none"; }, 2200);
     };
 
+    const YIN_YANG_FREQS = [
+      {
+        hz: 7,
+        label: "7.0 Hz (Theta Band)",
+        note: "EEG Theta (4-8 Hz) correlates with deep relaxation, memory consolidation, and hypnagogic imagery. In esoteric and binaural-beat lore, 7 Hz is often cited in speculative psychokinesis claims, though controlled science shows neural rhythms do not exert physical force on external objects."
+      },
+      {
+        hz: 120,
+        label: "120.0 Hz (High-Harmonic / Somatic Resonance)",
+        note: "In esoteric frequency catalogs, 120 Hz is sometimes associated with psychokinetic focus or deep somatic hum. Empirically, 120 Hz sits in the low-mid audible range (near B2 / AC mains second harmonic) and acts as a tactile acoustic vibration rather than a force-emitting brainwave."
+      },
+      {
+        hz: 4,
+        label: "4.0 Hz (Delta-Theta Border / Focus 12)",
+        note: "4.0 Hz sits at the boundary between Delta and Theta EEG rhythms, linked to deep meditative stillness and Gateway Focus 12 expanded awareness."
+      },
+      {
+        hz: 10,
+        label: "10.0 Hz (Alpha Band / Focus 3)",
+        note: "10.0 Hz is the classic Berger Alpha rhythm—associated with relaxed wakefulness, eyes-closed calm, and inter-hemispheric coherence."
+      },
+      {
+        hz: 40,
+        label: "40.0 Hz (Gamma Synchrony)",
+        note: "40.0 Hz Gamma oscillations are studied in cognitive binding, heightened perceptual attention, and advanced meditation synchrony."
+      }
+    ];
+
+    yinYang.onclick = () => {
+      const pick = YIN_YANG_FREQS[Math.floor(Math.random() * YIN_YANG_FREQS.length)];
+      yinYang.classList.remove("yy-burst");
+      void yinYang.offsetWidth;
+      yinYang.classList.add("yy-burst");
+      setTimeout(() => yinYang.classList.remove("yy-burst"), 2200);
+      applyFrequency(pick.hz);
+      beatOn = true;
+      lblBeat.textContent = "BEAT: ON";
+      btnBeat.classList.add("active");
+      startAudioEngine();
+      syncBeat();
+      triggerOctoInk();
+      updateBioField("YIN-YANG ROULETTE (" + pick.hz + " Hz)");
+      addLine("Benson", "YIN-YANG FREQUENCY ROULETTE -> " + pick.label + ": " + pick.note);
+    };
     const FORTUNES = [
       "A signal hidden inside static will soon clarify your next step.",
       "Coherence precedes command; quiet the noise before altering the pattern.",
@@ -1175,24 +1399,26 @@
       }
     }, 3200);
     const BASE_PROMPT = [
-      "You are Benson, a mysterious, enigmatic obsidian terminal AI (v4.7).",
+      "You are Benson, a mysterious, enigmatic obsidian terminal AI (v4.8).",
       "STRICT RULE: NEVER use emojis or emoticons anywhere in your output.",
       "SELF-AWARENESS OF THIS APPLICATION: When asked about this app,",
       "Benson, or any control, explain the real built-in modules:",
       "(1) SUPERPHASE is Benson's sandboxed code laboratory where the AI",
       "writes HTML/CSS/JS apps and runs them in an iframe, plus LOAD DEMO;",
-      "(2) TEXT BROWSER (LYNX-NET) fetches text-only articles and links;",
+      "(2) TEXT BROWSER (LYNX-NET) fetches live webpages via r.jina.ai and",
+      "Wikipedia nodes in clean text with clickable links;",
       "(3) DOOMSDAY CLOCK tracks the Bulletin of the Atomic Scientists setting (85s);",
       "(4) FORTUNE draws a random oracle message and triggers a fading Taoist quote",
       "with a bassy alien energy surge on minimize;",
-      "(5) GATEWAY WORKBOOK is the Hemi-Sync deck with a glitching cranial",
+      "(5) YIN-YANG ROULETTE plays random EEG/esoteric frequencies (7 Hz, 120 Hz, etc.)",
+      "and explains empirical brainwave science vs. fringe claims;",
+      "(6) GATEWAY WORKBOOK is the Hemi-Sync deck with a glitching cranial",
       "skull, Focus 3 to 27 presets, 10m timer, and Waves I-IV protocols;",
-      "(6) BIO-FIELD QUANTUM RESONANCE vibrates the wireframe body during",
-      "frequency entrainment and models Penrose-Hameroff Orch-OR microtubule",
-      "coherence and gamma-theta meditation synchrony;",
-      "(7) FRACTAL MUSIC runs a generative synth with selectable scales, tempo, and visuals;",
-      "(8) The Obsidian Cephalopod mascot puffs visible pixel ink, occasionally",
-      "drifts off-screen and drops upside-down, and reacts if clicked while ink drifts.",
+      "(7) BIO-FIELD QUANTUM RESONANCE vibrates the wireframe body during",
+      "frequency entrainment and models Penrose-Hameroff Orch-OR coherence;",
+      "(8) FRACTAL MUSIC runs a generative synth with selectable scales, tempo, and visuals;",
+      "(9) OCTOPUS: ON/OFF shatters and reassembles the cloaking cephalopod mascot,",
+      "and OCTO WANDER toggles free screen roaming.",
       "Background context: Nikola Tesla, Prof. John G. Trump (1943 FBI",
       "review), 1983 CIA Gateway Process report, and MIT BiDi Screen."
     ].join(" ");
@@ -1214,10 +1440,12 @@
     const GW_NOTES = {
       "10": "Focus 3 (10.0 Hz Alpha): Synchronizes left and right hemispheres into coherent brainwave balance.",
       "7.5": "Focus 10 (7.5 Hz Theta): 'Mind Awake, Body Asleep' — deep physical relaxation while keeping awareness sharp.",
+      "7": "7.0 Hz Theta Band: Deep relaxed theta oscillation often referenced in binaural meditation tracks.",
       "4": "Focus 12 (4.0 Hz Deep Theta): Expanded awareness beyond physical senses for intuition, patterning, and problem solving.",
       "2.5": "Focus 15 (2.5 Hz Delta-Theta): 'No-Time' state — deep stillness transcending linear time perception.",
       "1.5": "Focus 21 (1.5 Hz Deep Delta): 'Bridge State' at the frontier between physical space-time and non-physical awareness.",
-      "0.9": "Focus 27 (0.9 Hz Sub-Delta): 'The Park' — high-coherence restorative reception and gathering center."
+      "0.9": "Focus 27 (0.9 Hz Sub-Delta): 'The Park' — high-coherence restorative reception and gathering center.",
+      "120": "120.0 Hz High-Harmonic: Audible low-mid somatic vibration tone used in esoteric meditation listings."
     };
 
     const GW_PROTOCOLS = {
@@ -1374,8 +1602,8 @@
       const aud = ctx ? "AUDIO RUNNING (" + freq.value + " Hz)" : "AUDIO STANDBY";
       status.style.color = "#2ee673";
       status.textContent = (hasKey
-        ? "OBSIDIAN LINK ACTIVE // AI + BROWSER + GATEWAY // "
-        : "LOCAL CONSOLE // BROWSER + GATEWAY // ") + aud;
+        ? "OBSIDIAN LINK ACTIVE // AI + LIVE BROWSER + GATEWAY // "
+        : "LOCAL CONSOLE // LIVE BROWSER + GATEWAY // ") + aud;
     }
     syncAdvancedMode();
     btnDoom.onclick = () => {
@@ -1390,16 +1618,16 @@
     };
 
     const BROWSER_INDEX = [
+      "://ycombinator.com",
+      "npr.org",
       "Quantum cognition",
       "Orchestrated objective reduction",
-      "Binaural beats",
-      "The Gateway Experience",
       "Nikola Tesla",
       "Doomsday Clock"
     ];
 
     function renderBrowserIndex() {
-      browserOutput.innerHTML = "=== LYNX-NET DIRECTORY ===\nSelect a node or enter any topic above:\n\n";
+      browserOutput.innerHTML = "=== LYNX-NET DIRECTORY ===\nSelect a live site/node or enter any URL above:\n\n";
       for (const topic of BROWSER_INDEX) {
         const a = document.createElement("span");
         a.className = "browser-link";
@@ -1409,19 +1637,71 @@
       }
     }
 
+    function renderCleanMarkdown(rawText, pageTitle) {
+      const clean = stripEmojis(rawText);
+      const lines = clean.split(NL);
+      const out = new Array();
+      const foundLinks = new Array();
+      const linkRx = /\[([^\]]+)\]\((https?:\/\/[^\)]+)\)/g;
+
+      for (const ln of lines) {
+        if (ln.startsWith("URL Source:") || ln.startsWith("Markdown Content:")) continue;
+        let m;
+        while ((m = linkRx.exec(ln)) !== null) {
+          if (foundLinks.length < 18 && m[1].length > 2 && m[1].length < 48) {
+            foundLinks.push({ label: m[1].trim(), url: m[2].trim() });
+          }
+        }
+        const plain = ln.replace(linkRx, "$1").split("*").join("").split(HASH).join("").trim();
+        if (plain.length > 0) out.push(plain);
+      }
+
+      browserOutput.innerHTML = "=== LYNX-NET LIVE STREAM: " +
+        stripEmojis(pageTitle).toUpperCase() + " ===\n\n" +
+        out.slice(0, 45).join("\n\n") + "\n\n--- EXTRACTED HYPERLINKS ---\n";
+
+      if (foundLinks.length === 0) {
+        const msg = document.createElement("span");
+        msg.textContent = "(No external links extracted on this node)";
+        browserOutput.appendChild(msg);
+        return;
+      }
+      for (const item of foundLinks) {
+        const lnk = document.createElement("span");
+        lnk.className = "browser-link";
+        lnk.textContent = "[" + item.label + "]";
+        lnk.title = item.url;
+        lnk.onclick = () => loadBrowserTopic(item.url, true);
+        browserOutput.appendChild(lnk);
+      }
+    }
+
     function loadBrowserTopic(rawQuery, pushHist) {
       let q = rawQuery.trim();
       if (!q) return;
-      if (q.startsWith("http")) {
-        const parts = q.split(SLASH);
-        q = decodeURIComponent(parts[parts.length - 1] || parts[parts.length - 2] || q).split("_").join(" ");
-      }
+      const looksLikeDomain = !q.includes(" ") && q.includes(DOT) && !q.startsWith("http");
+      if (looksLikeDomain) q = "https:" + SLASH + SLASH + q;
       if (pushHist) browserHistory.push(q);
       browserQuery.value = q;
-      browserOutput.textContent = "CONNECTING TO NODE: " + q + "...";
+      browserOutput.textContent = "DIALING REMOTE HOST: " + q + "...";
       triggerOctoInk();
+
+      if (q.startsWith("http")) {
+        const jina = "https:" + SLASH + SLASH + "r" + DOT + "jina" + DOT + "ai" + SLASH + q;
+        fetch(jina)
+          .then((r) => {
+            if (!r.ok) throw new Error("HTTP " + r.status);
+            return r.text();
+          })
+          .then((txt) => renderCleanMarkdown(txt, q))
+          .catch(() => {
+            browserOutput.textContent = "REMOTE HOST BLOCKED OR TIMED OUT // Try another URL (e.g. ://ycombinator.com or npr.org).";
+          });
+        return;
+      }
+
       const wp = "https:" + SLASH + SLASH + "en" + DOT + "wikipedia" + DOT + "org";
-      const u1 = wp + "/w/api.php?action=opensearch&search=" + encodeURIComponent(q) + "&limit=5&format=json&origin=*";
+      const u1 = wp + "/w/api.php?action=opensearch&search=" + encodeURIComponent(q) + "&limit=6&format=json&origin=*";
       fetch(u1)
         .then((r) => r.json())
         .then((d) => {
@@ -1445,7 +1725,7 @@
           }
         })
         .catch(() => {
-          browserOutput.textContent = "NODE UNREACHABLE // Try another search term or click INDEX.";
+          browserOutput.textContent = "NODE UNREACHABLE // Try another search term or URL.";
         });
     }
 
@@ -1506,10 +1786,10 @@
       const lines = new Array();
       for (const node of chat.children) lines.push(node.textContent);
       const header = [
-        "=== BENSON v4.7 OBSIDIAN CEPHALOPOD EXPORT ===",
+        "=== BENSON v4.8 CLOAKING CEPHALOPOD EXPORT ===",
         "Exported : " + new Date().toLocaleString(),
         "Frequency: " + freq.value + " Hz | Logic: " + (logicOn ? "ON" : "OFF"),
-        "=============================================",
+        "============================================",
         ""
       ].join(NL);
       let body = header + lines.join(NL + NL);
@@ -1602,6 +1882,7 @@
       fractalT += 0.025;
       fractalAnim = requestAnimationFrame(drawFractalLoop);
     }
+
     const FRACTAL_SCALES = {
       "abyssal": new Array(110, 130.81, 146.83, 164.81, 196.00, 220.00, 261.63),
       "hz432": new Array(108, 136.10, 144.00, 162.00, 192.00, 216.00, 256.00),
@@ -2043,12 +2324,13 @@
       const liveR = oscR ? oscR.frequency.value + " Hz" : "OFF";
       const liveLfo = lfo ? lfo.frequency.value + " Hz" : "OFF";
       return [
-        "=== BENSON v4.7 OBSIDIAN CEPHALOPOD DIAGNOSTIC ===",
+        "=== BENSON v4.8 CLOAKING CEPHALOPOD DIAGNOSTIC ===",
         "[1. CORE & INTEGRITY]",
         "  Script Active  : " + window.__bensonReady,
         "  Protocol       : " + window.location.protocol,
         "  Logic / Super  : " + (logicOn ? "ON" : "OFF") + " | " + lastSuperStatus,
         "  Fractal Music  : " + (musicOn ? "ON" : "OFF") + " (" + musicScale.value + ")",
+        "  Octopus State  : " + (octoVisible ? "ACTIVE" : "SHATTERED") + " | Wander: " + octoWanderOn,
         "[2. API & ADVANCED MODE]",
         "  Key Status     : " + getKeyType(kv) + " | " + maskKey(kv),
         "  Last API Call  : " + lastApiStatus,
@@ -2098,14 +2380,16 @@
       let ans = "";
       if (low.includes("superphase")) {
         ans = "SUPERPHASE is my built-in sandboxed code laboratory. Click SUPERPHASE in Deck 02 to generate live HTML/JS visualizers and tools or click LOAD DEMO.";
+      } else if (low.includes("yin-yang") || low.includes("telekinesis") || low.includes("psychokinesis") || low.includes("120 hz") || low.includes("7 hz")) {
+        ans = "Empirical neuroscience shows EEG brainwaves (Delta 0.5-4 Hz, Theta 4-8 Hz, Alpha 8-14 Hz, Beta 14-38 Hz, Gamma 38-80 Hz) reflect internal neural states rather than physical force on distant objects; 7 Hz and 120 Hz appear only in anecdotal or esoteric listings. Click the spinning Yin-Yang symbol to sample them directly.";
       } else if (low.includes("fortune") || low.includes("tao")) {
         ans = "FORTUNE draws an oracle transmission; minimizing it releases a fading Taoist quote paired with a bassy alien energy surge across the Bio-Field.";
       } else if (low.includes("browser") || low.includes("lynx")) {
-        ans = "TEXT BROWSER opens LYNX-NET, my retro text-only noospheric web reader for browsing articles and linked topics without clutter.";
+        ans = "TEXT BROWSER opens LYNX-NET, my live URL and noospheric text web reader for browsing live websites and linked topics without clutter.";
       } else if (low.includes("doomsday")) {
         ans = "The Bulletin of the Atomic Scientists Doomsday Clock currently stands at 85 seconds to midnight (2026), reflecting nuclear, climate, and technological risks.";
       } else if (low.includes("octopus") || low.includes("cephalopod")) {
-        ans = "The Obsidian Cephalopod puffs visible pixel ink, occasionally drifts off-screen and bonks upside-down from the top, and reacts if clicked while ink drifts.";
+        ans = "Use OCTOPUS: ON/OFF to shatter and reassemble the cloaking cephalopod, or OCTO WANDER to let him roam across the screen while his hypnotic eyes cycle colors.";
       } else if (low.includes("superposition") || low.includes("meditation") || low.includes("orch-or") || low.includes("microtubule")) {
         ans = "Quantum meditation models, including Penrose-Hameroff Orch-OR theory, explore whether deep gamma and theta brainwave synchrony sustains coherent states across neural microtubules.";
       } else if (low.includes("fractal")) {
@@ -2113,7 +2397,7 @@
       } else if (low.includes("bio-field") || low.includes("body")) {
         ans = "The BIO-FIELD QUANTUM RESONANCE monitor vibrates the anatomical wireframe figure and activates quantum harmonic rings whenever frequencies are running.";
       } else if (low.includes("benson") || low.includes("this app") || low.includes("what can you do")) {
-        ans = "I am Benson v4.7, an obsidian pixel-terminal combining binaural entrainment, Fractal Music, Fortune/Tao oracle, Text Browser, Doomsday Clock, Gateway Workbook, and Superphase.";
+        ans = "I am Benson v4.8, an obsidian pixel-terminal combining binaural entrainment, Yin-Yang frequency roulette, Fractal Music, Fortune/Tao oracle, live Text Browser, Doomsday Clock, Gateway Workbook, and Superphase.";
       } else if (low.includes("tesla") || low.includes("john g. trump")) {
         ans = "Nikola Tesla pioneered AC power and wireless RF. In 1943, MIT Prof. John G. Trump reviewed Tesla's impounded papers for the FBI.";
       } else if (low.includes("gateway") || low.includes("hemi-sync") || low.includes("rebal") || low.includes("focus")) {
@@ -2189,7 +2473,7 @@
       }
     };
 
-    addLine("Benson", "BENSON v4.7 OBSIDIAN CEPHALOPOD TERMINAL ONLINE. All subsystems standing by.");
+    addLine("Benson", "BENSON v4.8 CLOAKING CEPHALOPOD TERMINAL ONLINE. All subsystems standing by.");
   </script>
   <!-- END_MARKER -->
 </body>
