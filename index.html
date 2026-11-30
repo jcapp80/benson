@@ -2,18 +2,20 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <title>BENSON v4.6 // OBSIDIAN CEPHALOPOD TERMINAL</title>
+  <title>BENSON v4.7 // OBSIDIAN CEPHALOPOD TERMINAL</title>
   <style>
     * { box-sizing: border-box; image-rendering: pixelated; }
+    html { overflow-y: scroll; }
     body {
       font-family: "Courier New", Courier, Consolas, monospace;
+      font-variant-numeric: tabular-nums;
       background: #010306;
       background-image:
         radial-gradient(circle at 50% 0%, #051324 0%, #010306 74%),
         linear-gradient(rgba(12, 24, 40, 0.35) 50%, rgba(0, 0, 0, 0.7) 50%);
       background-size: 100% 100%, 100% 4px;
       color: #c8f7dc;
-      padding: 18px 18px 95px 18px;
+      padding: 18px 18px 115px 18px;
       max-width: 980px;
       margin: auto;
       font-size: 17px;
@@ -68,27 +70,32 @@
       box-shadow: 3px 3px 0 #091526;
       background: #02050b;
       cursor: pointer;
+      width: 172px;
     }
     #mysticGlyph {
       width: 34px;
       height: 34px;
+      flex-shrink: 0;
       filter: drop-shadow(0 0 5px rgba(56, 189, 248, 0.5));
     }
     #glyphName {
       color: #7dd3fc;
-      font-size: 0.76rem;
-      max-width: 115px;
+      font-size: 0.74rem;
+      line-height: 1.2;
     }
     #status {
       color: #2ee673;
       font-weight: bold;
-      font-size: 0.92rem;
+      font-size: 0.9rem;
       padding: 9px 13px;
       background: #02060d;
       border: 3px solid #122a47;
       border-left: 6px solid #2ee673;
       box-shadow: 3px 3px 0 #081220;
       margin-bottom: 12px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
     .decks {
       display: grid;
@@ -118,17 +125,19 @@
     }
     button, select, input, textarea {
       font-family: "Courier New", Courier, Consolas, monospace;
-      padding: 9px 12px;
+      font-variant-numeric: tabular-nums;
+      padding: 9px 11px;
       border-radius: 0;
       border: 3px solid #20446e;
       box-shadow: 3px 3px 0 #081322;
       background: #071222;
       color: #dbeafe;
       font-weight: bold;
-      font-size: 0.88rem;
+      font-size: 0.86rem;
       display: inline-flex;
       align-items: center;
-      gap: 7px;
+      justify-content: center;
+      gap: 6px;
     }
     button:active {
       transform: translate(2px, 2px);
@@ -136,6 +145,12 @@
     }
     button, select { cursor: pointer; }
     button:hover { border-color: #2ee673; color: #2ee673; }
+    #btnAudio { min-width: 245px; }
+    #btnBeat { min-width: 132px; }
+    #btnNoise { min-width: 182px; }
+    #btnMusic { min-width: 205px; }
+    #btnVoice { min-width: 142px; }
+    #btnLogic { min-width: 116px; }
     button.active, button.adv-on {
       background: #042f24;
       border-color: #2ee673;
@@ -151,7 +166,7 @@
       border-color: #818cf8;
       color: #c7d2fe;
     }
-    button.super-on {
+    button.super-on, button.fort-on {
       background: #361503;
       border-color: #f59e0b;
       color: #fde68a;
@@ -175,6 +190,7 @@
       padding: 1px 2px;
       background: #010306;
       border: 1px solid #163254;
+      flex-shrink: 0;
     }
     .vu i {
       display: block;
@@ -205,9 +221,9 @@
       box-shadow: 3px 3px 0 #081322;
       padding: 6px 12px;
     }
-    #vol { width: 90px; padding: 0; accent-color: #2ee673; }
-    #volPct { min-width: 40px; text-align: right; color: #2ee673; }
-    #keyBox, #diagWrap, #superWrap, #gwWrap, #fractalWrap, #browserWrap, #doomWrap {
+    #vol { width: 88px; padding: 0; accent-color: #2ee673; }
+    #volPct { min-width: 44px; text-align: right; color: #2ee673; }
+    #keyBox, #diagWrap, #superWrap, #gwWrap, #fractalWrap, #browserWrap, #doomWrap, #fortWrap {
       display: none;
       margin-bottom: 12px;
       padding: 12px 14px;
@@ -215,13 +231,13 @@
       border: 4px solid #20446e;
       box-shadow: 4px 4px 0 #081322;
     }
-    #diagWrap, #superWrap { border-color: #f59e0b; }
+    #diagWrap, #superWrap, #fortWrap { border-color: #f59e0b; }
     #gwWrap { border-color: #22d3ee; }
     #fractalWrap, #browserWrap { border-color: #38bdf8; }
     #doomWrap { border-color: #ef4444; }
     #fractalCanvas {
       width: 100%;
-      height: 170px;
+      height: 175px;
       display: block;
       background: #010306;
       border: 3px solid #163254;
@@ -260,7 +276,7 @@
     }
     .main-stage {
       display: grid;
-      grid-template-columns: 255px 1fr;
+      grid-template-columns: 260px 1fr;
       gap: 12px;
       align-items: stretch;
       margin-bottom: 12px;
@@ -321,11 +337,16 @@
       font-size: 0.75rem;
       margin-top: 6px;
       line-height: 1.38;
+      min-height: 34px;
     }
     #bioSvg { width: 215px; height: 275px; margin: auto; }
     #bioCore.vibrating {
       animation: harmonicVib 0.11s steps(2) infinite;
       filter: drop-shadow(0 0 6px #2ee673);
+    }
+    #bioCore.tao-surge {
+      animation: harmonicVib 0.08s steps(2) infinite;
+      filter: drop-shadow(0 0 14px #f59e0b) drop-shadow(0 0 8px #2ee673);
     }
     @keyframes harmonicVib {
       0% { transform: translate(-1.5px, 0.5px); }
@@ -361,14 +382,43 @@
     .panel-title { color: #f59e0b; font-weight: bold; margin-bottom: 8px; }
     .gw-title { color: #22d3ee; font-weight: bold; margin-bottom: 8px; }
     .doom-title { color: #ef4444; font-weight: bold; margin-bottom: 8px; }
-    .gw-desc {
+    .gw-desc, #fortText {
       color: #bae6fd;
-      font-size: 0.88rem;
-      line-height: 1.5;
+      font-size: 0.9rem;
+      line-height: 1.55;
       margin: 8px 0 10px 0;
-      padding: 8px;
+      padding: 10px;
       background: #010409;
       border: 2px solid #144356;
+    }
+    #fortText {
+      color: #fde68a;
+      border-color: #78350f;
+      font-size: 0.96rem;
+    }
+    #taoBanner {
+      position: fixed;
+      top: 22%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      max-width: 680px;
+      width: 90%;
+      background: rgba(2, 6, 14, 0.94);
+      border: 4px solid #f59e0b;
+      box-shadow: 0 0 30px rgba(245, 158, 11, 0.35);
+      color: #fef3c7;
+      padding: 18px 22px;
+      text-align: center;
+      font-size: 1.05rem;
+      line-height: 1.55;
+      z-index: 1200;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 1.8s ease-out;
+    }
+    #taoBanner.show {
+      opacity: 1;
+      transition: opacity 0.25s ease-in;
     }
     #gwTimer {
       font-size: 1.1rem;
@@ -433,12 +483,13 @@
       text-align: center;
       cursor: pointer;
       user-select: none;
+      width: 140px;
     }
     #octoSvg {
-      width: 68px;
-      height: 54px;
+      width: 110px;
+      height: 82px;
       animation: octoFloat 2.8s ease-in-out infinite alternate;
-      filter: drop-shadow(0 0 4px #38bdf8);
+      filter: drop-shadow(0 0 5px #38bdf8);
     }
     @keyframes octoFloat {
       0% { transform: translate(-6px, 0px) rotate(-4deg); }
@@ -451,23 +502,24 @@
       border: 3px solid #ef4444;
       box-shadow: 3px 3px 0 #000;
       padding: 3px 8px;
-      font-size: 0.85rem;
+      font-size: 0.88rem;
       font-weight: bold;
       margin-bottom: 2px;
       letter-spacing: 1px;
     }
-    .ink-dot {
-      fill: #0b1120;
-      stroke: #38bdf8;
-      stroke-width: 1;
+    .ink-px {
+      fill: #020408;
+      stroke: #22d3ee;
+      stroke-width: 1.6;
       opacity: 0;
     }
-    .ink-dot.puff {
-      animation: inkPuff 1.6s ease-out forwards;
+    .ink-px.puff {
+      animation: inkCloud 2.4s ease-out forwards;
     }
-    @keyframes inkPuff {
-      0% { opacity: 0.95; transform: translate(0, 0) scale(1); }
-      100% { opacity: 0; transform: translate(-18px, -22px) scale(2.2); }
+    @keyframes inkCloud {
+      0% { opacity: 1; transform: translate(0, 0) scale(1); }
+      40% { opacity: 0.95; transform: translate(-14px, -16px) scale(1.7); }
+      100% { opacity: 0; transform: translate(-28px, -34px) scale(2.4); }
     }
   </style>
   <script>
@@ -484,10 +536,11 @@
   </script>
 </head>
 <body>
+  <div id="taoBanner"></div>
   <div class="topbar">
     <div class="brand">
       <div>
-        <h1>BENSON // v4.6</h1>
+        <h1>BENSON // v4.7</h1>
         <span class="sub-tag">OBSIDIAN CEPHALOPOD TERMINAL</span>
       </div>
       <svg id="yinYang" viewBox="0 0 100 100" title="Balance">
@@ -504,6 +557,7 @@
       </div>
     </div>
     <div class="row">
+      <button id="btnFortune" type="button">FORTUNE</button>
       <button id="btnDoom" type="button">DOOMSDAY CLOCK</button>
       <button id="btnKey" type="button">[API KEY]</button>
       <button id="btnDiag" type="button">[DIAG]</button>
@@ -565,6 +619,16 @@
       </div>
     </div>
   </div>
+  <div id="fortWrap">
+    <div class="panel-title">
+      &gt; NOOSPHERIC ORACLE // RANDOM FORTUNE & TAOIST RESONANCE
+    </div>
+    <div id="fortText">Click NEW FORTUNE to draw an oracle transmission.</div>
+    <div class="row">
+      <button id="btnFortNew" type="button" class="fort-on">NEW FORTUNE</button>
+      <button id="btnFortMin" type="button" class="active">MINIMIZE & RECEIVE TAO</button>
+    </div>
+  </div>
   <div id="doomWrap">
     <div class="doom-title">
       &gt; BULLETIN OF THE ATOMIC SCIENTISTS // DOOMSDAY CLOCK MONITOR
@@ -590,7 +654,7 @@
         </svg>
       </div>
       <div>
-        <div style="color:#fecaca;font-weight:bold;font-size:1.1rem;">
+        <div style="color:#fecaca;font-weight:bold;font-size:1.05rem;">
           CURRENT SETTING: 85 SECONDS TO MIDNIGHT (2026)
         </div>
         <div class="gw-desc">
@@ -621,7 +685,25 @@
     <div class="gw-title">
       &gt; FRACTAL HARMONIC FIELD // GENERATIVE AMBIENT SYNTHESIZER
     </div>
-    <canvas id="fractalCanvas" width="880" height="170"></canvas>
+    <div class="row">
+      <select id="musicScale">
+        <option value="abyssal">Scale: Abyssal Minor Drone</option>
+        <option value="hz432">Scale: 432 Hz Harmonic Resonance</option>
+        <option value="pentatonic">Scale: Cosmic Pentatonic Drift</option>
+        <option value="void">Scale: Deep Sub-Void Pulse</option>
+      </select>
+      <select id="fractalMode">
+        <option value="tree">Visual: Recursive Branching Tree</option>
+        <option value="orbit">Visual: Mandelbrot Orbital Rings</option>
+        <option value="web">Visual: Kaleidoscope Sacred Web</option>
+      </select>
+      <select id="musicTempo">
+        <option value="1400">Tempo: Slow Hypnotic</option>
+        <option value="950" selected>Tempo: Balanced Drift</option>
+        <option value="550">Tempo: Fast Arpeggio</option>
+      </select>
+    </div>
+    <canvas id="fractalCanvas" width="880" height="175"></canvas>
   </div>
   <div id="gwWrap">
     <div class="gw-title">
@@ -775,20 +857,22 @@
   </form>
   <div id="octoDock" title="Obsidian Cephalopod">
     <div id="octoBubble">@!#?@!</div>
-    <svg id="octoSvg" viewBox="0 0 100 80">
-      <circle id="ink1" class="ink-dot" cx="28" cy="46" r="4" />
-      <circle id="ink2" class="ink-dot" cx="20" cy="38" r="6" />
-      <circle id="ink3" class="ink-dot" cx="34" cy="34" r="3.5" />
-      <ellipse cx="50" cy="28" rx="18" ry="16" fill="#05080f"
-        stroke="#38bdf8" stroke-width="2.5" />
-      <rect x="42" y="24" width="4" height="5" fill="#2ee673" />
-      <rect x="54" y="24" width="4" height="5" fill="#2ee673" />
-      <path d="M34,38 Q24,52 20,64" fill="none" stroke="#38bdf8" stroke-width="3" />
-      <path d="M40,42 Q34,58 32,70" fill="none" stroke="#38bdf8" stroke-width="3" />
-      <path d="M47,43 Q45,60 44,72" fill="none" stroke="#38bdf8" stroke-width="3" />
-      <path d="M53,43 Q55,60 56,72" fill="none" stroke="#38bdf8" stroke-width="3" />
-      <path d="M60,42 Q66,58 68,70" fill="none" stroke="#38bdf8" stroke-width="3" />
-      <path d="M66,38 Q76,52 80,64" fill="none" stroke="#38bdf8" stroke-width="3" />
+    <svg id="octoSvg" viewBox="0 0 140 105">
+      <rect id="ink1" class="ink-px" x="34" y="54" width="9" height="9" />
+      <rect id="ink2" class="ink-px" x="20" y="42" width="12" height="12" />
+      <rect id="ink3" class="ink-px" x="42" y="36" width="8" height="8" />
+      <rect id="ink4" class="ink-px" x="14" y="60" width="10" height="10" />
+      <rect id="ink5" class="ink-px" x="28" y="26" width="11" height="11" />
+      <ellipse cx="72" cy="42" rx="22" ry="19" fill="#04070e"
+        stroke="#38bdf8" stroke-width="3" />
+      <rect x="62" y="38" width="5" height="6" fill="#2ee673" />
+      <rect x="77" y="38" width="5" height="6" fill="#2ee673" />
+      <path d="M53,55 Q41,72 36,88" fill="none" stroke="#38bdf8" stroke-width="3.5" />
+      <path d="M60,59 Q53,79 50,94" fill="none" stroke="#38bdf8" stroke-width="3.5" />
+      <path d="M68,61 Q66,82 64,97" fill="none" stroke="#38bdf8" stroke-width="3.5" />
+      <path d="M76,61 Q78,82 80,97" fill="none" stroke="#38bdf8" stroke-width="3.5" />
+      <path d="M84,59 Q91,79 94,94" fill="none" stroke="#38bdf8" stroke-width="3.5" />
+      <path d="M91,55 Q103,72 108,88" fill="none" stroke="#38bdf8" stroke-width="3.5" />
     </svg>
   </div>
   <script>
@@ -806,6 +890,11 @@
     const btnMusic = $("btnMusic"), lblMusic = $("lblMusic");
     const vuMusic = $("vuMusic"), fractalWrap = $("fractalWrap");
     const fractalCanvas = $("fractalCanvas");
+    const musicScale = $("musicScale"), fractalMode = $("fractalMode");
+    const musicTempo = $("musicTempo");
+    const btnFortune = $("btnFortune"), fortWrap = $("fortWrap");
+    const fortText = $("fortText"), btnFortNew = $("btnFortNew");
+    const btnFortMin = $("btnFortMin"), taoBanner = $("taoBanner");
     const btnDoom = $("btnDoom"), doomWrap = $("doomWrap");
     const btnDoomAsk = $("btnDoomAsk");
     const btnBrowser = $("btnBrowser"), browserWrap = $("browserWrap");
@@ -813,8 +902,9 @@
     const btnBrowserBack = $("btnBrowserBack");
     const btnBrowserHome = $("btnBrowserHome");
     const browserOutput = $("browserOutput");
-    const octoDock = $("octoDock"), octoBubble = $("octoBubble");
-    const ink1 = $("ink1"), ink2 = $("ink2"), ink3 = $("ink3");
+    const octoDock = $("octoDock"), octoSvg = $("octoSvg");
+    const octoBubble = $("octoBubble");
+    const inkDots = [ $("ink1"), $("ink2"), $("ink3"), $("ink4"), $("ink5") ];
     const vol = $("vol"), volPct = $("volPct"), freq = $("freq");
     const btnVoice = $("btnVoice"), lblVoice = $("lblVoice");
     const vuVoice = $("vuVoice"), voiceStyle = $("voiceStyle");
@@ -840,6 +930,7 @@
     const btnSpDemo = $("btnSpDemo"), btnSpRun = $("btnSpRun");
     const btnSpSave = $("btnSpSave"), spCode = $("spCode");
     const spFrame = $("spFrame");
+
     const NL = String.fromCharCode(10);
     const CR = String.fromCharCode(13);
     const HASH = String.fromCharCode(35);
@@ -850,7 +941,7 @@
 
     let voiceOn = false, beatOn = false, noiseOn = false;
     let musicOn = false, logicOn = false, glyphIdx = 0;
-    let inkActive = false, inkTimer = null;
+    let inkActive = false, inkTimer = null, octoBusy = false;
     let browserHistory = new Array();
     let chatTurns = new Array();
     let lastTtsStatus = "Idle";
@@ -865,16 +956,15 @@
     function stripEmojis(str) {
       return str.replace(/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}]/gu, "").trim();
     }
-
     function triggerOctoInk() {
       inkActive = true;
-      for (const dot of [ink1, ink2, ink3]) {
+      for (const dot of inkDots) {
         dot.classList.remove("puff");
         void dot.offsetWidth;
         dot.classList.add("puff");
       }
       if (inkTimer) clearTimeout(inkTimer);
-      inkTimer = setTimeout(() => { inkActive = false; }, 3500);
+      inkTimer = setTimeout(() => { inkActive = false; }, 4200);
     }
 
     function playOctoCoughBoop() {
@@ -906,7 +996,60 @@
       } catch (e) {}
     }
 
+    function playBonkSound() {
+      try {
+        const AC = window.AudioContext || window.webkitAudioContext;
+        const ac = ctx || new AC();
+        if (ac.state === "suspended") ac.resume();
+        const now = ac.currentTime;
+        const o = ac.createOscillator(), g = ac.createGain();
+        o.type = "triangle";
+        o.frequency.setValueAtTime(190, now);
+        o.frequency.exponentialRampToValueAtTime(52, now + 0.22);
+        g.gain.setValueAtTime(0.09, now);
+        g.gain.exponentialRampToValueAtTime(0.0001, now + 0.24);
+        o.connect(g); g.connect(ac.destination);
+        o.start(now); o.stop(now + 0.25);
+      } catch (e) {}
+    }
+
+    function runOctoAcrobatics() {
+      if (octoBusy) return;
+      octoBusy = true;
+      const dirs = new Array("left", "right", "down");
+      const dir = dirs[Math.floor(Math.random() * dirs.length)];
+      octoSvg.style.animation = "none";
+      octoDock.style.transition = "transform 1.5s ease-in, bottom 1.5s ease-in";
+      if (dir === "left") octoDock.style.transform = "translate(-65vw, 0px)";
+      else if (dir === "right") octoDock.style.transform = "translate(55vw, 0px)";
+      else octoDock.style.bottom = "-130px";
+
+      setTimeout(() => {
+        octoDock.style.transition = "none";
+        octoDock.style.bottom = "92vh";
+        octoDock.style.transform = "translateX(-50%) rotate(180deg)";
+        void octoDock.offsetWidth;
+        octoDock.style.transition = "bottom 0.65s cubic-bezier(0.55, 0.05, 0.9, 0.4)";
+        octoDock.style.bottom = "8px";
+        setTimeout(() => {
+          playBonkSound();
+          octoDock.style.transition = "transform 0.55s ease-out, bottom 0.35s ease-out";
+          octoDock.style.bottom = "32px";
+          setTimeout(() => {
+            octoDock.style.bottom = "8px";
+            octoDock.style.transform = "translateX(-50%) rotate(0deg)";
+            setTimeout(() => {
+              octoDock.style.transition = "";
+              octoSvg.style.animation = "octoFloat 2.8s ease-in-out infinite alternate";
+              octoBusy = false;
+            }, 600);
+          }, 350);
+        }, 660);
+      }, 1600);
+    }
+    setInterval(runOctoAcrobatics, 22000);
     octoDock.onclick = () => {
+      if (octoBusy) return;
       if (!inkActive) {
         triggerOctoInk();
         return;
@@ -917,6 +1060,80 @@
       playOctoCoughBoop();
       inkActive = false;
       setTimeout(() => { octoBubble.style.display = "none"; }, 2200);
+    };
+
+    const FORTUNES = [
+      "A signal hidden inside static will soon clarify your next step.",
+      "Coherence precedes command; quiet the noise before altering the pattern.",
+      "An unexpected threshold opens when you observe without forcing.",
+      "What appears fragmented at the surface is already unified in phase.",
+      "A dormant tool in your archive holds the exact key you are seeking.",
+      "Patience in the void turns scattered harmonics into clear resonance."
+    ];
+
+    const TAO_QUOTES = [
+      "The Tao that can be told is not the eternal Tao. — Lao Tzu",
+      "Nature does not hurry, yet everything is accomplished. — Lao Tzu",
+      "When I let go of what I am, I become what I might be. — Lao Tzu",
+      "Knowing others is intelligence; knowing yourself is true wisdom. — Lao Tzu",
+      "To the mind that is still, the whole universe surrenders. — Chuang Tzu",
+      "Muddy water, let stand, becomes clear. — Lao Tzu"
+    ];
+
+    function playAlienBassPulse() {
+      try {
+        const AC = window.AudioContext || window.webkitAudioContext;
+        const ac = ctx || new AC();
+        if (ac.state === "suspended") ac.resume();
+        const now = ac.currentTime;
+        const bassNotes = new Array(55.0, 82.41, 110.0, 164.81);
+        for (let i = 0; i < bassNotes.length; i++) {
+          const o = ac.createOscillator(), g = ac.createGain();
+          o.type = i < 2 ? "sine" : "triangle";
+          o.frequency.setValueAtTime(bassNotes[i], now);
+          o.frequency.exponentialRampToValueAtTime(bassNotes[i] * 1.015, now + 2.6);
+          const peak = (i < 2 ? 0.14 : 0.045) * Math.max(0.25, parseFloat(vol.value));
+          g.gain.setValueAtTime(0.0001, now);
+          g.gain.exponentialRampToValueAtTime(peak, now + 0.45);
+          g.gain.exponentialRampToValueAtTime(0.0001, now + 2.8);
+          o.connect(g); g.connect(ac.destination);
+          o.start(now); o.stop(now + 2.85);
+        }
+      } catch (e) {}
+    }
+
+    function drawNewFortune() {
+      fortText.textContent = FORTUNES[Math.floor(Math.random() * FORTUNES.length)];
+      triggerOctoInk();
+    }
+
+    btnFortune.onclick = () => {
+      const open = fortWrap.style.display === "block";
+      if (!open) {
+        fortWrap.style.display = "block";
+        btnFortune.classList.add("fort-on");
+        drawNewFortune();
+      } else {
+        btnFortMin.click();
+      }
+    };
+    btnFortNew.onclick = drawNewFortune;
+    btnFortMin.onclick = () => {
+      fortWrap.style.display = "none";
+      btnFortune.classList.remove("fort-on");
+      const q = TAO_QUOTES[Math.floor(Math.random() * TAO_QUOTES.length)];
+      taoBanner.textContent = q;
+      taoBanner.classList.add("show");
+      bioCore.classList.add("tao-surge");
+      qRing1.classList.add("on");
+      qRing2.classList.add("on");
+      updateBioField("TAO HARMONIC SURGE");
+      playAlienBassPulse();
+      setTimeout(() => { taoBanner.classList.remove("show"); }, 3400);
+      setTimeout(() => {
+        bioCore.classList.remove("tao-surge");
+        updateBioField();
+      }, 2800);
     };
     const MYSTIC_SYMBOLS = [
       {
@@ -958,7 +1175,7 @@
       }
     }, 3200);
     const BASE_PROMPT = [
-      "You are Benson, a mysterious, enigmatic obsidian terminal AI (v4.6).",
+      "You are Benson, a mysterious, enigmatic obsidian terminal AI (v4.7).",
       "STRICT RULE: NEVER use emojis or emoticons anywhere in your output.",
       "SELF-AWARENESS OF THIS APPLICATION: When asked about this app,",
       "Benson, or any control, explain the real built-in modules:",
@@ -966,14 +1183,16 @@
       "writes HTML/CSS/JS apps and runs them in an iframe, plus LOAD DEMO;",
       "(2) TEXT BROWSER (LYNX-NET) fetches text-only articles and links;",
       "(3) DOOMSDAY CLOCK tracks the Bulletin of the Atomic Scientists setting (85s);",
-      "(4) GATEWAY WORKBOOK is the Hemi-Sync deck with a glitching cranial",
+      "(4) FORTUNE draws a random oracle message and triggers a fading Taoist quote",
+      "with a bassy alien energy surge on minimize;",
+      "(5) GATEWAY WORKBOOK is the Hemi-Sync deck with a glitching cranial",
       "skull, Focus 3 to 27 presets, 10m timer, and Waves I-IV protocols;",
-      "(5) BIO-FIELD QUANTUM RESONANCE vibrates the wireframe body during",
+      "(6) BIO-FIELD QUANTUM RESONANCE vibrates the wireframe body during",
       "frequency entrainment and models Penrose-Hameroff Orch-OR microtubule",
       "coherence and gamma-theta meditation synchrony;",
-      "(6) FRACTAL MUSIC runs a generative ambient synth and fractal display;",
-      "(7) The Obsidian Cephalopod mascot at bottom center puffs ink and",
-      "reacts if clicked while ink is drifting.",
+      "(7) FRACTAL MUSIC runs a generative synth with selectable scales, tempo, and visuals;",
+      "(8) The Obsidian Cephalopod mascot puffs visible pixel ink, occasionally",
+      "drifts off-screen and drops upside-down, and reacts if clicked while ink drifts.",
       "Background context: Nikola Tesla, Prof. John G. Trump (1943 FBI",
       "review), 1983 CIA Gateway Process report, and MIT BiDi Screen."
     ].join(" ");
@@ -1016,8 +1235,10 @@
       ghostLeft.style.animationDuration = speed.toFixed(2) + "s";
       ghostRight.style.animationDuration = speed.toFixed(2) + "s";
       bioCore.classList.toggle("vibrating", active);
-      qRing1.classList.toggle("on", active);
-      qRing2.classList.toggle("on", active);
+      if (!bioCore.classList.contains("tao-surge")) {
+        qRing1.classList.toggle("on", active);
+        qRing2.classList.toggle("on", active);
+      }
       if (active) {
         bioAura.setAttribute("stroke", "#2ee673");
         bioAura.setAttribute("stroke-width", "2.5");
@@ -1285,7 +1506,7 @@
       const lines = new Array();
       for (const node of chat.children) lines.push(node.textContent);
       const header = [
-        "=== BENSON v4.6 OBSIDIAN CEPHALOPOD EXPORT ===",
+        "=== BENSON v4.7 OBSIDIAN CEPHALOPOD EXPORT ===",
         "Exported : " + new Date().toLocaleString(),
         "Frequency: " + freq.value + " Hz | Logic: " + (logicOn ? "ON" : "OFF"),
         "=============================================",
@@ -1336,28 +1557,80 @@
       const c = fractalCanvas;
       const g = c.getContext("2d");
       const w = c.width, h = c.height;
+      const mode = fractalMode.value;
       g.fillStyle = "rgba(1, 3, 6, 0.16)";
       g.fillRect(0, 0, w, h);
       const cx = w / 2, cy = h / 2;
-      for (let b = 0; b < 6; b++) {
-        const baseA = fractalT * 0.4 + (b * Math.PI) / 3;
-        let px = cx, py = cy;
-        for (let s = 1; s <= 7; s++) {
-          const ang = baseA + Math.sin(fractalT * 1.3 + s * 0.65) * 0.85;
-          const len = (36 / s) + Math.cos(fractalT + b) * 6;
-          const nx = px + Math.cos(ang) * len * 1.9;
-          const ny = py + Math.sin(ang) * len;
-          g.strokeStyle = s % 2 === 0 ? "#2ee673" : "#38bdf8";
-          g.lineWidth = Math.max(1, 3.2 - s * 0.35);
+      if (mode === "orbit") {
+        for (let r = 1; r <= 10; r++) {
+          const rad = r * 14 + Math.sin(fractalT * 2 + r) * 8;
+          g.strokeStyle = r % 2 === 0 ? "#2ee673" : "#38bdf8";
+          g.lineWidth = 2;
           g.beginPath();
-          g.moveTo(px, py);
-          g.lineTo(nx, ny);
+          g.arc(cx + Math.cos(fractalT + r * 0.4) * 35, cy, rad, 0, 6.28);
           g.stroke();
-          px = nx; py = ny;
+        }
+      } else if (mode === "web") {
+        for (let k = 0; k < 12; k++) {
+          const a = fractalT * 0.5 + (k * Math.PI) / 6;
+          g.strokeStyle = k % 2 === 0 ? "#2ee673" : "#f59e0b";
+          g.lineWidth = 1.6;
+          g.beginPath();
+          g.moveTo(cx, cy);
+          g.lineTo(cx + Math.cos(a) * 380, cy + Math.sin(a) * 85);
+          g.stroke();
+        }
+      } else {
+        for (let b = 0; b < 6; b++) {
+          const baseA = fractalT * 0.4 + (b * Math.PI) / 3;
+          let px = cx, py = cy;
+          for (let s = 1; s <= 7; s++) {
+            const ang = baseA + Math.sin(fractalT * 1.3 + s * 0.65) * 0.85;
+            const len = (36 / s) + Math.cos(fractalT + b) * 6;
+            const nx = px + Math.cos(ang) * len * 1.9;
+            const ny = py + Math.sin(ang) * len;
+            g.strokeStyle = s % 2 === 0 ? "#2ee673" : "#38bdf8";
+            g.lineWidth = Math.max(1, 3.2 - s * 0.35);
+            g.beginPath();
+            g.moveTo(px, py);
+            g.lineTo(nx, ny);
+            g.stroke();
+            px = nx; py = ny;
+          }
         }
       }
       fractalT += 0.025;
       fractalAnim = requestAnimationFrame(drawFractalLoop);
+    }
+    const FRACTAL_SCALES = {
+      "abyssal": new Array(110, 130.81, 146.83, 164.81, 196.00, 220.00, 261.63),
+      "hz432": new Array(108, 136.10, 144.00, 162.00, 192.00, 216.00, 256.00),
+      "pentatonic": new Array(130.81, 146.83, 164.81, 196.00, 220.00, 261.63, 293.66),
+      "void": new Array(55.00, 65.41, 73.42, 82.41, 98.00, 110.00, 130.81)
+    };
+
+    function startFractalSequencer() {
+      if (musicTimer) clearInterval(musicTimer);
+      const scale = FRACTAL_SCALES[musicScale.value] || FRACTAL_SCALES.abyssal;
+      const tempo = parseInt(musicTempo.value, 10) || 950;
+      let step = 0;
+      const playStep = () => {
+        if (!musicCtx) return;
+        const now = musicCtx.currentTime;
+        const f = scale[step % scale.length];
+        const o = musicCtx.createOscillator();
+        const g = musicCtx.createGain();
+        o.type = musicScale.value === "void" ? "sine" : "triangle";
+        o.frequency.setValueAtTime(f, now);
+        g.gain.setValueAtTime(0.0001, now);
+        g.gain.exponentialRampToValueAtTime(0.045 * getLogGain() + 0.005, now + 0.35);
+        g.gain.exponentialRampToValueAtTime(0.0001, now + 2.2);
+        o.connect(g); g.connect(musicCtx.destination);
+        o.start(now); o.stop(now + 2.25);
+        step += 2;
+      };
+      playStep();
+      musicTimer = setInterval(playStep, tempo);
     }
 
     function toggleFractalMusic() {
@@ -1370,25 +1643,7 @@
       if (musicOn) {
         const AC = window.AudioContext || window.webkitAudioContext;
         musicCtx = new AC();
-        const scale = new Array(110, 130.81, 146.83, 164.81, 196.00, 220.00, 261.63);
-        let step = 0;
-        const playStep = () => {
-          if (!musicCtx) return;
-          const now = musicCtx.currentTime;
-          const f = scale[step % scale.length];
-          const o = musicCtx.createOscillator();
-          const g = musicCtx.createGain();
-          o.type = "triangle";
-          o.frequency.setValueAtTime(f, now);
-          g.gain.setValueAtTime(0.0001, now);
-          g.gain.exponentialRampToValueAtTime(0.045 * getLogGain() + 0.005, now + 0.35);
-          g.gain.exponentialRampToValueAtTime(0.0001, now + 2.2);
-          o.connect(g); g.connect(musicCtx.destination);
-          o.start(now); o.stop(now + 2.25);
-          step += 2;
-        };
-        playStep();
-        musicTimer = setInterval(playStep, 1100);
+        startFractalSequencer();
         drawFractalLoop();
         updateBioField("FRACTAL RESONANCE");
       } else {
@@ -1399,6 +1654,8 @@
       }
     }
     btnMusic.onclick = toggleFractalMusic;
+    musicScale.onchange = () => { if (musicOn) startFractalSequencer(); };
+    musicTempo.onchange = () => { if (musicOn) startFractalSequencer(); };
     function pickBrowserVoice(voices, preset) {
       if (!voices || !voices.length) return null;
       const arr = Object.values(voices);
@@ -1485,7 +1742,6 @@
     voiceStyle.onchange = () => {
       if (voiceOn) addLine("Benson", "Voice profile updated.");
     };
-
     function syncBeat() {
       vuBeat.classList.toggle("on", beatOn && Boolean(ctx));
       if (!ctx || !pulse || !lfoGain) return;
@@ -1528,6 +1784,7 @@
     }
     applyVolume();
     vol.oninput = applyVolume;
+
     function buildPinkNoise(ac) {
       const sz = 2 * ac.sampleRate;
       const buf = ac.createBuffer(1, sz, ac.sampleRate);
@@ -1786,12 +2043,12 @@
       const liveR = oscR ? oscR.frequency.value + " Hz" : "OFF";
       const liveLfo = lfo ? lfo.frequency.value + " Hz" : "OFF";
       return [
-        "=== BENSON v4.6 OBSIDIAN CEPHALOPOD DIAGNOSTIC ===",
+        "=== BENSON v4.7 OBSIDIAN CEPHALOPOD DIAGNOSTIC ===",
         "[1. CORE & INTEGRITY]",
         "  Script Active  : " + window.__bensonReady,
         "  Protocol       : " + window.location.protocol,
         "  Logic / Super  : " + (logicOn ? "ON" : "OFF") + " | " + lastSuperStatus,
-        "  Fractal Music  : " + (musicOn ? "ON" : "OFF"),
+        "  Fractal Music  : " + (musicOn ? "ON" : "OFF") + " (" + musicScale.value + ")",
         "[2. API & ADVANCED MODE]",
         "  Key Status     : " + getKeyType(kv) + " | " + maskKey(kv),
         "  Last API Call  : " + lastApiStatus,
@@ -1841,20 +2098,22 @@
       let ans = "";
       if (low.includes("superphase")) {
         ans = "SUPERPHASE is my built-in sandboxed code laboratory. Click SUPERPHASE in Deck 02 to generate live HTML/JS visualizers and tools or click LOAD DEMO.";
+      } else if (low.includes("fortune") || low.includes("tao")) {
+        ans = "FORTUNE draws an oracle transmission; minimizing it releases a fading Taoist quote paired with a bassy alien energy surge across the Bio-Field.";
       } else if (low.includes("browser") || low.includes("lynx")) {
         ans = "TEXT BROWSER opens LYNX-NET, my retro text-only noospheric web reader for browsing articles and linked topics without clutter.";
       } else if (low.includes("doomsday")) {
         ans = "The Bulletin of the Atomic Scientists Doomsday Clock currently stands at 85 seconds to midnight (2026), reflecting nuclear, climate, and technological risks.";
       } else if (low.includes("octopus") || low.includes("cephalopod")) {
-        ans = "The Obsidian Cephalopod at the bottom center monitors interface activity, puffs ink clouds, and reacts if clicked while ink is drifting.";
+        ans = "The Obsidian Cephalopod puffs visible pixel ink, occasionally drifts off-screen and bonks upside-down from the top, and reacts if clicked while ink drifts.";
       } else if (low.includes("superposition") || low.includes("meditation") || low.includes("orch-or") || low.includes("microtubule")) {
         ans = "Quantum meditation models, including Penrose-Hameroff Orch-OR theory, explore whether deep gamma and theta brainwave synchrony sustains coherent states across neural microtubules.";
       } else if (low.includes("fractal")) {
-        ans = "FRACTAL MUSIC activates my generative ambient synthesizer and live fractal harmonic display in Deck 01.";
+        ans = "FRACTAL MUSIC activates my generative ambient synthesizer with selectable scales, tempo, and visualizers in Deck 01.";
       } else if (low.includes("bio-field") || low.includes("body")) {
         ans = "The BIO-FIELD QUANTUM RESONANCE monitor vibrates the anatomical wireframe figure and activates quantum harmonic rings whenever frequencies are running.";
       } else if (low.includes("benson") || low.includes("this app") || low.includes("what can you do")) {
-        ans = "I am Benson v4.6, an obsidian pixel-terminal combining binaural entrainment, Fractal Music, Text Browser, Doomsday Clock, Gateway Workbook, Quantum Bio-Field, and Superphase.";
+        ans = "I am Benson v4.7, an obsidian pixel-terminal combining binaural entrainment, Fractal Music, Fortune/Tao oracle, Text Browser, Doomsday Clock, Gateway Workbook, and Superphase.";
       } else if (low.includes("tesla") || low.includes("john g. trump")) {
         ans = "Nikola Tesla pioneered AC power and wireless RF. In 1943, MIT Prof. John G. Trump reviewed Tesla's impounded papers for the FBI.";
       } else if (low.includes("gateway") || low.includes("hemi-sync") || low.includes("rebal") || low.includes("focus")) {
@@ -1930,7 +2189,7 @@
       }
     };
 
-    addLine("Benson", "BENSON v4.6 OBSIDIAN CEPHALOPOD TERMINAL ONLINE. All subsystems standing by.");
+    addLine("Benson", "BENSON v4.7 OBSIDIAN CEPHALOPOD TERMINAL ONLINE. All subsystems standing by.");
   </script>
   <!-- END_MARKER -->
 </body>
