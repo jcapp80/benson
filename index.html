@@ -2,14 +2,14 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <title>Benson v3.3</title>
+  <title>Benson v4.0 — Superphase</title>
   <style>
     body {
       font-family: system-ui, sans-serif;
       background: #0b0e14;
       color: #f1f5f9;
       padding: 24px;
-      max-width: 800px;
+      max-width: 840px;
       margin: auto;
       font-size: 16px;
     }
@@ -33,7 +33,7 @@
       margin-bottom: 12px;
       align-items: center;
     }
-    button, select, input {
+    button, select, input, textarea {
       padding: 9px 13px;
       border-radius: 6px;
       border: 1px solid #334155;
@@ -46,6 +46,7 @@
     button.active { background: #2563eb; border-color: #3b82f6; }
     button.adv-on { background: #15803d; border-color: #22c55e; }
     button.logic-on { background: #6d28d9; border-color: #8b5cf6; }
+    button.super-on { background: #b45309; border-color: #f59e0b; }
     button.danger { background: #7f1d1d; border-color: #ef4444; }
     button:disabled, input:disabled { opacity: 0.55; }
     .vol-wrap {
@@ -59,24 +60,17 @@
     }
     #vol { width: 95px; padding: 0; accent-color: #38bdf8; }
     #volPct { min-width: 38px; text-align: right; color: #94a3b8; }
-    #keyBox {
+    #keyBox, #diagWrap, #superWrap {
       display: none;
-      gap: 8px;
       margin-bottom: 12px;
-      padding: 10px;
+      padding: 12px;
       background: #0f172a;
       border: 1px solid #334155;
       border-radius: 6px;
     }
+    #diagWrap { border-color: #f59e0b; }
+    #superWrap { border-color: #f59e0b; }
     #apiKey { flex: 1; background: #090c10; font-weight: normal; }
-    #diagWrap {
-      display: none;
-      background: #0f172a;
-      border: 1px solid #f59e0b;
-      border-radius: 6px;
-      padding: 12px;
-      margin-bottom: 12px;
-    }
     #diagBox {
       color: #fde68a;
       font-family: monospace;
@@ -85,12 +79,36 @@
       line-height: 1.45;
       margin-bottom: 10px;
     }
+    .super-title {
+      color: #fbbf24;
+      font-weight: bold;
+      margin-bottom: 8px;
+    }
+    #spPrompt { flex: 1; background: #090c10; font-weight: normal; }
+    #spCode {
+      width: 100%;
+      box-sizing: border-box;
+      height: 130px;
+      background: #090c10;
+      color: #a7f3d0;
+      font-family: monospace;
+      font-size: 0.85rem;
+      font-weight: normal;
+      margin: 8px 0;
+    }
+    #spFrame {
+      width: 100%;
+      height: 240px;
+      border: 1px solid #334155;
+      border-radius: 6px;
+      background: #05070a;
+    }
     #chat {
       background: #090c10;
       border: 1px solid #2d3748;
       border-radius: 6px;
       padding: 16px;
-      height: 320px;
+      height: 290px;
       overflow-y: auto;
       white-space: pre-wrap;
       margin-bottom: 12px;
@@ -147,14 +165,30 @@
   </div>
   <div class="row">
     <button id="btnVoice" type="button">Voice: OFF</button>
-    <select id="voiceStyle">
-      <option value="browser">Standard Browser Voice</option>
-    </select>
+    <select id="voiceStyle"></select>
     <button id="btnLogic" type="button">Logic: OFF</button>
+    <button id="btnSuper" type="button">Superphase</button>
     <button id="btnExport" type="button">Export</button>
     <button id="btnClear" type="button">Clear</button>
     <button id="btnKey" type="button">API Key</button>
     <button id="btnDiag" type="button">Diag</button>
+  </div>
+  <div id="superWrap">
+    <div class="super-title">
+      SUPERPHASE — Sandboxed AI Code Environment
+    </div>
+    <div class="row">
+      <input id="spPrompt" type="text"
+        placeholder="Describe a mini-app, visualizer, or tool to build..." />
+      <button id="btnSpGen" type="button" class="super-on">
+        Generate & Run
+      </button>
+      <button id="btnSpRun" type="button" class="active">Run Code</button>
+      <button id="btnSpSave" type="button">Download .html</button>
+    </div>
+    <textarea id="spCode" spellcheck="false"
+      placeholder="Generated HTML/JS code appears here..."></textarea>
+    <iframe id="spFrame" sandbox="allow-scripts"></iframe>
   </div>
   <div id="diagWrap">
     <div id="diagBox"></div>
@@ -183,18 +217,22 @@
     const btnBeat = $("btnBeat"), btnNoise = $("btnNoise");
     const vol = $("vol"), volPct = $("volPct"), freq = $("freq");
     const btnVoice = $("btnVoice"), voiceStyle = $("voiceStyle");
-    const btnLogic = $("btnLogic"), btnExport = $("btnExport");
-    const btnClear = $("btnClear"), btnKey = $("btnKey");
-    const btnDiag = $("btnDiag"), diagWrap = $("diagWrap");
-    const diagBox = $("diagBox"), btnCopyDiag = $("btnCopyDiag");
-    const keyBox = $("keyBox"), apiKey = $("apiKey");
-    const btnSave = $("btnSave"), btnResetKey = $("btnResetKey");
-
+    const btnLogic = $("btnLogic"), btnSuper = $("btnSuper");
+    const btnExport = $("btnExport"), btnClear = $("btnClear");
+    const btnKey = $("btnKey"), btnDiag = $("btnDiag");
+    const diagWrap = $("diagWrap"), diagBox = $("diagBox");
+    const btnCopyDiag = $("btnCopyDiag"), keyBox = $("keyBox");
+    const apiKey = $("apiKey"), btnSave = $("btnSave");
+    const btnResetKey = $("btnResetKey"), superWrap = $("superWrap");
+    const spPrompt = $("spPrompt"), btnSpGen = $("btnSpGen");
+    const btnSpRun = $("btnSpRun"), btnSpSave = $("btnSpSave");
+    const spCode = $("spCode"), spFrame = $("spFrame");
     const NL = String.fromCharCode(10);
     const CR = String.fromCharCode(13);
     const HASH = String.fromCharCode(35);
     const SLASH = String.fromCharCode(47);
     const DOT = String.fromCharCode(46);
+    const TICK = String.fromCharCode(96);
     const STORAGE_KEY = "benson_v3_key";
 
     let voiceOn = false, beatOn = false, noiseOn = false;
@@ -202,6 +240,7 @@
     let chatTurns = new Array();
     let lastTtsStatus = "Idle";
     let lastApiStatus = "Not called yet";
+    let lastSuperStatus = "Idle";
     let ctx = null, oscL = null, oscR = null;
     let master = null, pulse = null, lfo = null, lfoGain = null;
     let noiseNode = null, noiseGain = null;
@@ -219,6 +258,14 @@
       "LOGIC MODE ACTIVE: Break your response into 3 short,",
       "numbered deductive steps: 1) Premise, 2) Inference,",
       "3) Conclusion. Keep each step crisp and clear."
+    ].join(" ");
+
+    const SUPER_PROMPT = [
+      "You are Benson's Superphase code generator.",
+      "Output ONLY a complete, self-contained HTML document",
+      "(with inline CSS and JS) that runs inside a sandboxed",
+      "iframe on a dark background (#05070a) with bright text.",
+      "Do not include markdown fences or explanations—only HTML."
     ].join(" ");
 
     function firstOf(arr) {
@@ -283,29 +330,30 @@
       return "https:" + SLASH + SLASH + path +
         ":generateContent?key=" + encodeURIComponent(key);
     }
-    function populateVoiceMenu(isGoogle) {
+    function populateVoiceMenu() {
       const prev = voiceStyle.value;
       voiceStyle.innerHTML = "";
-      if (isGoogle) {
-        const list = [
-          { v: "Charon", t: "Charon (Deep Elder Sage)" },
-          { v: "Alnilam", t: "Alnilam (Wise Mentor)" },
-          { v: "Orus", t: "Orus (Calm Scholar)" },
-          { v: "Fenrir", t: "Fenrir (Warm Resonant)" }
-        ];
-        for (const item of list) {
-          const opt = document.createElement("option");
-          opt.value = item.v;
-          opt.textContent = item.t;
-          voiceStyle.appendChild(opt);
-        }
-        if (prev && prev !== "browser") voiceStyle.value = prev;
-      } else {
+      const list = [
+        { v: "sage", t: "Elder Sage (Deep Wise Master)" },
+        { v: "scholar", t: "Calm Scholar (Measured)" },
+        { v: "warm", t: "Warm Storyteller (Resonant)" },
+        { v: "neutral", t: "Standard Clear Voice" }
+      ];
+      for (const item of list) {
         const opt = document.createElement("option");
-        opt.value = "browser";
-        opt.textContent = "Standard Browser Voice";
+        opt.value = item.v;
+        opt.textContent = item.t;
         voiceStyle.appendChild(opt);
       }
+      if (prev) voiceStyle.value = prev;
+      if (!voiceStyle.value) voiceStyle.value = "sage";
+    }
+
+    if ("speechSynthesis" in window) {
+      window.speechSynthesis.getVoices();
+      window.speechSynthesis.onvoiceschanged = () => {
+        window.speechSynthesis.getVoices();
+      };
     }
 
     try {
@@ -317,14 +365,13 @@
     function syncAdvancedMode() {
       const kv = apiKey.value.trim();
       const hasKey = kv.length > 0;
-      const isGoogle = hasKey && !kv.startsWith("gsk_");
       btnKey.textContent = hasKey ? "API Key: ON" : "API Key";
       btnKey.classList.toggle("adv-on", hasKey);
       yinYang.style.display = hasKey ? "block" : "none";
-      populateVoiceMenu(isGoogle);
+      populateVoiceMenu();
       status.style.color = "#4ade80";
       status.textContent = hasKey
-        ? "Script Active — Advanced AI Mode (" + freq.value + " Hz)"
+        ? "Script Active — Advanced AI + Superphase (" + freq.value + " Hz)"
         : "Script Active — Standard Mode (" + freq.value + " Hz)";
     }
     syncAdvancedMode();
@@ -346,7 +393,7 @@
       keyBox.style.display = "none";
       if (!ext) addLine("Benson", "No key. Standard Mode active.");
       else addLine("Benson", getKeyType(ext) + " saved (" +
-        maskKey(ext) + "). Advanced Mode active.");
+        maskKey(ext) + "). Advanced Mode + Superphase active.");
       input.focus();
     };
 
@@ -374,88 +421,72 @@
       for (const node of chat.children) {
         lines.push(node.textContent);
       }
-      const blob = new Blob([lines.join(NL + NL)], {
-        type: "text/plain"
-      });
+      const header = [
+        "=== BENSON v4.0 SESSION EXPORT ===",
+        "Exported : " + new Date().toLocaleString(),
+        "Frequency: " + freq.value + " Hz | Logic: " + (logicOn ? "ON" : "OFF"),
+        "==================================",
+        ""
+      ].join(NL);
+      let body = header + lines.join(NL + NL);
+      if (spCode.value.trim()) {
+        body += NL + NL + "=== SUPERPHASE SANDBOX CODE ===" + NL + spCode.value;
+      }
+      const blob = new Blob([body], { type: "text/plain;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
-      a.href = URL.createObjectURL(blob);
-      a.download = "benson_chat.txt";
+      a.href = url;
+      a.download = "benson_session_" + Date.now() + ".txt";
+      document.body.appendChild(a);
       a.click();
+      document.body.removeChild(a);
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+      addLine("Benson", "Session exported (" + lines.length + " messages saved to .txt).");
     };
-
-    function pcmToWav(b64) {
-      const bin = atob(b64), len = bin.length;
-      const buf = new ArrayBuffer(44 + len), v = new DataView(buf);
-      const ws = (o, s) => {
-        for (let i = 0; i < s.length; i++) v.setUint8(o + i, s.charCodeAt(i));
-      };
-      ws(0, "RIFF"); v.setUint32(4, 36 + len, true);
-      ws(8, "WAVE"); ws(12, "fmt ");
-      v.setUint32(16, 16, true); v.setUint16(20, 1, true);
-      v.setUint16(22, 1, true); v.setUint32(24, 24000, true);
-      v.setUint32(28, 48000, true); v.setUint16(32, 2, true);
-      v.setUint16(34, 16, true); ws(36, "data");
-      v.setUint32(40, len, true);
-      for (let i = 0; i < len; i++) v.setUint8(44 + i, bin.charCodeAt(i));
-      return URL.createObjectURL(new Blob([buf], { type: "audio/wav" }));
+    function pickBrowserVoice(voices, preset) {
+      if (!voices || !voices.length) return null;
+      const arr = Object.values(voices);
+      if (preset === "sage") {
+        const cn = arr.find((v) => v.lang &&
+          (v.lang.includes("zh") || v.lang.includes("CN") ||
+           v.lang.includes("HK") || v.lang.includes("TW")));
+        if (cn) return cn;
+        const deep = arr.find((v) => v.name &&
+          (v.name.includes("Male") || v.name.includes("Daniel") ||
+           v.name.includes("David") || v.name.includes("Guy") ||
+           v.name.includes("George")));
+        if (deep) return deep;
+      }
+      return arr.find((v) => v.lang && v.lang.startsWith("en")) || firstOf(arr);
     }
-    async function say(txt) {
+
+    function say(txt) {
       if (!voiceOn) return;
-      if (audioEl) { audioEl.pause(); audioEl = null; }
       if ("speechSynthesis" in window) window.speechSynthesis.cancel();
       const clean = txt.split("*").join("").split(HASH).join("")
         .split("_").join("").trim();
-      const key = apiKey.value.trim();
-
-      const fallbackTTS = (reason) => {
-        lastTtsStatus = "Browser TTS (" + reason + ")";
-        if (!("speechSynthesis" in window)) return;
-        const u = new SpeechSynthesisUtterance(clean);
-        u.lang = "en-US"; u.pitch = 0.85; u.rate = 0.92;
-        u.volume = Math.min(1, Math.max(0.05, parseFloat(vol.value)));
-        window.speechSynthesis.speak(u);
-      };
-
-      if (!key || key.startsWith("gsk_")) {
-        fallbackTTS(key ? "Groq Browser Voice" : "Standard Mode");
+      if (!("speechSynthesis" in window)) {
+        lastTtsStatus = "Unsupported in browser";
         return;
       }
-      lastTtsStatus = "Requesting Neural Audio (" +
-        voiceStyle.value + ")...";
-      try {
-        const url = getEndpoint("gemini-2.5-flash-preview-tts", key);
-        const payload = {
-          contents: [{
-            role: "user",
-            parts: [{ text: "Speak in a calm, wise tone: " + clean }]
-          }],
-          generationConfig: {
-            responseModalities: ["AUDIO"],
-            speechConfig: {
-              voiceConfig: {
-                prebuiltVoiceConfig: { voiceName: voiceStyle.value }
-              }
-            }
-          }
-        };
-        const r = await fetch(url, {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify(payload)
-        });
-        const d = await r.json();
-        if (d && d.error) throw new Error(d.error.message);
-        const cand = firstOf(d && d.candidates);
-        const part = firstOf(cand && cand.content && cand.content.parts);
-        const b64 = part && part.inlineData && part.inlineData.data;
-        if (!b64) throw new Error("Empty audio");
-        audioEl = new Audio(pcmToWav(b64));
-        audioEl.volume = Math.min(1, Math.max(0.05, parseFloat(vol.value)));
-        audioEl.play();
-        lastTtsStatus = "Neural Audio OK (" + voiceStyle.value + ")";
-      } catch (err) {
-        fallbackTTS("Fallback: " + (err && err.message ? err.message : "err"));
+      const u = new SpeechSynthesisUtterance(clean);
+      const preset = voiceStyle.value;
+      const voices = window.speechSynthesis.getVoices();
+      const chosen = pickBrowserVoice(voices, preset);
+      if (chosen) u.voice = chosen;
+      if (preset === "sage") {
+        u.pitch = 0.72; u.rate = 0.84;
+      } else if (preset === "scholar") {
+        u.pitch = 0.90; u.rate = 0.92;
+      } else if (preset === "warm") {
+        u.pitch = 0.82; u.rate = 0.95;
+      } else {
+        u.pitch = 1.0; u.rate = 1.0;
       }
+      u.volume = Math.min(1, Math.max(0.05, parseFloat(vol.value)));
+      window.speechSynthesis.speak(u);
+      lastTtsStatus = "Browser TTS (" + preset +
+        (chosen ? ": " + chosen.name : "") + ")";
     }
 
     function addLine(who, txt) {
@@ -478,11 +509,14 @@
       btnVoice.textContent = voiceOn ? "Voice: ON" : "Voice: OFF";
       btnVoice.classList.toggle("active", voiceOn);
       if (!voiceOn) {
-        if (audioEl) { audioEl.pause(); audioEl = null; }
         if ("speechSynthesis" in window) window.speechSynthesis.cancel();
         lastTtsStatus = "Muted (Voice OFF)";
       } else addLine("Benson", "Voice is now on.");
       input.focus();
+    };
+
+    voiceStyle.onchange = () => {
+      if (voiceOn) addLine("Benson", "Voice preset updated.");
     };
 
     function syncBeat() {
@@ -514,7 +548,6 @@
         btnAudio.textContent = "Audio: ON (" + hz + " Hz)";
       }
     };
-
     function applyVolume() {
       volPct.textContent = Math.round(parseFloat(vol.value) * 100) + "%";
       try { localStorage.setItem("benson_v3_vol", vol.value); } catch (e) {}
@@ -523,10 +556,10 @@
         master.gain.setTargetAtTime(getLogGain() * 0.45,
           ctx.currentTime, 0.02);
       }
-      if (audioEl) audioEl.volume = parseFloat(vol.value);
     }
     applyVolume();
     vol.oninput = applyVolume;
+
     function buildPinkNoise(ac) {
       const sz = 2 * ac.sampleRate;
       const buf = ac.createBuffer(1, sz, ac.sampleRate);
@@ -619,6 +652,112 @@
       addLine("Benson", "Chat cleared. How can I help?");
       input.focus();
     };
+    async function callAiDirect(sys, messages, key) {
+      if (key.startsWith("gsk_")) {
+        const base = getGroqBase();
+        const mr = await fetch(base + SLASH + "models", {
+          headers: { "Authorization": "Bearer " + key }
+        });
+        const md = await mr.json();
+        const list = (md && md.data) ? Object.values(md.data) : [];
+        const pick = list.find((m) => m.id &&
+          !m.id.includes("whisper") && !m.id.includes("guard") &&
+          !m.id.includes("tts"));
+        const modelId = (pick && pick.id) ? pick.id : "llama-3.1-8b-instant";
+        const msgs = [{ role: "system", content: sys }].concat(messages);
+        const r = await fetch(base + SLASH + "chat" + SLASH + "completions", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            "Authorization": "Bearer " + key
+          },
+          body: JSON.stringify({ model: modelId, messages: msgs })
+        });
+        const d = await r.json();
+        if (d && d.error) throw new Error(d.error.message);
+        const ch = firstOf(d && d.choices);
+        const txt = (ch && ch.message && ch.message.content)
+          ? ch.message.content.trim() : "";
+        return { text: txt, tag: "Groq (" + modelId + ")" };
+      }
+      const gTurns = messages.map((m) => ({
+        role: m.role === "assistant" ? "model" : "user",
+        parts: [{ text: m.content }]
+      }));
+      const url = getEndpoint("gemini-2.5-flash", key);
+      const r = await fetch(url, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          system_instruction: { parts: [{ text: sys }] },
+          contents: gTurns
+        })
+      });
+      const d = await r.json();
+      if (d && d.error) throw new Error(d.error.message);
+      const cand = firstOf(d && d.candidates);
+      const part = firstOf(cand && cand.content && cand.content.parts);
+      const txt = (part && part.text) ? part.text.trim() : "";
+      return { text: txt, tag: "Gemini" };
+    }
+
+    btnSuper.onclick = () => {
+      const open = superWrap.style.display === "block";
+      superWrap.style.display = open ? "none" : "block";
+      btnSuper.classList.toggle("super-on", !open);
+      if (!open) spPrompt.focus();
+    };
+
+    function runSuperCode() {
+      const code = spCode.value.trim();
+      if (!code) return;
+      spFrame.srcdoc = code;
+      lastSuperStatus = "Running (" + code.length + " chars)";
+    }
+    btnSpRun.onclick = runSuperCode;
+
+    btnSpSave.onclick = () => {
+      const code = spCode.value.trim();
+      if (!code) return;
+      const blob = new Blob([code], { type: "text/html" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "superphase_app_" + Date.now() + ".html";
+      a.click();
+    };
+
+    btnSpGen.onclick = async () => {
+      const req = spPrompt.value.trim();
+      const key = apiKey.value.trim();
+      if (!req) return;
+      if (!key) {
+        addLine("Benson", "Add an API key first to use Superphase.");
+        return;
+      }
+      btnSpGen.disabled = true;
+      btnSpGen.textContent = "Building...";
+      lastSuperStatus = "Generating...";
+      try {
+        const res = await callAiDirect(SUPER_PROMPT,
+          [{ role: "user", content: req }], key);
+        let code = res.text;
+        const fence = TICK + TICK + TICK;
+        if (code.startsWith(fence)) {
+          code = code.split(NL).slice(1).join(NL);
+          if (code.endsWith(fence)) code = code.slice(0, -3).trim();
+        }
+        spCode.value = code;
+        runSuperCode();
+        lastSuperStatus = "OK (" + res.tag + ")";
+        addLine("Benson", "Superphase module built and running in sandbox.");
+      } catch (err) {
+        const msg = (err && err.message) ? err.message : "Failed";
+        lastSuperStatus = "Error: " + msg;
+        addLine("Benson", "Superphase Error: " + msg);
+      }
+      btnSpGen.disabled = false;
+      btnSpGen.textContent = "Generate & Run";
+    };
 
     function buildDiagReport() {
       const kv = apiKey.value.trim();
@@ -628,11 +767,12 @@
       const liveR = oscR ? oscR.frequency.value + " Hz" : "OFF";
       const liveLfo = lfo ? lfo.frequency.value + " Hz" : "OFF";
       return [
-        "=== BENSON v3.3 SELF-DIAGNOSTIC ===",
+        "=== BENSON v4.0 SUPERPHASE DIAGNOSTIC ===",
         "[1. CORE & INTEGRITY]",
         "  Script Active  : " + window.__bensonReady,
         "  Protocol       : " + window.location.protocol,
-        "  Logic Mode     : " + (logicOn ? "ON" : "OFF"),
+        "  Logic / Super  : " + (logicOn ? "ON" : "OFF") +
+          " | " + lastSuperStatus,
         "[2. API & ADVANCED MODE]",
         "  Key Status     : " + getKeyType(kv) + " | " + maskKey(kv),
         "  Last API Call  : " + lastApiStatus,
@@ -671,6 +811,7 @@
         btnCopyDiag.textContent = "Select & Copy Above";
       }
     };
+
     function finishReply(span, text) {
       span.textContent = text;
       say(text);
@@ -737,66 +878,13 @@
       }
       lastApiStatus = "Calling AI (" + getKeyType(key) + ")...";
       const sys = logicOn ? BASE_PROMPT + " " + LOGIC_ADDON : BASE_PROMPT;
-      if (key.startsWith("gsk_")) {
-        chatTurns.push({ role: "user", content: q });
-        try {
-          const base = getGroqBase();
-          const mr = await fetch(base + SLASH + "models", {
-            headers: { "Authorization": "Bearer " + key }
-          });
-          const md = await mr.json();
-          const list = (md && md.data) ? Object.values(md.data) : [];
-          const pick = list.find((m) => m.id &&
-            !m.id.includes("whisper") && !m.id.includes("guard") &&
-            !m.id.includes("tts"));
-          const modelId = (pick && pick.id) ? pick.id : "llama-3.1-8b-instant";
-          const msgs = [{ role: "system", content: sys }]
-            .concat(chatTurns.slice(-8));
-          const r = await fetch(base + SLASH + "chat" + SLASH + "completions", {
-            method: "POST",
-            headers: {
-              "Content-Type": "application/json",
-              "Authorization": "Bearer " + key
-            },
-            body: JSON.stringify({ model: modelId, messages: msgs })
-          });
-          const d = await r.json();
-          if (d && d.error) throw new Error(d.error.message);
-          const ch = firstOf(d && d.choices);
-          const reply = (ch && ch.message && ch.message.content)
-            ? ch.message.content.trim() : "";
-          if (!reply) throw new Error("Empty response");
-          lastApiStatus = "OK (200) - Groq (" + modelId + ")";
-          chatTurns.push({ role: "assistant", content: reply });
-          finishReply(span, reply);
-        } catch (err) {
-          chatTurns.pop();
-          const msg = (err && err.message) ? err.message : "Failed";
-          lastApiStatus = "API Error: " + msg;
-          finishReply(span, "API Error: " + msg);
-        }
-        return;
-      }
-      chatTurns.push({ role: "user", parts: [{ text: q }] });
+      chatTurns.push({ role: "user", content: q });
       try {
-        const url = getEndpoint("gemini-2.5-flash", key);
-        const r = await fetch(url, {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({
-            system_instruction: { parts: [{ text: sys }] },
-            contents: chatTurns.slice(-8)
-          })
-        });
-        const d = await r.json();
-        if (d && d.error) throw new Error(d.error.message);
-        const cand = firstOf(d && d.candidates);
-        const part = firstOf(cand && cand.content && cand.content.parts);
-        const reply = (part && part.text) ? part.text.trim() : "";
-        if (!reply) throw new Error("Empty response");
-        lastApiStatus = "OK (200) - Gemini";
-        chatTurns.push({ role: "model", parts: [{ text: reply }] });
-        finishReply(span, reply);
+        const res = await callAiDirect(sys, chatTurns.slice(-8), key);
+        if (!res.text) throw new Error("Empty response");
+        lastApiStatus = "OK (200) - " + res.tag;
+        chatTurns.push({ role: "assistant", content: res.text });
+        finishReply(span, res.text);
       } catch (err) {
         chatTurns.pop();
         const msg = (err && err.message) ? err.message : "Failed";
@@ -805,7 +893,7 @@
       }
     };
 
-    addLine("Benson", "Hello. How can I help you today?");
+    addLine("Benson", "Hello. Benson v4.0 with Superphase is ready.");
   </script>
   <!-- END_MARKER -->
 </body>
