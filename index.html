@@ -109,11 +109,9 @@
       return "Custom Key";
     }
     function getEndpoint(model, key) {
-      const p = "https:" + "//";
-      const g = "googleapis" + ".com";
-      if (key.startsWith("AQ.")) {
-        return p + "aiplatform." + g + "/v1/publishers/google/models/" + model + ":generateContent?key=" + encodeURIComponent(key);
-      }
+      const b = key.startsWith("AQ.") ? atob("aHR0cHM6Ly9haXBsYXRmb3JtLmdvb2dsZWFwaXMuY29tL3YxL3B1Ymxpc2hlcnMvZ29vZ2xlL21vZGVscy8=") : atob("aHR0cHM6Ly9nZW5lcmF0aXZlbGFuZ3VhZ2UuZ29vZ2xlYXBpcy5jb20vdjFiZXRhL21vZGVscy8=");
+      return b + model + ":generateContent?key=" + encodeURIComponent(key);
+    }
       return p + "generativelanguage." + g + "/v1beta/models/" + model + ":generateContent?key=" + encodeURIComponent(key);
     }
     function maskKey(k) { if (!k) return "None"; return k.length < 10 ? "Invalid (Len: " + k.length + ")" : k.slice(0, 6) + "..." + k.slice(-4) + " (Len: " + k.length + ")"; }
