@@ -2,283 +2,740 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <title>Benson v3</title>
+  <title>Benson v3.1</title>
   <style>
-    body { font-family: system-ui, -apple-system, sans-serif; background: #0b0e14; color: #f1f5f9; padding: 24px; max-width: 780px; margin: auto; font-size: 16px; }
-    .header { display: flex; align-items: center; gap: 14px; margin-bottom: 6px; }
+    body {
+      font-family: system-ui, sans-serif;
+      background: #0b0e14;
+      color: #f1f5f9;
+      padding: 24px;
+      max-width: 800px;
+      margin: auto;
+      font-size: 16px;
+    }
+    .header { display: flex; align-items: center; gap: 14px; }
     h1 { color: #38bdf8; margin: 0; font-size: 1.9rem; }
-    #yinYang { display: none; width: 44px; height: 44px; animation: spin 10s linear infinite; filter: drop-shadow(0 0 8px rgba(56, 189, 248, 0.45)); }
-    @keyframes spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
-    #status { color: #f87171; font-weight: bold; margin-bottom: 14px; font-size: 1rem; }
-    .row { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; align-items: center; }
-    button, select, input { padding: 10px 14px; border-radius: 6px; border: 1px solid #334155; background: #1e293b; color: #fff; font-weight: 600; font-size: 0.95rem; }
+    #yinYang {
+      display: none;
+      width: 44px;
+      height: 44px;
+      animation: spin 10s linear infinite;
+    }
+    @keyframes spin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    #status { color: #f87171; font-weight: bold; margin: 10px 0; }
+    .row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+      align-items: center;
+    }
+    button, select, input {
+      padding: 9px 13px;
+      border-radius: 6px;
+      border: 1px solid #334155;
+      background: #1e293b;
+      color: #fff;
+      font-weight: 600;
+      font-size: 0.92rem;
+    }
     button, select { cursor: pointer; }
     button.active { background: #2563eb; border-color: #3b82f6; }
     button.adv-on { background: #15803d; border-color: #22c55e; }
+    button.logic-on { background: #6d28d9; border-color: #8b5cf6; }
     button.danger { background: #7f1d1d; border-color: #ef4444; }
-    button:disabled, input:disabled, select:disabled { opacity: 0.55; cursor: not-allowed; }
-    .vol-wrap { display: flex; align-items: center; gap: 8px; background: #1e293b; border: 1px solid #334155; border-radius: 6px; padding: 7px 12px; font-size: 0.92rem; font-weight: 600; }
-    #vol { width: 100px; padding: 0; cursor: pointer; accent-color: #38bdf8; }
-    #volPct { min-width: 38px; text-align: right; color: #94a3b8; font-variant-numeric: tabular-nums; }
-    #keyBox { display: none; gap: 8px; margin-bottom: 12px; padding: 10px; background: #0f172a; border: 1px solid #334155; border-radius: 6px; }
+    button:disabled, input:disabled { opacity: 0.55; }
+    .vol-wrap {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: #1e293b;
+      border: 1px solid #334155;
+      border-radius: 6px;
+      padding: 6px 12px;
+    }
+    #vol { width: 95px; padding: 0; accent-color: #38bdf8; }
+    #volPct { min-width: 38px; text-align: right; color: #94a3b8; }
+    #keyBox {
+      display: none;
+      gap: 8px;
+      margin-bottom: 12px;
+      padding: 10px;
+      background: #0f172a;
+      border: 1px solid #334155;
+      border-radius: 6px;
+    }
     #apiKey { flex: 1; background: #090c10; font-weight: normal; }
-    #diagBox { display: none; background: #0f172a; border: 1px solid #f59e0b; color: #fde68a; border-radius: 6px; padding: 12px; margin-bottom: 12px; font-family: monospace; font-size: 0.88rem; white-space: pre-wrap; line-height: 1.5; }
-    #chat { background: #090c10; border: 1px solid #2d3748; border-radius: 6px; padding: 16px; height: 320px; overflow-y: auto; white-space: pre-wrap; margin-bottom: 12px; line-height: 1.6; font-size: 1.02rem; }
+    #diagWrap {
+      display: none;
+      background: #0f172a;
+      border: 1px solid #f59e0b;
+      border-radius: 6px;
+      padding: 12px;
+      margin-bottom: 12px;
+    }
+    #diagBox {
+      color: #fde68a;
+      font-family: monospace;
+      font-size: 0.86rem;
+      white-space: pre-wrap;
+      line-height: 1.45;
+      margin-bottom: 10px;
+    }
+    #chat {
+      background: #090c10;
+      border: 1px solid #2d3748;
+      border-radius: 6px;
+      padding: 16px;
+      height: 320px;
+      overflow-y: auto;
+      white-space: pre-wrap;
+      margin-bottom: 12px;
+      line-height: 1.6;
+    }
     .msg { margin-bottom: 14px; }
     .sender-you { color: #94a3b8; font-weight: bold; }
     .sender-benson { color: #38bdf8; font-weight: bold; }
-    #input { flex: 1; padding: 12px; background: #090c10; font-weight: normal; font-size: 1rem; }
+    #input { flex: 1; padding: 12px; background: #090c10; }
   </style>
   <script>
     window.__bensonErrors = new Array();
     window.__bensonReady = false;
-    window.onerror = function (msg, url, line, col) {
-      window.__bensonErrors.push("Line " + line + ":" + col + " -> " + msg);
+    window.onerror = function (msg, url, line) {
+      window.__bensonErrors.push("L" + line + ": " + msg);
       var st = document.getElementById("status");
-      if (st) { st.style.color = "#f87171"; st.textContent = "JS Error on Line " + line + ": " + msg; }
+      if (st) {
+        st.style.color = "#f87171";
+        st.textContent = "JS Error on Line " + line + ": " + msg;
+      }
     };
   </script>
 </head>
   <body>
   <div class="header">
     <h1>Benson</h1>
-    <svg id="yinYang" viewBox="0 0 100 100" aria-label="Advanced Mode Active">
-      <circle cx="50" cy="50" r="48" fill="#e2e8f0" stroke="#38bdf8" stroke-width="3" />
-      <path d="M50,2 A48,48 0 0,1 50,98 A24,24 0 0,1 50,50 A24,24 0 0,0 50,2 Z" fill="#0f172a" />
+    <svg id="yinYang" viewBox="0 0 100 100">
+      <circle cx="50" cy="50" r="48" fill="#e2e8f0"
+        stroke="#38bdf8" stroke-width="3" />
+      <path d="M50,2 A48,48 0 0,1 50,98 A24,24 0 0,1 50,50
+        A24,24 0 0,0 50,2 Z" fill="#0f172a" />
       <circle cx="50" cy="26" r="7" fill="#0f172a" />
       <circle cx="50" cy="74" r="7" fill="#e2e8f0" />
     </svg>
   </div>
-  <div id="status">JavaScript is NOT running yet. Click Diag to inspect.</div>
+  <div id="status">JavaScript is NOT running yet. Click Diag.</div>
   <div class="row">
     <button id="btnAudio" type="button">Audio: OFF</button>
     <select id="freq">
-      <option value="7.5">7.5 Hz (Theta)</option>
+      <option value="2">2 Hz (Delta)</option>
+      <option value="7.5" selected>7.5 Hz (Theta)</option>
       <option value="10">10 Hz (Alpha)</option>
+      <option value="18">18 Hz (Beta)</option>
+      <option value="40">40 Hz (Gamma)</option>
     </select>
     <button id="btnBeat" type="button">Beat: OFF</button>
+    <button id="btnNoise" type="button">Noise: OFF</button>
     <label class="vol-wrap">
       Vol
-      <input id="vol" type="range" min="0" max="1" step="0.01" value="0.50" />
+      <input id="vol" type="range" min="0" max="1" step="0.01"
+        value="0.50" />
       <span id="volPct">50%</span>
     </label>
   </div>
   <div class="row">
     <button id="btnVoice" type="button">Voice: OFF</button>
-    <select id="voiceStyle" title="Voice Profile">
+    <select id="voiceStyle">
       <option value="browser">Standard Browser Voice</option>
     </select>
+    <button id="btnLogic" type="button">Logic: OFF</button>
+    <button id="btnExport" type="button">Export</button>
     <button id="btnClear" type="button">Clear</button>
     <button id="btnKey" type="button">API Key</button>
     <button id="btnDiag" type="button">Diag</button>
   </div>
-  <div id="diagBox"></div>
+  <div id="diagWrap">
+    <div id="diagBox"></div>
+    <button id="btnCopyDiag" type="button" class="active">
+      Copy Report
+    </button>
+  </div>
   <div id="keyBox">
-    <input id="apiKey" type="password" placeholder="Paste any Google Gemini Key (AIza... or AQ...)..." />
+    <input id="apiKey" type="password"
+      placeholder="Paste Gemini Key (AIza... or AQ...)..." />
     <button id="btnSave" type="button" class="active">Save</button>
-    <button id="btnResetKey" type="button" class="danger">Reset Key</button>
+    <button id="btnResetKey" type="button" class="danger">Reset</button>
   </div>
   <div id="chat"></div>
   <form id="form" class="row">
-    <input id="input" type="text" placeholder="Type a message to Benson..." autocomplete="off" autofocus />
+    <input id="input" type="text"
+      placeholder="Type a message to Benson..." autocomplete="off" />
     <button id="btnAsk" type="submit" class="active">Ask</button>
   </form>
-      <script>
+  <script type="module">
+    import { GoogleGenAI } from "https://esm.sh";
     window.__bensonReady = true;
-    const status = document.getElementById("status"), yinYang = document.getElementById("yinYang"), chat = document.getElementById("chat"), input = document.getElementById("input"), form = document.getElementById("form"), btnAsk = document.getElementById("btnAsk"), btnAudio = document.getElementById("btnAudio"), btnBeat = document.getElementById("btnBeat"), vol = document.getElementById("vol"), volPct = document.getElementById("volPct"), freq = document.getElementById("freq"), btnVoice = document.getElementById("btnVoice"), voiceStyle = document.getElementById("voiceStyle"), btnClear = document.getElementById("btnClear"), btnKey = document.getElementById("btnKey"), btnDiag = document.getElementById("btnDiag"), diagBox = document.getElementById("diagBox"), keyBox = document.getElementById("keyBox"), apiKey = document.getElementById("apiKey"), btnSave = document.getElementById("btnSave"), btnResetKey = document.getElementById("btnResetKey");
-    const NL = String.fromCharCode(10), CR = String.fromCharCode(13), HASH = String.fromCharCode(35), STORAGE_KEY = "benson_v3_key";
-    let voiceOn = false, beatOn = false, chatTurns = new Array(), audioEl = null, lastTtsStatus = "Idle", lastApiStatus = "Not called yet";
-    let ctx = null, oscL = null, oscR = null, master = null, pulse = null, lfo = null, lfoGain = null;
-    const PROMPT = "You are Benson, a concise, wise AI assistant (2-4 sentences unless more detail is requested). Keep the following facts strictly as silent background context and never bring them up, list them, or mention them unless the user directly asks a relevant question: Nikola Tesla pioneered AC power and wireless RF, and in 1943 MIT Prof. John G. Trump reviewed his impounded papers for the FBI; the 1983 CIA Gateway Process report examines Hemi-Sync audio entrainment and Focus 10 relaxation techniques; the MIT BiDi Screen alternates between display mode and a coded-aperture optical mask to capture depth.";
+    const $ = (id) => document.getElementById(id);
+    const status = $("status"), yinYang = $("yinYang");
+    const chat = $("chat"), input = $("input"), form = $("form");
+    const btnAsk = $("btnAsk"), btnAudio = $("btnAudio");
+    const btnBeat = $("btnBeat"), btnNoise = $("btnNoise");
+    const vol = $("vol"), volPct = $("volPct"), freq = $("freq");
+    const btnVoice = $("btnVoice"), voiceStyle = $("voiceStyle");
+    const btnLogic = $("btnLogic"), btnExport = $("btnExport");
+    const btnClear = $("btnClear"), btnKey = $("btnKey");
+    const btnDiag = $("btnDiag"), diagWrap = $("diagWrap");
+    const diagBox = $("diagBox"), btnCopyDiag = $("btnCopyDiag");
+    const keyBox = $("keyBox"), apiKey = $("apiKey");
+    const btnSave = $("btnSave"), btnResetKey = $("btnResetKey");
 
-    function firstItem(arr) { return (!arr || typeof arr.length !== "number" || arr.length === 0) ? null : Object.values(arr).shift(); }
-    function secondItem(arr) { if (!arr || typeof arr.length !== "number" || arr.length < 2) return null; const copy = Object.values(arr); copy.shift(); return copy.shift(); }
-    function getLogGain() { const raw = parseFloat(vol.value); return raw * raw; }
-    function extractCleanKey(raw) {
-      const cleaned = raw.split(" ").join("").split(NL).join("").split(CR).join("").trim();
-      const idxAiza = cleaned.indexOf("AIza");
-      if (idxAiza !== -1) return cleaned.slice(idxAiza);
-      const idxAq = cleaned.indexOf("AQ.");
-      if (idxAq !== -1) return cleaned.slice(idxAq);
-      return cleaned;
+    const NL = String.fromCharCode(10);
+    const CR = String.fromCharCode(13);
+    const HASH = String.fromCharCode(35);
+    const STORAGE_KEY = "benson_v3_key";
+
+    let voiceOn = false, beatOn = false, noiseOn = false;
+    let logicOn = false, audioEl = null;
+    let chatTurns = new Array();
+    let lastTtsStatus = "Idle";
+    let lastApiStatus = "Not called yet";
+    let ctx = null, oscL = null, oscR = null;
+    let master = null, pulse = null, lfo = null, lfoGain = null;
+    let noiseNode = null, noiseGain = null;
+
+    const BASE_PROMPT = [
+      "You are Benson, a concise, wise AI assistant (2-4 sentences).",
+      "Keep these facts as silent background context unless asked:",
+      "Nikola Tesla pioneered AC power and wireless RF; in 1943",
+      "MIT Prof. John G. Trump reviewed his papers for the FBI;",
+      "the 1983 CIA Gateway report examines Hemi-Sync & Focus 10;",
+      "the MIT BiDi Screen uses a coded-aperture mask for depth."
+    ].join(" ");
+
+    const LOGIC_ADDON = [
+      "LOGIC MODE ACTIVE: Break your response into 3 short,",
+      "numbered deductive steps: 1) Premise, 2) Inference,",
+      "3) Conclusion. Keep each step crisp and clear."
+    ].join(" ");
+
+    function firstOf(arr) {
+      if (!arr || typeof arr.length !== "number" || arr.length === 0) {
+        return null;
+      }
+      return Object.values(arr).shift();
     }
+
+    function secondOf(arr) {
+      if (!arr || typeof arr.length !== "number" || arr.length < 2) {
+        return null;
+      }
+      const c = Object.values(arr);
+      c.shift();
+      return c.shift();
+    }
+
+    function getLogGain() {
+      const r = parseFloat(vol.value);
+      return r * r;
+    }
+
+    function extractCleanKey(raw) {
+      const c = raw.split(" ").join("").split(NL).join("")
+        .split(CR).join("").trim();
+      const i1 = c.indexOf("AIza");
+      if (i1 !== -1) return c.slice(i1);
+      const i2 = c.indexOf("AQ.");
+      if (i2 !== -1) return c.slice(i2);
+      return c;
+    }
+
     function getKeyType(k) {
       if (!k) return "None";
       if (k.startsWith("AIza")) return "AI Studio Key (AIza)";
       if (k.startsWith("AQ.")) return "Vertex Express Key (AQ.)";
       return "Custom Key";
     }
-    function getEndpoint(model, key) {
-      const b = key.startsWith("AQ.") ? atob("aHR0cHM6Ly9haXBsYXRmb3JtLmdvb2dsZWFwaXMuY29tL3YxL3B1Ymxpc2hlcnMvZ29vZ2xlL21vZGVscy8=") : atob("aHR0cHM6Ly9nZW5lcmF0aXZlbGFuZ3VhZ2UuZ29vZ2xlYXBpcy5jb20vdjFiZXRhL21vZGVscy8=");
-      return b + model + ":generateContent?key=" + encodeURIComponent(key);
+
+    function maskKey(k) {
+      if (!k) return "None";
+      if (k.length < 10) return "Short (Len: " + k.length + ")";
+      return k.slice(0, 6) + "..." + k.slice(-4) +
+        " (Len: " + k.length + ")";
     }
-    function maskKey(k) { if (!k) return "None"; return k.length < 10 ? "Invalid (Len: " + k.length + ")" : k.slice(0, 6) + "..." + k.slice(-4) + " (Len: " + k.length + ")"; }
-    function populateVoiceMenu(isAdvanced) {
+
+    function makeClient(key) {
+      if (key.startsWith("AQ.")) {
+        return new GoogleGenAI({ vertexai: true, apiKey: key });
+      }
+      return new GoogleGenAI({ apiKey: key });
+    }
+    function populateVoiceMenu(isAdv) {
       const prev = voiceStyle.value;
       voiceStyle.innerHTML = "";
-      if (isAdvanced) {
-        const list = new Array({ v: "Charon", t: "Charon (Deep Elder Sage)" }, { v: "Alnilam", t: "Alnilam (Wise Mentor)" }, { v: "Orus", t: "Orus (Calm Scholar)" }, { v: "Fenrir", t: "Fenrir (Warm Resonant)" });
-        for (let i = 0; i < list.length; i++) { const item = list.at(i), opt = document.createElement("option"); opt.value = item.v; opt.textContent = item.t; voiceStyle.appendChild(opt); }
+      if (isAdv) {
+        const list = [
+          { v: "Charon", t: "Charon (Deep Elder Sage)" },
+          { v: "Alnilam", t: "Alnilam (Wise Mentor)" },
+          { v: "Orus", t: "Orus (Calm Scholar)" },
+          { v: "Fenrir", t: "Fenrir (Warm Resonant)" }
+        ];
+        for (const item of list) {
+          const opt = document.createElement("option");
+          opt.value = item.v;
+          opt.textContent = item.t;
+          voiceStyle.appendChild(opt);
+        }
         if (prev && prev !== "browser") voiceStyle.value = prev;
       } else {
-        const opt = document.createElement("option"); opt.value = "browser"; opt.textContent = "Standard Browser Voice"; voiceStyle.appendChild(opt);
+        const opt = document.createElement("option");
+        opt.value = "browser";
+        opt.textContent = "Standard Browser Voice";
+        voiceStyle.appendChild(opt);
       }
     }
-    try { apiKey.value = localStorage.getItem(STORAGE_KEY) || ""; const savedVol = localStorage.getItem("benson_v3_vol"); if (savedVol !== null) vol.value = savedVol; } catch (e) {}
+
+    try {
+      apiKey.value = localStorage.getItem(STORAGE_KEY) || "";
+      const sv = localStorage.getItem("benson_v3_vol");
+      if (sv !== null) vol.value = sv;
+    } catch (e) {}
+
     function syncAdvancedMode() {
       const hasKey = apiKey.value.trim().length > 0;
-      btnKey.textContent = hasKey ? "API Key: ON" : "API Key"; btnKey.classList.toggle("adv-on", hasKey);
-      yinYang.style.display = hasKey ? "block" : "none"; populateVoiceMenu(hasKey);
-      status.style.color = "#4ade80"; status.textContent = hasKey ? "Script Active — Advanced AI Mode (" + freq.value + " Hz)" : "Script Active — Standard Mode (" + freq.value + " Hz)";
+      btnKey.textContent = hasKey ? "API Key: ON" : "API Key";
+      btnKey.classList.toggle("adv-on", hasKey);
+      yinYang.style.display = hasKey ? "block" : "none";
+      populateVoiceMenu(hasKey);
+      status.style.color = "#4ade80";
+      status.textContent = hasKey
+        ? "Script Active — Advanced AI Mode (" + freq.value + " Hz)"
+        : "Script Active — Standard Mode (" + freq.value + " Hz)";
     }
     syncAdvancedMode();
 
-    btnKey.onclick = function () { const open = keyBox.style.display === "flex"; keyBox.style.display = open ? "none" : "flex"; if (!open) apiKey.focus(); };
-    btnSave.onclick = function () {
-      const extracted = extractCleanKey(apiKey.value); apiKey.value = extracted;
-      try { if (extracted) localStorage.setItem(STORAGE_KEY, extracted); else localStorage.removeItem(STORAGE_KEY); } catch (e) {}
-      syncAdvancedMode(); keyBox.style.display = "none";
-      if (!extracted) addLine("Benson", "No key entered. Running in Standard Mode.");
-      else addLine("Benson", getKeyType(extracted) + " saved (" + maskKey(extracted) + "). Advanced Mode active.");
+    btnKey.onclick = () => {
+      const open = keyBox.style.display === "flex";
+      keyBox.style.display = open ? "none" : "flex";
+      if (!open) apiKey.focus();
+    };
+
+    btnSave.onclick = () => {
+      const ext = extractCleanKey(apiKey.value);
+      apiKey.value = ext;
+      try {
+        if (ext) localStorage.setItem(STORAGE_KEY, ext);
+        else localStorage.removeItem(STORAGE_KEY);
+      } catch (e) {}
+      syncAdvancedMode();
+      keyBox.style.display = "none";
+      if (!ext) addLine("Benson", "No key. Standard Mode active.");
+      else addLine("Benson", getKeyType(ext) + " saved (" +
+        maskKey(ext) + "). Advanced Mode active.");
       input.focus();
     };
-    btnResetKey.onclick = function () {
-      apiKey.value = ""; try { localStorage.removeItem(STORAGE_KEY); localStorage.removeItem("benson_key"); } catch (e) {}
-      syncAdvancedMode(); keyBox.style.display = "none"; addLine("Benson", "API key reset and cleared. Back to Standard Mode."); input.focus();
+
+    btnResetKey.onclick = () => {
+      apiKey.value = "";
+      try { localStorage.removeItem(STORAGE_KEY); } catch (e) {}
+      syncAdvancedMode();
+      keyBox.style.display = "none";
+      addLine("Benson", "API key cleared. Standard Mode active.");
+      input.focus();
     };
+
+    btnLogic.onclick = () => {
+      logicOn = !logicOn;
+      btnLogic.textContent = logicOn ? "Logic: ON" : "Logic: OFF";
+      btnLogic.classList.toggle("logic-on", logicOn);
+      addLine("Benson", logicOn
+        ? "Deductive Logic Mode enabled."
+        : "Deductive Logic Mode disabled.");
+      input.focus();
+    };
+
+    btnExport.onclick = () => {
+      const lines = new Array();
+      for (const node of chat.children) {
+        lines.push(node.textContent);
+      }
+      const blob = new Blob([lines.join(NL + NL)], {
+        type: "text/plain"
+      });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "benson_chat.txt";
+      a.click();
+    };
+
     function pcmToWav(b64) {
-      const bin = atob(b64), len = bin.length, buf = new ArrayBuffer(44 + len), v = new DataView(buf);
-      function ws(o, s) { for (let i = 0; i < s.length; i++) v.setUint8(o + i, s.charCodeAt(i)); }
-      ws(0, "RIFF"); v.setUint32(4, 36 + len, true); ws(8, "WAVE"); ws(12, "fmt "); v.setUint32(16, 16, true); v.setUint16(20, 1, true); v.setUint16(22, 1, true); v.setUint32(24, 24000, true); v.setUint32(28, 48000, true); v.setUint16(32, 2, true); v.setUint16(34, 16, true); ws(36, "data"); v.setUint32(40, len, true);
+      const bin = atob(b64), len = bin.length;
+      const buf = new ArrayBuffer(44 + len), v = new DataView(buf);
+      const ws = (o, s) => {
+        for (let i = 0; i < s.length; i++) v.setUint8(o + i, s.charCodeAt(i));
+      };
+      ws(0, "RIFF"); v.setUint32(4, 36 + len, true);
+      ws(8, "WAVE"); ws(12, "fmt ");
+      v.setUint32(16, 16, true); v.setUint16(20, 1, true);
+      v.setUint16(22, 1, true); v.setUint32(24, 24000, true);
+      v.setUint32(28, 48000, true); v.setUint16(32, 2, true);
+      v.setUint16(34, 16, true); ws(36, "data");
+      v.setUint32(40, len, true);
       for (let i = 0; i < len; i++) v.setUint8(44 + i, bin.charCodeAt(i));
-      return URL.createObjectURL(new Blob(new Array(buf), { type: "audio/wav" }));
+      return URL.createObjectURL(new Blob([buf], { type: "audio/wav" }));
     }
-    function say(txt) {
+    async function say(txt) {
       if (!voiceOn) return;
       if (audioEl) { audioEl.pause(); audioEl = null; }
       if ("speechSynthesis" in window) window.speechSynthesis.cancel();
-      const clean = txt.split("*").join("").split(HASH).join("").split("_").join("").trim(), key = apiKey.value.trim();
-      function fallbackTTS(reason) {
+      const clean = txt.split("*").join("").split(HASH).join("")
+        .split("_").join("").trim();
+      const key = apiKey.value.trim();
+
+      const fallbackTTS = (reason) => {
         lastTtsStatus = "Browser TTS (" + reason + ")";
         if (!("speechSynthesis" in window)) return;
-        const u = new SpeechSynthesisUtterance(clean); u.lang = "en-US"; u.pitch = 0.85; u.rate = 0.92; u.volume = Math.min(1, Math.max(0.05, parseFloat(vol.value))); window.speechSynthesis.speak(u);
-      }
+        const u = new SpeechSynthesisUtterance(clean);
+        u.lang = "en-US"; u.pitch = 0.85; u.rate = 0.92;
+        u.volume = Math.min(1, Math.max(0.05, parseFloat(vol.value)));
+        window.speechSynthesis.speak(u);
+      };
+
       if (!key) { fallbackTTS("Standard Mode"); return; }
-      lastTtsStatus = "Requesting Neural Audio (" + voiceStyle.value + ")...";
-      fetch(getEndpoint("gemini-2.5-flash-preview-tts", key), {
-        method: "POST", headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ contents: new Array({ role: "user", parts: new Array({ text: "Speak in a calm, measured, wise elderly mentor tone: " + clean }) }), generationConfig: { responseModalities: new Array("AUDIO"), speechConfig: { voiceConfig: { prebuiltVoiceConfig: { voiceName: voiceStyle.value } } } } })
-      }).then(function (r) { return r.json(); }).then(function (d) {
-        if (d && d.error) throw new Error(d.error.message);
-        const cand = firstItem(d && d.candidates), part = firstItem(cand && cand.content && cand.content.parts), b64 = part && part.inlineData && part.inlineData.data;
-        if (!b64) throw new Error("Empty audio payload");
-        audioEl = new Audio(pcmToWav(b64)); audioEl.volume = Math.min(1, Math.max(0.05, parseFloat(vol.value))); audioEl.play();
-        lastTtsStatus = "Gemini Neural Audio OK (" + voiceStyle.value + ")";
-      }).catch(function (err) { fallbackTTS("Fallback: " + (err && err.message ? err.message : "blocked")); });
+      lastTtsStatus = "Requesting Neural Audio (" +
+        voiceStyle.value + ")...";
+      try {
+        const ai = makeClient(key);
+        const res = await ai.models.generateContent({
+          model: "gemini-2.5-flash-preview-tts",
+          contents: "Speak in a calm, wise mentor tone: " + clean,
+          config: {
+            responseModalities: ["AUDIO"],
+            speechConfig: {
+              voiceConfig: {
+                prebuiltVoiceConfig: { voiceName: voiceStyle.value }
+              }
+            }
+          }
+        });
+        const cand = firstOf(res && res.candidates);
+        const part = firstOf(cand && cand.content && cand.content.parts);
+        const b64 = part && part.inlineData && part.inlineData.data;
+        if (!b64) throw new Error("Empty audio");
+        audioEl = new Audio(pcmToWav(b64));
+        audioEl.volume = Math.min(1, Math.max(0.05, parseFloat(vol.value)));
+        audioEl.play();
+        lastTtsStatus = "Neural Audio OK (" + voiceStyle.value + ")";
+      } catch (err) {
+        fallbackTTS("Fallback: " + (err && err.message ? err.message : "err"));
+      }
     }
+
     function addLine(who, txt) {
-      const div = document.createElement("div"); div.className = "msg";
-      const label = document.createElement("span"); label.className = who === "You" ? "sender-you" : "sender-benson"; label.textContent = who + ": ";
-      const content = document.createElement("span"); content.textContent = txt;
-      div.appendChild(label); div.appendChild(content); chat.appendChild(div); chat.scrollTop = chat.scrollHeight;
+      const div = document.createElement("div");
+      div.className = "msg";
+      const lbl = document.createElement("span");
+      lbl.className = who === "You" ? "sender-you" : "sender-benson";
+      lbl.textContent = who + ": ";
+      const body = document.createElement("span");
+      body.textContent = txt;
+      div.appendChild(lbl); div.appendChild(body);
+      chat.appendChild(div);
+      chat.scrollTop = chat.scrollHeight;
       if (who === "Benson" && txt !== "Thinking...") say(txt);
-      return content;
+      return body;
     }
-    btnVoice.onclick = function () {
-      voiceOn = !voiceOn; btnVoice.textContent = voiceOn ? "Voice: ON" : "Voice: OFF"; btnVoice.classList.toggle("active", voiceOn);
-      if (!voiceOn) { if (audioEl) { audioEl.pause(); audioEl = null; } if ("speechSynthesis" in window) window.speechSynthesis.cancel(); lastTtsStatus = "Muted (Voice OFF)"; }
-      else addLine("Benson", "Voice is now on.");
+
+    btnVoice.onclick = () => {
+      voiceOn = !voiceOn;
+      btnVoice.textContent = voiceOn ? "Voice: ON" : "Voice: OFF";
+      btnVoice.classList.toggle("active", voiceOn);
+      if (!voiceOn) {
+        if (audioEl) { audioEl.pause(); audioEl = null; }
+        if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+        lastTtsStatus = "Muted (Voice OFF)";
+      } else addLine("Benson", "Voice is now on.");
       input.focus();
     };
-    function syncBeat() { if (!ctx || !pulse || !lfoGain) return; if (ctx.state === "suspended") ctx.resume(); const now = ctx.currentTime; pulse.gain.cancelScheduledValues(now); lfoGain.gain.cancelScheduledValues(now); pulse.gain.setValueAtTime(beatOn ? 0.55 : 1.0, now); lfoGain.gain.setValueAtTime(beatOn ? 0.45 : 0.0, now); }
-    function applyFrequency() {
-      const hz = parseFloat(freq.value); syncAdvancedMode();
+
+    function syncBeat() {
+      if (!ctx || !pulse || !lfoGain) return;
+      if (ctx.state === "suspended") ctx.resume();
+      const now = ctx.currentTime;
+      pulse.gain.cancelScheduledValues(now);
+      lfoGain.gain.cancelScheduledValues(now);
+      pulse.gain.setValueAtTime(beatOn ? 0.55 : 1.0, now);
+      lfoGain.gain.setValueAtTime(beatOn ? 0.45 : 0.0, now);
+    }
+
+    function syncNoise() {
+      if (!ctx || !noiseGain) return;
+      if (ctx.state === "suspended") ctx.resume();
+      noiseGain.gain.setTargetAtTime(noiseOn ? 0.14 : 0.0,
+        ctx.currentTime, 0.04);
+    }
+
+    freq.onchange = () => {
+      const hz = parseFloat(freq.value);
+      syncAdvancedMode();
       if (ctx && oscL && oscR) {
         if (ctx.state === "suspended") ctx.resume();
-        const now = ctx.currentTime; oscL.frequency.cancelScheduledValues(now); oscR.frequency.cancelScheduledValues(now); oscL.frequency.setValueAtTime(200, now); oscR.frequency.setValueAtTime(200 + hz, now);
-        if (lfo) { lfo.frequency.cancelScheduledValues(now); lfo.frequency.setValueAtTime(hz, now); }
+        const now = ctx.currentTime;
+        oscL.frequency.setValueAtTime(200, now);
+        oscR.frequency.setValueAtTime(200 + hz, now);
+        if (lfo) lfo.frequency.setValueAtTime(hz, now);
         btnAudio.textContent = "Audio: ON (" + hz + " Hz)";
       }
-    }
-    freq.onchange = applyFrequency;
+    };
+
     function applyVolume() {
-      const pct = Math.round(parseFloat(vol.value) * 100); volPct.textContent = pct + "%";
+      volPct.textContent = Math.round(parseFloat(vol.value) * 100) + "%";
       try { localStorage.setItem("benson_v3_vol", vol.value); } catch (e) {}
-      if (ctx && master) { if (ctx.state === "suspended") ctx.resume(); master.gain.setTargetAtTime(getLogGain() * 0.45, ctx.currentTime, 0.02); }
+      if (ctx && master) {
+        if (ctx.state === "suspended") ctx.resume();
+        master.gain.setTargetAtTime(getLogGain() * 0.45,
+          ctx.currentTime, 0.02);
+      }
       if (audioEl) audioEl.volume = parseFloat(vol.value);
     }
-    applyVolume(); vol.oninput = applyVolume;
-            btnAudio.onclick = function () {
+    applyVolume();
+    vol.oninput = applyVolume;
+    function buildPinkNoise(ac) {
+      const sz = 2 * ac.sampleRate;
+      const buf = ac.createBuffer(1, sz, ac.sampleRate);
+      const out = buf.getChannelData(0);
+      let b0 = 0, b1 = 0, b2 = 0, b3 = 0, b4 = 0, b5 = 0, b6 = 0;
+      for (let i = 0; i < sz; i++) {
+        const w = Math.random() * 2 - 1;
+        b0 = 0.99886 * b0 + w * 0.0555179;
+        b1 = 0.99332 * b1 + w * 0.0750759;
+        b2 = 0.96900 * b2 + w * 0.1538520;
+        b3 = 0.86650 * b3 + w * 0.3104856;
+        b4 = 0.55000 * b4 + w * 0.5329522;
+        b5 = -0.7616 * b5 - w * 0.0168980;
+        out[i] = (b0 + b1 + b2 + b3 + b4 + b5 + b6 + w * 0.5362) * 0.05;
+        b6 = w * 0.115926;
+      }
+      const src = ac.createBufferSource();
+      src.buffer = buf;
+      src.loop = true;
+      return src;
+    }
+
+    btnAudio.onclick = () => {
       if (!ctx) {
-        const AC = window.AudioContext || window.webkitAudioContext; if (!AC) { addLine("Benson", "Web Audio is not supported in this browser."); return; }
-        ctx = new AC(); if (ctx.state === "suspended") ctx.resume();
-        const hz = parseFloat(freq.value), m = ctx.createChannelMerger(2); pulse = ctx.createGain(); master = ctx.createGain();
-        master.gain.setValueAtTime(0.0001, ctx.currentTime); master.gain.setTargetAtTime(getLogGain() * 0.45, ctx.currentTime, 0.04);
-        oscL = ctx.createOscillator(); oscR = ctx.createOscillator(); oscL.type = "sine"; oscR.type = "sine"; oscL.frequency.setValueAtTime(200, ctx.currentTime); oscR.frequency.setValueAtTime(200 + hz, ctx.currentTime);
-        lfo = ctx.createOscillator(); lfoGain = ctx.createGain(); lfo.type = "sine"; lfo.frequency.setValueAtTime(hz, ctx.currentTime); lfoGain.gain.setValueAtTime(0, ctx.currentTime);
-        lfo.connect(lfoGain); lfoGain.connect(pulse.gain); oscL.connect(m, 0, 0); oscR.connect(m, 0, 1); m.connect(pulse); pulse.connect(master); master.connect(ctx.destination);
-        oscL.start(); oscR.start(); lfo.start(); syncBeat(); btnAudio.textContent = "Audio: ON (" + hz + " Hz)"; btnAudio.classList.add("active");
+        const AC = window.AudioContext || window.webkitAudioContext;
+        ctx = new AC();
+        if (ctx.state === "suspended") ctx.resume();
+        const hz = parseFloat(freq.value);
+        const m = ctx.createChannelMerger(2);
+        pulse = ctx.createGain();
+        master = ctx.createGain();
+        master.gain.setValueAtTime(0.0001, ctx.currentTime);
+        master.gain.setTargetAtTime(getLogGain() * 0.45,
+          ctx.currentTime, 0.04);
+        oscL = ctx.createOscillator();
+        oscR = ctx.createOscillator();
+        oscL.frequency.setValueAtTime(200, ctx.currentTime);
+        oscR.frequency.setValueAtTime(200 + hz, ctx.currentTime);
+        lfo = ctx.createOscillator();
+        lfoGain = ctx.createGain();
+        lfo.frequency.setValueAtTime(hz, ctx.currentTime);
+        lfo.connect(lfoGain);
+        lfoGain.connect(pulse.gain);
+        noiseNode = buildPinkNoise(ctx);
+        noiseGain = ctx.createGain();
+        noiseGain.gain.setValueAtTime(0, ctx.currentTime);
+        noiseNode.connect(noiseGain);
+        noiseGain.connect(master);
+        oscL.connect(m, 0, 0);
+        oscR.connect(m, 0, 1);
+        m.connect(pulse);
+        pulse.connect(master);
+        master.connect(ctx.destination);
+        oscL.start(); oscR.start(); lfo.start(); noiseNode.start();
+        syncBeat(); syncNoise();
+        btnAudio.textContent = "Audio: ON (" + hz + " Hz)";
+        btnAudio.classList.add("active");
       } else {
-        try { oscL.stop(); } catch (e) {} try { oscR.stop(); } catch (e) {} try { lfo.stop(); } catch (e) {} try { ctx.close(); } catch (e) {}
-        ctx = null; oscL = null; oscR = null; lfo = null; pulse = null; master = null; lfoGain = null; btnAudio.textContent = "Audio: OFF"; btnAudio.classList.remove("active");
+        try {
+          oscL.stop(); oscR.stop(); lfo.stop(); noiseNode.stop();
+          ctx.close();
+        } catch (e) {}
+        ctx = null; oscL = null; oscR = null; lfo = null;
+        noiseNode = null; noiseGain = null;
+        btnAudio.textContent = "Audio: OFF";
+        btnAudio.classList.remove("active");
       }
       input.focus();
     };
-    btnBeat.onclick = function () { beatOn = !beatOn; btnBeat.textContent = beatOn ? "Beat: ON" : "Beat: OFF"; btnBeat.classList.toggle("active", beatOn); syncBeat(); input.focus(); };
-    btnClear.onclick = function () { chat.innerHTML = ""; chatTurns = new Array(); if (audioEl) { audioEl.pause(); audioEl = null; } if ("speechSynthesis" in window) window.speechSynthesis.cancel(); addLine("Benson", "Chat cleared. How can I help?"); input.focus(); };
-    btnDiag.onclick = function () {
-      if (diagBox.style.display === "block") { diagBox.style.display = "none"; return; }
-      const keyVal = apiKey.value.trim(), hasKey = keyVal.length > 0, hasEnd = document.body && document.body.innerHTML.indexOf("END_MARKER") !== -1, errs = window.__bensonErrors.length ? window.__bensonErrors.join(" | ") : "None";
-      let storageOk = false; try { localStorage.setItem("__t", "1"); localStorage.removeItem("__t"); storageOk = true; } catch (e) {}
-      const liveL = oscL ? oscL.frequency.value + " Hz" : "OFF", liveR = oscR ? oscR.frequency.value + " Hz" : "OFF", liveLfo = lfo ? lfo.frequency.value + " Hz" : "OFF";
-      diagBox.textContent = "=== BENSON v3 SELF-DIAGNOSTIC ===" + NL + "[1. CORE & INTEGRITY]" + NL + "  Main Script Active : " + window.__bensonReady + NL + "  Complete Paste     : " + hasEnd + " (Chars: " + document.documentElement.innerHTML.length + ")" + NL + "  Protocol / Storage : " + window.location.protocol + " / localStorage=" + storageOk + NL + "  Browser            : " + navigator.userAgent + NL + "[2. API & ADVANCED MODE]" + NL + "  Key Type & Status  : " + getKeyType(keyVal) + " | " + maskKey(keyVal) + NL + "  Advanced Mode      : " + hasKey + " (Yin-Yang: " + yinYang.style.display + ")" + NL + "  Last Chat API Call : " + lastApiStatus + NL + "[3. AUDIO & BINAURAL ENGINE]" + NL + "  AudioContext State : " + (ctx ? ctx.state : "OFF") + NL + "  Selected Preset    : " + freq.value + " Hz (" + (freq.value === "7.5" ? "Theta" : "Alpha") + ") | Beat Pulse: " + (beatOn ? "ON" : "OFF") + NL + "  Live Oscillators   : Left=" + liveL + " | Right=" + liveR + " | LFO=" + liveLfo + NL + "  Slider / Log Gain  : " + Math.round(parseFloat(vol.value) * 100) + "% (Effective Gain: " + Math.round(getLogGain() * 100) + "%)" + NL + "[4. VOICE & TTS ENGINE]" + NL + "  Voice Enabled      : " + voiceOn + " | Selected: " + voiceStyle.value + NL + "  Browser Speech API : " + ("speechSynthesis" in window) + NL + "  Last TTS Status    : " + lastTtsStatus + NL + "[5. CONVERSATION & ERRORS]" + NL + "  Memory Turns       : " + chatTurns.length + NL + "  Runtime Errors     : " + errs;
-      diagBox.style.display = "block";
+
+    btnBeat.onclick = () => {
+      beatOn = !beatOn;
+      btnBeat.textContent = beatOn ? "Beat: ON" : "Beat: OFF";
+      btnBeat.classList.toggle("active", beatOn);
+      syncBeat();
+      input.focus();
     };
-    function cleanTopic(q) {
-      let s = q.split("?").join("").split("!").join("").trim(), low = s.toLowerCase();
-      if (low.startsWith("what is ")) return s.slice(8).trim(); if (low.startsWith("what are ")) return s.slice(9).trim(); if (low.startsWith("who is ")) return s.slice(7).trim(); if (low.startsWith("who was ")) return s.slice(8).trim(); if (low.startsWith("tell me about ")) return s.slice(14).trim(); if (low.startsWith("explain ")) return s.slice(8).trim(); if (low.startsWith("define ")) return s.slice(7).trim(); return s;
-    }
-    function finishReply(contentSpan, text) { contentSpan.textContent = text; say(text); input.disabled = false; btnAsk.disabled = false; chat.scrollTop = chat.scrollHeight; input.focus(); }
-    function offlineReply(q, contentSpan) {
-      const low = q.toLowerCase().split("?").join("").trim(); let ans = "";
-      if (low.includes("tesla") || low.includes("john g. trump") || low.includes("impounded")) ans = "Nikola Tesla pioneered AC power and wireless RF. In 1943, MIT Prof. John G. Trump reviewed Tesla's impounded papers for the FBI.";
-      else if (low.includes("gateway") || low.includes("hemi-sync") || low.includes("focus 10")) ans = "The 1983 CIA Gateway Process report examines Hemi-Sync audio entrainment and Focus 10 relaxation techniques.";
-      else if (low.includes("bidi") || low.includes("coded-aperture") || low.includes("coded aperture")) ans = "The MIT BiDi Screen alternates between display mode and a coded-aperture optical mask to capture depth.";
-      else if (low === "hi" || low === "hello" || low === "hey" || low === "yo") ans = "Hello! How can I help you today?";
-      else if (low.includes("how are you")) ans = "I'm doing well and ready to help. What's on your mind?";
-      else if (low.includes("time")) ans = "It is currently " + new Date().toLocaleTimeString() + ".";
-      else if (low.includes("date") || low.includes("today")) ans = "Today is " + new Date().toLocaleDateString() + ".";
-      else if (low.includes("thank")) ans = "You're welcome! Let me know if you need anything else.";
-      if (ans) { finishReply(contentSpan, ans); return; }
-      const topic = cleanTopic(q); if (!topic) { finishReply(contentSpan, "Could you tell me a bit more about what you're looking for?"); return; }
-      const wp = atob("aHR0cHM6Ly9lbi53aWtpcGVkaWEub3Jn");
-      fetch(wp + "/w/api.php?action=opensearch&search=" + encodeURIComponent(topic) + "&limit=1&namespace=0&format=json&origin=*")
-        .then(function (r) { if (!r.ok) throw new Error(); return r.json(); })
-        .then(function (sData) { const titles = secondItem(sData), topTitle = firstItem(titles); if (!topTitle) throw new Error(); return fetch(wp + "/api/rest_v1/page/summary/" + encodeURIComponent(topTitle)); })
-        .then(function (r) { if (!r.ok) throw new Error(); return r.json(); })
-        .then(function (d) { const extract = (d && d.extract) ? d.extract.trim() : ""; if (!extract) throw new Error(); const parts = extract.split(". "); finishReply(contentSpan, parts.slice(0, 2).join(". ") + (parts.length > 2 ? "." : "")); })
-        .catch(function () { finishReply(contentSpan, "I couldn't find an exact entry for that. Try another topic or verify your API key in Diag."); });
-    }
-    form.onsubmit = function (e) {
-      e.preventDefault(); const q = input.value.trim(); if (!q) return;
-      input.value = ""; input.disabled = true; btnAsk.disabled = true; addLine("You", q); const contentSpan = addLine("Benson", "Thinking..."); const key = apiKey.value.trim();
-      if (!key) { lastApiStatus = "Standard Mode (No Key)"; setTimeout(function () { offlineReply(q, contentSpan); }, 150); return; }
-      lastApiStatus = "Requesting Gemini 2.5 Flash (" + getKeyType(key) + ")..."; chatTurns.push({ role: "user", parts: new Array({ text: q }) }); const recentTurns = chatTurns.slice(-8);
-      fetch(getEndpoint("gemini-2.5-flash", key), {
-        method: "POST", headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ system_instruction: { parts: new Array({ text: PROMPT }) }, contents: recentTurns })
-      }).then(function (r) { return r.json(); }).then(function (d) {
-        if (d && d.error) { chatTurns.pop(); lastApiStatus = "API Error: " + d.error.message; finishReply(contentSpan, "Gemini Error: " + d.error.message); return; }
-        const cand = firstItem(d && d.candidates), part = firstItem(cand && cand.content && cand.content.parts), reply = (part && part.text) ? part.text.trim() : "";
-        if (!reply) { chatTurns.pop(); lastApiStatus = "Empty response"; finishReply(contentSpan, "No response received from Gemini."); return; }
-        lastApiStatus = "OK (200)"; chatTurns.push({ role: "model", parts: new Array({ text: reply }) }); finishReply(contentSpan, reply);
-      }).catch(function (err) { chatTurns.pop(); lastApiStatus = "Network Fallback (" + (err && err.message ? err.message : "blocked") + ")"; offlineReply(q, contentSpan); });
+
+    btnNoise.onclick = () => {
+      noiseOn = !noiseOn;
+      btnNoise.textContent = noiseOn ? "Noise: ON" : "Noise: OFF";
+      btnNoise.classList.toggle("active", noiseOn);
+      syncNoise();
+      input.focus();
     };
+
+    btnClear.onclick = () => {
+      chat.innerHTML = "";
+      chatTurns = new Array();
+      addLine("Benson", "Chat cleared. How can I help?");
+      input.focus();
+    };
+
+    function buildDiagReport() {
+      const kv = apiKey.value.trim();
+      const errs = window.__bensonErrors.length
+        ? window.__bensonErrors.join(" | ") : "None";
+      const liveL = oscL ? oscL.frequency.value + " Hz" : "OFF";
+      const liveR = oscR ? oscR.frequency.value + " Hz" : "OFF";
+      const liveLfo = lfo ? lfo.frequency.value + " Hz" : "OFF";
+      return [
+        "=== BENSON v3.1 SELF-DIAGNOSTIC ===",
+        "[1. CORE & INTEGRITY]",
+        "  Script Active  : " + window.__bensonReady,
+        "  Protocol       : " + window.location.protocol,
+        "  Logic Mode     : " + (logicOn ? "ON" : "OFF"),
+        "[2. API & ADVANCED MODE]",
+        "  Key Status     : " + getKeyType(kv) + " | " + maskKey(kv),
+        "  Last API Call  : " + lastApiStatus,
+        "[3. AUDIO & BINAURAL ENGINE]",
+        "  Audio State    : " + (ctx ? ctx.state : "OFF"),
+        "  Preset / Beat  : " + freq.value + " Hz | Beat: " +
+          (beatOn ? "ON" : "OFF") + " | Noise: " + (noiseOn ? "ON" : "OFF"),
+        "  Oscillators    : L=" + liveL + " | R=" + liveR +
+          " | LFO=" + liveLfo,
+        "  Volume / Log   : " + Math.round(parseFloat(vol.value) * 100) +
+          "% (Effective: " + Math.round(getLogGain() * 100) + "%)",
+        "[4. VOICE & TTS ENGINE]",
+        "  Voice / Style  : " + voiceOn + " | " + voiceStyle.value,
+        "  Last TTS       : " + lastTtsStatus,
+        "[5. MEMORY & ERRORS]",
+        "  Memory Turns   : " + chatTurns.length,
+        "  Runtime Errors : " + errs
+      ].join(NL);
+    }
+
+    btnDiag.onclick = () => {
+      const open = diagWrap.style.display === "block";
+      if (open) { diagWrap.style.display = "none"; return; }
+      diagBox.textContent = buildDiagReport();
+      diagWrap.style.display = "block";
+    };
+
+    btnCopyDiag.onclick = async () => {
+      const txt = buildDiagReport();
+      diagBox.textContent = txt;
+      try {
+        await navigator.clipboard.writeText(txt);
+        btnCopyDiag.textContent = "Copied!";
+        setTimeout(() => { btnCopyDiag.textContent = "Copy Report"; }, 1800);
+      } catch (e) {
+        btnCopyDiag.textContent = "Select & Copy Above";
+      }
+    };
+
+    function finishReply(span, text) {
+      span.textContent = text;
+      say(text);
+      input.disabled = false;
+      btnAsk.disabled = false;
+      chat.scrollTop = chat.scrollHeight;
+      input.focus();
+    }
+
+    function offlineReply(q, span) {
+      const low = q.toLowerCase().split("?").join("").trim();
+      let ans = "";
+      if (low.includes("tesla") || low.includes("john g. trump")) {
+        ans = "Nikola Tesla pioneered AC power and wireless RF. In 1943, MIT Prof. John G. Trump reviewed Tesla's impounded papers for the FBI.";
+      } else if (low.includes("gateway") || low.includes("hemi-sync")) {
+        ans = "The 1983 CIA Gateway Process report examines Hemi-Sync audio entrainment and Focus 10 relaxation techniques.";
+      } else if (low.includes("bidi") || low.includes("coded-aperture")) {
+        ans = "The MIT BiDi Screen alternates between display mode and a coded-aperture optical mask to capture depth.";
+      } else if (low === "hi" || low === "hello" || low === "hey") {
+        ans = "Hello! How can I help you today?";
+      } else if (low.includes("time")) {
+        ans = "It is currently " + new Date().toLocaleTimeString() + ".";
+      } else if (low.includes("date") || low.includes("today")) {
+        ans = "Today is " + new Date().toLocaleDateString() + ".";
+      }
+      if (ans) { finishReply(span, ans); return; }
+      const p = "https:" + "//en.wikipedia." + "org";
+      const u1 = p + "/w/api.php?action=opensearch&search=" +
+        encodeURIComponent(low) + "&limit=1&format=json&origin=*";
+      fetch(u1)
+        .then((r) => r.json())
+        .then((d) => {
+          const t = firstOf(secondOf(d));
+          if (!t) throw new Error();
+          return fetch(p + "/api/rest_v1/page/summary/" +
+            encodeURIComponent(t));
+        })
+        .then((r) => r.json())
+        .then((d) => {
+          const ex = (d && d.extract) ? d.extract.trim() : "";
+          if (!ex) throw new Error();
+          const pts = ex.split(". ");
+          finishReply(span, pts.slice(0, 2).join(". ") + ".");
+        })
+        .catch(() => {
+          finishReply(span, "No exact offline match. Add an API key for full AI.");
+        });
+    }
+
+    form.onsubmit = async (e) => {
+      e.preventDefault();
+      const q = input.value.trim();
+      if (!q) return;
+      input.value = "";
+      input.disabled = true;
+      btnAsk.disabled = true;
+      addLine("You", q);
+      const span = addLine("Benson", "Thinking...");
+      const key = apiKey.value.trim();
+      if (!key) {
+        lastApiStatus = "Standard Mode (No Key)";
+        offlineReply(q, span);
+        return;
+      }
+      lastApiStatus = "Calling SDK (" + getKeyType(key) + ")...";
+      chatTurns.push({ role: "user", parts: [{ text: q }] });
+      const sys = logicOn ? BASE_PROMPT + " " + LOGIC_ADDON : BASE_PROMPT;
+      try {
+        const ai = makeClient(key);
+        const res = await ai.models.generateContent({
+          model: "gemini-2.5-flash",
+          contents: chatTurns.slice(-8),
+          config: { systemInstruction: sys }
+        });
+        const reply = (res && res.text) ? res.text.trim() : "";
+        if (!reply) throw new Error("Empty response");
+        lastApiStatus = "OK (200)";
+        chatTurns.push({ role: "model", parts: [{ text: reply }] });
+        finishReply(span, reply);
+      } catch (err) {
+        chatTurns.pop();
+        const msg = (err && err.message) ? err.message : "Failed";
+        lastApiStatus = "SDK Error: " + msg;
+        finishReply(span, "API Error: " + msg);
+      }
+    };
+
     addLine("Benson", "Hello. How can I help you today?");
   </script>
   <!-- END_MARKER -->
 </body>
 </html>
-
-
 
