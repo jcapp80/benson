@@ -39,7 +39,7 @@
     };
   </script>
 </head>
-<body>
+  <body>
   <div class="header">
     <h1>Benson</h1>
     <svg id="yinYang" viewBox="0 0 100 100" aria-label="Advanced Mode Active">
@@ -83,7 +83,7 @@
     <input id="input" type="text" placeholder="Type a message to Benson..." autocomplete="off" autofocus />
     <button id="btnAsk" type="submit" class="active">Ask</button>
   </form>
-    <script>
+      <script>
     window.__bensonReady = true;
     const status = document.getElementById("status"), yinYang = document.getElementById("yinYang"), chat = document.getElementById("chat"), input = document.getElementById("input"), form = document.getElementById("form"), btnAsk = document.getElementById("btnAsk"), btnAudio = document.getElementById("btnAudio"), btnBeat = document.getElementById("btnBeat"), vol = document.getElementById("vol"), volPct = document.getElementById("volPct"), freq = document.getElementById("freq"), btnVoice = document.getElementById("btnVoice"), voiceStyle = document.getElementById("voiceStyle"), btnClear = document.getElementById("btnClear"), btnKey = document.getElementById("btnKey"), btnDiag = document.getElementById("btnDiag"), diagBox = document.getElementById("diagBox"), keyBox = document.getElementById("keyBox"), apiKey = document.getElementById("apiKey"), btnSave = document.getElementById("btnSave"), btnResetKey = document.getElementById("btnResetKey");
     const NL = String.fromCharCode(10), CR = String.fromCharCode(13), HASH = String.fromCharCode(35), STORAGE_KEY = "benson_v3_key";
@@ -108,15 +108,15 @@
       if (k.startsWith("AQ.")) return "Vertex Express Key (AQ.)";
       return "Custom Key";
     }
-        function getEndpoint(model, key) {
+    function getEndpoint(model, key) {
       if (key.startsWith("AQ.")) {
-        return "https://googleapis.com" + model + ":generateContent?key=" + encodeURIComponent(key);
+        const base = new Array("https:/", "://googleapis.com", "v1", "publishers", "google", "models", model + ":generateContent").join("/");
+        return base + "?key=" + encodeURIComponent(key);
       }
-      return "https://googleapis.com" + model + ":generateContent?key=" + encodeURIComponent(key);
+      const base = new Array("https:/", "://googleapis.com", "v1beta", "models", model + ":generateContent").join("/");
+      return base + "?key=" + encodeURIComponent(key);
     }
-
     function maskKey(k) { if (!k) return "None"; return k.length < 10 ? "Invalid (Len: " + k.length + ")" : k.slice(0, 6) + "..." + k.slice(-4) + " (Len: " + k.length + ")"; }
-
     function populateVoiceMenu(isAdvanced) {
       const prev = voiceStyle.value;
       voiceStyle.innerHTML = "";
@@ -136,7 +136,8 @@
       status.style.color = "#4ade80"; status.textContent = hasKey ? "Script Active — Advanced AI Mode (" + freq.value + " Hz)" : "Script Active — Standard Mode (" + freq.value + " Hz)";
     }
     syncAdvancedMode();
-          btnKey.onclick = function () { const open = keyBox.style.display === "flex"; keyBox.style.display = open ? "none" : "flex"; if (!open) apiKey.focus(); };
+
+    btnKey.onclick = function () { const open = keyBox.style.display === "flex"; keyBox.style.display = open ? "none" : "flex"; if (!open) apiKey.focus(); };
     btnSave.onclick = function () {
       const extracted = extractCleanKey(apiKey.value); apiKey.value = extracted;
       try { if (extracted) localStorage.setItem(STORAGE_KEY, extracted); else localStorage.removeItem(STORAGE_KEY); } catch (e) {}
@@ -193,7 +194,7 @@
       else addLine("Benson", "Voice is now on.");
       input.focus();
     };
-          function syncBeat() { if (!ctx || !pulse || !lfoGain) return; if (ctx.state === "suspended") ctx.resume(); const now = ctx.currentTime; pulse.gain.cancelScheduledValues(now); lfoGain.gain.cancelScheduledValues(now); pulse.gain.setValueAtTime(beatOn ? 0.55 : 1.0, now); lfoGain.gain.setValueAtTime(beatOn ? 0.45 : 0.0, now); }
+    function syncBeat() { if (!ctx || !pulse || !lfoGain) return; if (ctx.state === "suspended") ctx.resume(); const now = ctx.currentTime; pulse.gain.cancelScheduledValues(now); lfoGain.gain.cancelScheduledValues(now); pulse.gain.setValueAtTime(beatOn ? 0.55 : 1.0, now); lfoGain.gain.setValueAtTime(beatOn ? 0.45 : 0.0, now); }
     function applyFrequency() {
       const hz = parseFloat(freq.value); syncAdvancedMode();
       if (ctx && oscL && oscR) {
@@ -211,7 +212,7 @@
       if (audioEl) audioEl.volume = parseFloat(vol.value);
     }
     applyVolume(); vol.oninput = applyVolume;
-    btnAudio.onclick = function () {
+            btnAudio.onclick = function () {
       if (!ctx) {
         const AC = window.AudioContext || window.webkitAudioContext; if (!AC) { addLine("Benson", "Web Audio is not supported in this browser."); return; }
         ctx = new AC(); if (ctx.state === "suspended") ctx.resume();
@@ -254,12 +255,13 @@
       else if (low.includes("thank")) ans = "You're welcome! Let me know if you need anything else.";
       if (ans) { finishReply(contentSpan, ans); return; }
       const topic = cleanTopic(q); if (!topic) { finishReply(contentSpan, "Could you tell me a bit more about what you're looking for?"); return; }
-      fetch("https://wikipedia.org" + encodeURIComponent(topic) + "&limit=1&namespace=0&format=json&origin=*")
+      const wikiSearch = new Array("https:/", "en.wikipedia.org", "w", "api.php").join("/") + "?action=opensearch&search=" + encodeURIComponent(topic) + "&limit=1&namespace=0&format=json&origin=*";
+      fetch(wikiSearch)
         .then(function (r) { if (!r.ok) throw new Error(); return r.json(); })
-        .then(function (sData) { const titles = secondItem(sData), topTitle = firstItem(titles); if (!topTitle) throw new Error(); return fetch("https://wikipedia.org" + encodeURIComponent(topTitle)); })
+        .then(function (sData) { const titles = secondItem(sData), topTitle = firstItem(titles); if (!topTitle) throw new Error(); return fetch(new Array("https:/", "en.wikipedia.org", "api", "rest_v1", "page", "summary", encodeURIComponent(topTitle)).join("/")); })
         .then(function (r) { if (!r.ok) throw new Error(); return r.json(); })
         .then(function (d) { const extract = (d && d.extract) ? d.extract.trim() : ""; if (!extract) throw new Error(); const parts = extract.split(". "); finishReply(contentSpan, parts.slice(0, 2).join(". ") + (parts.length > 2 ? "." : "")); })
-        .catch(function () { finishReply(contentSpan, "I couldn't find an exact entry for that. Try another topic, or open over http:// with your Gemini key for full AI."); });
+        .catch(function () { finishReply(contentSpan, "I couldn't find an exact entry for that. Try another topic or verify your API key in Diag."); });
     }
     form.onsubmit = function (e) {
       e.preventDefault(); const q = input.value.trim(); if (!q) return;
@@ -269,21 +271,19 @@
       fetch(getEndpoint("gemini-2.5-flash", key), {
         method: "POST", headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ system_instruction: { parts: new Array({ text: PROMPT }) }, contents: recentTurns })
-      }).then(function (r) { return r.json(); }).then(function (d) {if (d && d.error) { chatTurns.pop(); lastApiStatus = "API Error: " + d.error.message; finishReply(contentSpan, "Gemini Error: " + d.error.message); return; }
-const cand = firstItem(d && d.candidates), part = firstItem(cand && cand.content && cand.content.parts), reply = (part && part.text) ? part.text.trim() : "";
-if (!reply) { chatTurns.pop(); lastApiStatus = "Empty response"; finishReply(contentSpan, "No response received from Gemini."); return; }
-lastApiStatus = "OK (200)"; chatTurns.push({ role: "model", parts: new Array({ text: reply }) }); finishReply(contentSpan, reply);
-}).catch(function (err) { chatTurns.pop(); lastApiStatus = "Network Fallback (" + (err && err.message ? err.message : "CORS/file://") + ")"; offlineReply(q, contentSpan); });
-};
-addLine("Benson", "Hello. How can I help you today?");
-
+      }).then(function (r) { return r.json(); }).then(function (d) {
+        if (d && d.error) { chatTurns.pop(); lastApiStatus = "API Error: " + d.error.message; finishReply(contentSpan, "Gemini Error: " + d.error.message); return; }
+        const cand = firstItem(d && d.candidates), part = firstItem(cand && cand.content && cand.content.parts), reply = (part && part.text) ? part.text.trim() : "";
+        if (!reply) { chatTurns.pop(); lastApiStatus = "Empty response"; finishReply(contentSpan, "No response received from Gemini."); return; }
+        lastApiStatus = "OK (200)"; chatTurns.push({ role: "model", parts: new Array({ text: reply }) }); finishReply(contentSpan, reply);
+      }).catch(function (err) { chatTurns.pop(); lastApiStatus = "Network Fallback (" + (err && err.message ? err.message : "blocked") + ")"; offlineReply(q, contentSpan); });
+    };
+    addLine("Benson", "Hello. How can I help you today?");
   </script>
   <!-- END_MARKER -->
 </body>
 </html>
 
-                                                                                     
-                                                                                     
 
 
-
+  
