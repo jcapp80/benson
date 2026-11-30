@@ -542,6 +542,7 @@
     let ctx = null, oscL = null, oscR = null;
     let master = null, pulse = null, lfo = null, lfoGain = null;
     let noiseNode = null, noiseGain = null;
+
     const MYSTIC_SYMBOLS = [
       {
         name: "SEED OF LIFE",
@@ -571,14 +572,8 @@
       glyphName.textContent = item.name;
     }
     renderMysticGlyph();
-    glyphWrap.onclick = () => {
-      glyphIdx++;
-      renderMysticGlyph();
-    };
-    setInterval(() => {
-      glyphIdx++;
-      renderMysticGlyph();
-    }, 5000);
+    glyphWrap.onclick = () => { glyphIdx++; renderMysticGlyph(); };
+    setInterval(() => { glyphIdx++; renderMysticGlyph(); }, 5000);
     const BASE_PROMPT = [
       "You are Benson, a concise, wise AI assistant (2-4 sentences).",
       "Keep these facts as silent background context unless asked:",
@@ -617,6 +612,7 @@
       "1.5": "Focus 21 (1.5 Hz Deep Delta): 'Bridge State' at the frontier between physical space-time and non-physical awareness.",
       "0.9": "Focus 27 (0.9 Hz Sub-Delta): 'The Park' — high-coherence restorative reception and gathering center."
     };
+
     const GW_PROTOCOLS = {
       "prep": "WAVE I PREPARATORY SEQUENCE: 1) Energy Conversion Box: Visualize a heavy chest and lock inside all physical worries, distractions, and daily concerns. 2) Resonant Tuning: Inhale deeply, draw fresh energy up to the crown, and exhale with a steady vocal hum to vibrate and align cranial resonance. 3) REBAL (Resonant Energy Balloon): Exhale bright energy out the top of your head, curving down around your body into a protective sphere re-entering at your feet. 4) Gateway Affirmation: State clearly that you are more than your physical body and seek only constructive wisdom.",
       "ebt": "WAVE II ENERGY BAR TOOL (EBT) & COLOR BREATHING: Visualize a cylinder of bright white light in your hand; charge it until it hums with radiant power, using it as a conduit to focus, balance, or direct energy. Pair with Color Breathing: inhale Green to soothe emotional tension, Red for physical vitality, and Purple for restorative cellular healing.",
@@ -651,6 +647,7 @@
       }
       skullReadout.innerHTML = "ACTIVE: " + hz + " Hz<br />" + region;
     }
+
     function firstOf(arr) {
       if (!arr || typeof arr.length !== "number" || arr.length === 0) return null;
       return Object.values(arr).shift();
@@ -699,7 +696,6 @@
       const path = parts.join(SLASH) + SLASH + model;
       return "https:" + SLASH + SLASH + path + ":generateContent?key=" + encodeURIComponent(key);
     }
-
     function populateVoiceMenu() {
       const prev = voiceStyle.value;
       voiceStyle.innerHTML = "";
@@ -745,6 +741,7 @@
         : "LOCAL CONSOLE // STANDARD + GATEWAY // ") + aud;
     }
     syncAdvancedMode();
+
     btnKey.onclick = () => {
       const open = keyBox.style.display === "flex";
       keyBox.style.display = open ? "none" : "flex";
@@ -841,6 +838,7 @@
       window.speechSynthesis.speak(u);
       lastTtsStatus = "Browser TTS (" + preset + (chosen ? ": " + chosen.name : "") + ")";
     }
+
     function addLine(who, txt) {
       const div = document.createElement("div");
       div.className = "msg";
@@ -911,7 +909,6 @@
     }
     applyVolume();
     vol.oninput = applyVolume;
-
     function buildPinkNoise(ac) {
       const sz = 2 * ac.sampleRate;
       const buf = ac.createBuffer(1, sz, ac.sampleRate);
@@ -970,6 +967,7 @@
       vuAudio.classList.add("on");
       syncBeat(); syncNoise(); syncAdvancedMode();
     }
+
     btnAudio.onclick = () => {
       if (!ctx) {
         startAudioEngine();
@@ -1050,7 +1048,6 @@
       addLine("Benson", "Terminal buffer cleared. Standing by.");
       input.focus();
     };
-
     async function callAiDirect(sys, messages, key) {
       if (key.startsWith("gsk_")) {
         const base = getGroqBase();
@@ -1084,55 +1081,8 @@
       const txt = (part && part.text) ? part.text.trim() : "";
       return { text: txt, tag: "Gemini" };
     }
+
     btnSuper.onclick = () => {
-      const open = superWrap.style.display === "block";
-      superWrap.style.display = open ? "none" : "block";
-      btnSuper.classList.toggle("super-on", !open);
-      if (!open) spPrompt.focus();
-    };
-    function runSuperCode() {
-      const code = spCode.value.trim();
-      if (!code) return;
-      spFrame.srcdoc = code;
-      lastSuperStatus = "Running (" + code.length + " chars)";
-    }
-    btnSpRun.onclick = runSuperCode;
-    btnSpSave.onclick = () => {
-      const code = spCode.value.trim();
-      if (!code) return;
-      const blob = new Blob([code], { type: "text/html" });
-      const a = document.createElement("a");
-      a.href = URL.createObjectURL(blob);
-      a.download = "superphase_app_" + Date.now() + ".html";
-      a.click();
-    };
-    btnSpDemo.onclick = () => {
-      spCode.value = [
-        "<!DOCTYPE html><html><body style='margin:0;background:#020508;overflow:hidden'>",
-        "<canvas id='c'></canvas><script>",
-        "const c=document.getElementById('c'),x=c.getContext('2d');let t=0;",
-        "function r(){c.width=innerWidth;c.height=innerHeight;}r();onresize=r;",
-        "function loop(){x.fillStyle='rgba(2,5,8,0.14)';x.fillRect(0,0,c.width,c.height);",
-        "for(let i=0;i<12;i++){const a=t+i*0.52;const rad=55+Math.sin(t*2+i)*26;",
-        "x.strokeStyle=i%2?'#39ff88':'#38bdf8';x.beginPath();",
-        "x.arc(c.width/2+Math.cos(a)*45,c.height/2+Math.sin(a)*45,rad,0,6.28);x.stroke();}",
-        "t+=0.025;requestAnimationFrame(loop);}loop();<\/script></body></html>"
-      ].join(NL);
-      runSuperCode();
-      lastSuperStatus = "Demo Visualizer Active";
-      addLine("Benson", "Superphase Cymatics demo visualizer loaded.");
-    };
-    btnSpGen.onclick = async () => {
-      const req = spPrompt.value.trim();
-      const key = apiKey.value.trim();
-      if (!req) return;
-      if (!key) { addLine("Benson", "Add an API key first to use Superphase."); return; }
-      btnSpGen.disabled = true;
-      btnSpGen.textContent = "BUILDING...";
-      lastSuperStatus = "Generating...";
-      try {
-        const res = await callAiDirect(SUPER_PROMPT, [{ role: "user", content: req }], key);
-            btnSuper.onclick = () => {
       const open = superWrap.style.display === "block";
       superWrap.style.display = open ? "none" : "block";
       btnSuper.classList.toggle("super-on", !open);
@@ -1243,6 +1193,7 @@
         setTimeout(() => { btnCopyDiag.textContent = "COPY DIAGNOSTIC REPORT"; }, 1800);
       } catch (e) { btnCopyDiag.textContent = "SELECT & COPY ABOVE"; }
     };
+
     function finishReply(span, text) {
       span.textContent = text;
       say(text);
@@ -1333,4 +1284,3 @@
   <!-- END_MARKER -->
 </body>
 </html>
-
