@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <title>Benson v3.1</title>
+  <title>Benson v3.2</title>
   <style>
     body {
       font-family: system-ui, sans-serif;
@@ -114,7 +114,7 @@
     };
   </script>
 </head>
-  <body>
+<body>
   <div class="header">
     <h1>Benson</h1>
     <svg id="yinYang" viewBox="0 0 100 100">
@@ -164,7 +164,7 @@
   </div>
   <div id="keyBox">
     <input id="apiKey" type="password"
-      placeholder="Paste Gemini Key (AIza... or AQ...)..." />
+      placeholder="Paste Groq (gsk_...) or Gemini Key..." />
     <button id="btnSave" type="button" class="active">Save</button>
     <button id="btnResetKey" type="button" class="danger">Reset</button>
   </div>
@@ -174,111 +174,70 @@
       placeholder="Type a message to Benson..." autocomplete="off" />
     <button id="btnAsk" type="submit" class="active">Ask</button>
   </form>
-      <script>
-    window.__bensonReady = true;
-    const $ = (id) => document.getElementById(id);
-    const status = $("status"), yinYang = $("yinYang");
-    const chat = $("chat"), input = $("input"), form = $("form");
-    const btnAsk = $("btnAsk"), btnAudio = $("btnAudio");
-    const btnBeat = $("btnBeat"), btnNoise = $("btnNoise");
-    const vol = $("vol"), volPct = $("volPct"), freq = $("freq");
-    const btnVoice = $("btnVoice"), voiceStyle = $("voiceStyle");
-    const btnLogic = $("btnLogic"), btnExport = $("btnExport");
-    const btnClear = $("btnClear"), btnKey = $("btnKey");
-    const btnDiag = $("btnDiag"), diagWrap = $("diagWrap");
-    const diagBox = $("diagBox"), btnCopyDiag = $("btnCopyDiag");
-    const keyBox = $("keyBox"), apiKey = $("apiKey");
-    const btnSave = $("btnSave"), btnResetKey = $("btnResetKey");
-
-    const NL = String.fromCharCode(10);
-    const CR = String.fromCharCode(13);
-    const HASH = String.fromCharCode(35);
-    const SLASH = String.fromCharCode(47);
-    const DOT = String.fromCharCode(46);
-    const STORAGE_KEY = "benson_v3_key";
-
-    let voiceOn = false, beatOn = false, noiseOn = false;
-    let logicOn = false, audioEl = null;
-    let chatTurns = new Array();
-    let lastTtsStatus = "Idle";
-    let lastApiStatus = "Not called yet";
-    let ctx = null, oscL = null, oscR = null;
-    let master = null, pulse = null, lfo = null, lfoGain = null;
-    let noiseNode = null, noiseGain = null;
-
-    const BASE_PROMPT = [
-      "You are Benson, a concise, wise AI assistant (2-4 sentences).",
-      "Keep these facts as silent background context unless asked:",
-      "Nikola Tesla pioneered AC power and wireless RF; in 1943",
-      "MIT Prof. John G. Trump reviewed his papers for the FBI;",
-      "the 1983 CIA Gateway report examines Hemi-Sync & Focus 10;",
-      "the MIT BiDi Screen uses a coded-aperture mask for depth."
-    ].join(" ");
-
-    const LOGIC_ADDON = [
-      "LOGIC MODE ACTIVE: Break your response into 3 short,",
-      "numbered deductive steps: 1) Premise, 2) Inference,",
-      "3) Conclusion. Keep each step crisp and clear."
-    ].join(" ");
-
-    function firstOf(arr) {
-      if (!arr || typeof arr.length !== "number" || arr.length === 0) {
-        return null;
-      }
-      return Object.values(arr).shift();
-    }
-
-    function secondOf(arr) {
-      if (!arr || typeof arr.length !== "number" || arr.length < 2) {
-        return null;
-      }
-      const c = Object.values(arr);
-      c.shift();
-      return c.shift();
-    }
-
-    function getLogGain() {
-      const r = parseFloat(vol.value);
-      return r * r;
-    }
-
-    function extractCleanKey(raw) {
-      const c = raw.split(" ").join("").split(NL).join("")
-        .split(CR).join("").trim();
-      const i1 = c.indexOf("AIza");
-      if (i1 !== -1) return c.slice(i1);
-      const i2 = c.indexOf("AQ.");
-      if (i2 !== -1) return c.slice(i2);
-      return c;
-    }
-
-    function getKeyType(k) {
-      if (!k) return "None";
-      if (k.startsWith("AIza")) return "AI Studio Key (AIza)";
-      if (k.startsWith("AQ.")) return "Vertex Express Key (AQ.)";
-      return "Custom Key";
-    }
-
-    function maskKey(k) {
-      if (!k) return "None";
-      if (k.length < 10) return "Short (Len: " + k.length + ")";
-      return k.slice(0, 6) + "..." + k.slice(-4) +
-        " (Len: " + k.length + ")";
-    }
-
-    function getEndpoint(model, key) {
-      const g = "googleapis" + DOT + "com";
-      const parts = key.startsWith("AQ" + DOT)
-        ? ["aiplatform" + DOT + g, "v1", "publishers", "google", "models"]
-        : ["generativelanguage" + DOT + g, "v1beta", "models"];
-      const path = parts.join(SLASH) + SLASH + model;
-      return "https:" + SLASH + SLASH + path +
-        ":generateContent?key=" + encodeURIComponent(key);
-    }
-    function populateVoiceMenu(isAdv) {
+<body>
+  <div class="header">
+    <h1>Benson</h1>
+    <svg id="yinYang" viewBox="0 0 100 100">
+      <circle cx="50" cy="50" r="48" fill="#e2e8f0"
+        stroke="#38bdf8" stroke-width="3" />
+      <path d="M50,2 A48,48 0 0,1 50,98 A24,24 0 0,1 50,50
+        A24,24 0 0,0 50,2 Z" fill="#0f172a" />
+      <circle cx="50" cy="26" r="7" fill="#0f172a" />
+      <circle cx="50" cy="74" r="7" fill="#e2e8f0" />
+    </svg>
+  </div>
+  <div id="status">JavaScript is NOT running yet. Click Diag.</div>
+  <div class="row">
+    <button id="btnAudio" type="button">Audio: OFF</button>
+    <select id="freq">
+      <option value="2">2 Hz (Delta)</option>
+      <option value="7.5" selected>7.5 Hz (Theta)</option>
+      <option value="10">10 Hz (Alpha)</option>
+      <option value="18">18 Hz (Beta)</option>
+      <option value="40">40 Hz (Gamma)</option>
+    </select>
+    <button id="btnBeat" type="button">Beat: OFF</button>
+    <button id="btnNoise" type="button">Noise: OFF</button>
+    <label class="vol-wrap">
+      Vol
+      <input id="vol" type="range" min="0" max="1" step="0.01"
+        value="0.50" />
+      <span id="volPct">50%</span>
+    </label>
+  </div>
+  <div class="row">
+    <button id="btnVoice" type="button">Voice: OFF</button>
+    <select id="voiceStyle">
+      <option value="browser">Standard Browser Voice</option>
+    </select>
+    <button id="btnLogic" type="button">Logic: OFF</button>
+    <button id="btnExport" type="button">Export</button>
+    <button id="btnClear" type="button">Clear</button>
+    <button id="btnKey" type="button">API Key</button>
+    <button id="btnDiag" type="button">Diag</button>
+  </div>
+  <div id="diagWrap">
+    <div id="diagBox"></div>
+    <button id="btnCopyDiag" type="button" class="active">
+      Copy Report
+    </button>
+  </div>
+  <div id="keyBox">
+    <input id="apiKey" type="password"
+      placeholder="Paste Groq (gsk_...) or Gemini Key..." />
+    <button id="btnSave" type="button" class="active">Save</button>
+    <button id="btnResetKey" type="button" class="danger">Reset</button>
+  </div>
+  <div id="chat"></div>
+  <form id="form" class="row">
+    <input id="input" type="text"
+      placeholder="Type a message to Benson..." autocomplete="off" />
+    <button id="btnAsk" type="submit" class="active">Ask</button>
+  </form>
+    function populateVoiceMenu(isGoogle) {
       const prev = voiceStyle.value;
       voiceStyle.innerHTML = "";
-      if (isAdv) {
+      if (isGoogle) {
         const list = [
           { v: "Charon", t: "Charon (Deep Elder Sage)" },
           { v: "Alnilam", t: "Alnilam (Wise Mentor)" },
@@ -307,11 +266,13 @@
     } catch (e) {}
 
     function syncAdvancedMode() {
-      const hasKey = apiKey.value.trim().length > 0;
+      const kv = apiKey.value.trim();
+      const hasKey = kv.length > 0;
+      const isGoogle = hasKey && !kv.startsWith("gsk_");
       btnKey.textContent = hasKey ? "API Key: ON" : "API Key";
       btnKey.classList.toggle("adv-on", hasKey);
       yinYang.style.display = hasKey ? "block" : "none";
-      populateVoiceMenu(hasKey);
+      populateVoiceMenu(isGoogle);
       status.style.color = "#4ade80";
       status.textContent = hasKey
         ? "Script Active — Advanced AI Mode (" + freq.value + " Hz)"
@@ -406,7 +367,10 @@
         window.speechSynthesis.speak(u);
       };
 
-      if (!key) { fallbackTTS("Standard Mode"); return; }
+      if (!key || key.startsWith("gsk_")) {
+        fallbackTTS(key ? "Groq Browser Voice" : "Standard Mode");
+        return;
+      }
       lastTtsStatus = "Requesting Neural Audio (" +
         voiceStyle.value + ")...";
       try {
@@ -615,7 +579,7 @@
       const liveR = oscR ? oscR.frequency.value + " Hz" : "OFF";
       const liveLfo = lfo ? lfo.frequency.value + " Hz" : "OFF";
       return [
-        "=== BENSON v3.1 SELF-DIAGNOSTIC ===",
+        "=== BENSON v3.2 SELF-DIAGNOSTIC ===",
         "[1. CORE & INTEGRITY]",
         "  Script Active  : " + window.__bensonReady,
         "  Protocol       : " + window.location.protocol,
@@ -658,7 +622,6 @@
         btnCopyDiag.textContent = "Select & Copy Above";
       }
     };
-
     function finishReply(span, text) {
       span.textContent = text;
       say(text);
@@ -723,9 +686,42 @@
         offlineReply(q, span);
         return;
       }
-      lastApiStatus = "Calling Gemini (" + getKeyType(key) + ")...";
-      chatTurns.push({ role: "user", parts: [{ text: q }] });
+      lastApiStatus = "Calling AI (" + getKeyType(key) + ")...";
       const sys = logicOn ? BASE_PROMPT + " " + LOGIC_ADDON : BASE_PROMPT;
+      if (key.startsWith("gsk_")) {
+        chatTurns.push({ role: "user", content: q });
+        try {
+          const msgs = [{ role: "system", content: sys }]
+            .concat(chatTurns.slice(-8));
+          const r = await fetch(getGroqUrl(), {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json",
+              "Authorization": "Bearer " + key
+            },
+            body: JSON.stringify({
+              model: "llama-3.3-70b-versatile",
+              messages: msgs
+            })
+          });
+          const d = await r.json();
+          if (d && d.error) throw new Error(d.error.message);
+          const ch = firstOf(d && d.choices);
+          const reply = (ch && ch.message && ch.message.content)
+            ? ch.message.content.trim() : "";
+          if (!reply) throw new Error("Empty response");
+          lastApiStatus = "OK (200) - Groq";
+          chatTurns.push({ role: "assistant", content: reply });
+          finishReply(span, reply);
+        } catch (err) {
+          chatTurns.pop();
+          const msg = (err && err.message) ? err.message : "Failed";
+          lastApiStatus = "API Error: " + msg;
+          finishReply(span, "API Error: " + msg);
+        }
+        return;
+      }
+      chatTurns.push({ role: "user", parts: [{ text: q }] });
       try {
         const url = getEndpoint("gemini-2.5-flash", key);
         const r = await fetch(url, {
@@ -742,7 +738,7 @@
         const part = firstOf(cand && cand.content && cand.content.parts);
         const reply = (part && part.text) ? part.text.trim() : "";
         if (!reply) throw new Error("Empty response");
-        lastApiStatus = "OK (200)";
+        lastApiStatus = "OK (200) - Gemini";
         chatTurns.push({ role: "model", parts: [{ text: reply }] });
         finishReply(span, reply);
       } catch (err) {
@@ -758,5 +754,3 @@
   <!-- END_MARKER -->
 </body>
 </html>
-
-
