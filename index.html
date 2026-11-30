@@ -941,7 +941,7 @@
           0.035 * Math.max(0.2, parseFloat(vol.value)), now + 0.35);
         g.gain.exponentialRampToValueAtTime(0.0001, now + 1.8);
         g.connect(ac.destination);
-        const freqs =;
+const freqs = new Array(220, 330, 440);
         for (const f of freqs) {
           const o = ac.createOscillator();
           o.type = "sine";
