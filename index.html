@@ -1,4 +1,3 @@
-index.html
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -75,7 +74,7 @@ index.html
   </div>
   <div id="diagBox"></div>
   <div id="keyBox">
-    <input id="apiKey" type="password" placeholder="Paste Gemini API Key (AIza...) for Advanced Mode..." />
+    <input id="apiKey" type="password" placeholder="Paste any Google Gemini Key (AIza... or AQ...)..." />
     <button id="btnSave" type="button" class="active">Save</button>
     <button id="btnResetKey" type="button" class="danger">Reset Key</button>
   </div>
@@ -84,7 +83,7 @@ index.html
     <input id="input" type="text" placeholder="Type a message to Benson..." autocomplete="off" autofocus />
     <button id="btnAsk" type="submit" class="active">Ask</button>
   </form>
-  <script>
+    <script>
     window.__bensonReady = true;
     const status = document.getElementById("status"), yinYang = document.getElementById("yinYang"), chat = document.getElementById("chat"), input = document.getElementById("input"), form = document.getElementById("form"), btnAsk = document.getElementById("btnAsk"), btnAudio = document.getElementById("btnAudio"), btnBeat = document.getElementById("btnBeat"), vol = document.getElementById("vol"), volPct = document.getElementById("volPct"), freq = document.getElementById("freq"), btnVoice = document.getElementById("btnVoice"), voiceStyle = document.getElementById("voiceStyle"), btnClear = document.getElementById("btnClear"), btnKey = document.getElementById("btnKey"), btnDiag = document.getElementById("btnDiag"), diagBox = document.getElementById("diagBox"), keyBox = document.getElementById("keyBox"), apiKey = document.getElementById("apiKey"), btnSave = document.getElementById("btnSave"), btnResetKey = document.getElementById("btnResetKey");
     const NL = String.fromCharCode(10), CR = String.fromCharCode(13), HASH = String.fromCharCode(35), STORAGE_KEY = "benson_v3_key";
@@ -95,7 +94,26 @@ index.html
     function firstItem(arr) { return (!arr || typeof arr.length !== "number" || arr.length === 0) ? null : Object.values(arr).shift(); }
     function secondItem(arr) { if (!arr || typeof arr.length !== "number" || arr.length < 2) return null; const copy = Object.values(arr); copy.shift(); return copy.shift(); }
     function getLogGain() { const raw = parseFloat(vol.value); return raw * raw; }
-    function extractCleanKey(raw) { const cleaned = raw.split(" ").join("").split(NL).join("").split(CR).join("").trim(); const idx = cleaned.indexOf("AIza"); return idx !== -1 ? cleaned.slice(idx) : cleaned; }
+    function extractCleanKey(raw) {
+      const cleaned = raw.split(" ").join("").split(NL).join("").split(CR).join("").trim();
+      const idxAiza = cleaned.indexOf("AIza");
+      if (idxAiza !== -1) return cleaned.slice(idxAiza);
+      const idxAq = cleaned.indexOf("AQ.");
+      if (idxAq !== -1) return cleaned.slice(idxAq);
+      return cleaned;
+    }
+    function getKeyType(k) {
+      if (!k) return "None";
+      if (k.startsWith("AIza")) return "AI Studio Key (AIza)";
+      if (k.startsWith("AQ.")) return "Vertex Express Key (AQ.)";
+      return "Custom Key";
+    }
+    function getEndpoint(model, key) {
+      if (key.startsWith("AQ.")) {
+        return "https://googleapis.com" + model + ":generateContent?key=" + encodeURIComponent(key);
+      }
+      return "https://googleapis.com" + model + ":generateContent?key=" + encodeURIComponent(key);
+    }
     function maskKey(k) { if (!k) return "None"; return k.length < 10 ? "Invalid (Len: " + k.length + ")" : k.slice(0, 6) + "..." + k.slice(-4) + " (Len: " + k.length + ")"; }
 
     function populateVoiceMenu(isAdvanced) {
@@ -117,14 +135,13 @@ index.html
       status.style.color = "#4ade80"; status.textContent = hasKey ? "Script Active — Advanced AI Mode (" + freq.value + " Hz)" : "Script Active — Standard Mode (" + freq.value + " Hz)";
     }
     syncAdvancedMode();
-    btnKey.onclick = function () { const open = keyBox.style.display === "flex"; keyBox.style.display = open ? "none" : "flex"; if (!open) apiKey.focus(); };
+          btnKey.onclick = function () { const open = keyBox.style.display === "flex"; keyBox.style.display = open ? "none" : "flex"; if (!open) apiKey.focus(); };
     btnSave.onclick = function () {
       const extracted = extractCleanKey(apiKey.value); apiKey.value = extracted;
       try { if (extracted) localStorage.setItem(STORAGE_KEY, extracted); else localStorage.removeItem(STORAGE_KEY); } catch (e) {}
       syncAdvancedMode(); keyBox.style.display = "none";
       if (!extracted) addLine("Benson", "No key entered. Running in Standard Mode.");
-      else if (extracted.startsWith("AIza") && extracted.length >= 35 && extracted.length <= 65) addLine("Benson", "API key saved (" + maskKey(extracted) + "). Advanced Mode active.");
-      else addLine("Benson", "Key saved (" + maskKey(extracted) + "). Check Diag if it does not connect.");
+      else addLine("Benson", getKeyType(extracted) + " saved (" + maskKey(extracted) + "). Advanced Mode active.");
       input.focus();
     };
     btnResetKey.onclick = function () {
@@ -149,10 +166,10 @@ index.html
         const u = new SpeechSynthesisUtterance(clean); u.lang = "en-US"; u.pitch = 0.85; u.rate = 0.92; u.volume = Math.min(1, Math.max(0.05, parseFloat(vol.value))); window.speechSynthesis.speak(u);
       }
       if (!key) { fallbackTTS("Standard Mode"); return; }
-      lastTtsStatus = "Requesting Gemini Neural Audio (" + voiceStyle.value + ")...";
-      fetch("https://googleapis.com" + encodeURIComponent(key), {
+      lastTtsStatus = "Requesting Neural Audio (" + voiceStyle.value + ")...";
+      fetch(getEndpoint("gemini-2.5-flash-preview-tts", key), {
         method: "POST", headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ contents: new Array({ parts: new Array({ text: "Speak in a calm, measured, wise elderly mentor tone: " + clean }) }), generationConfig: { responseModalities: new Array("AUDIO"), speechConfig: { voiceConfig: { prebuiltVoiceConfig: { voiceName: voiceStyle.value } } } } })
+        body: JSON.stringify({ contents: new Array({ role: "user", parts: new Array({ text: "Speak in a calm, measured, wise elderly mentor tone: " + clean }) }), generationConfig: { responseModalities: new Array("AUDIO"), speechConfig: { voiceConfig: { prebuiltVoiceConfig: { voiceName: voiceStyle.value } } } } })
       }).then(function (r) { return r.json(); }).then(function (d) {
         if (d && d.error) throw new Error(d.error.message);
         const cand = firstItem(d && d.candidates), part = firstItem(cand && cand.content && cand.content.parts), b64 = part && part.inlineData && part.inlineData.data;
@@ -175,7 +192,7 @@ index.html
       else addLine("Benson", "Voice is now on.");
       input.focus();
     };
-    function syncBeat() { if (!ctx || !pulse || !lfoGain) return; if (ctx.state === "suspended") ctx.resume(); const now = ctx.currentTime; pulse.gain.cancelScheduledValues(now); lfoGain.gain.cancelScheduledValues(now); pulse.gain.setValueAtTime(beatOn ? 0.55 : 1.0, now); lfoGain.gain.setValueAtTime(beatOn ? 0.45 : 0.0, now); }
+          function syncBeat() { if (!ctx || !pulse || !lfoGain) return; if (ctx.state === "suspended") ctx.resume(); const now = ctx.currentTime; pulse.gain.cancelScheduledValues(now); lfoGain.gain.cancelScheduledValues(now); pulse.gain.setValueAtTime(beatOn ? 0.55 : 1.0, now); lfoGain.gain.setValueAtTime(beatOn ? 0.45 : 0.0, now); }
     function applyFrequency() {
       const hz = parseFloat(freq.value); syncAdvancedMode();
       if (ctx && oscL && oscR) {
@@ -216,7 +233,7 @@ index.html
       const keyVal = apiKey.value.trim(), hasKey = keyVal.length > 0, hasEnd = document.body && document.body.innerHTML.indexOf("END_MARKER") !== -1, errs = window.__bensonErrors.length ? window.__bensonErrors.join(" | ") : "None";
       let storageOk = false; try { localStorage.setItem("__t", "1"); localStorage.removeItem("__t"); storageOk = true; } catch (e) {}
       const liveL = oscL ? oscL.frequency.value + " Hz" : "OFF", liveR = oscR ? oscR.frequency.value + " Hz" : "OFF", liveLfo = lfo ? lfo.frequency.value + " Hz" : "OFF";
-      diagBox.textContent = "=== BENSON v3 SELF-DIAGNOSTIC ===" + NL + "[1. CORE & INTEGRITY]" + NL + "  Main Script Active : " + window.__bensonReady + NL + "  Complete Paste     : " + hasEnd + " (Chars: " + document.documentElement.innerHTML.length + ")" + NL + "  Protocol / Storage : " + window.location.protocol + " / localStorage=" + storageOk + NL + "  Browser            : " + navigator.userAgent + NL + "[2. API & ADVANCED MODE]" + NL + "  API Key Status     : " + maskKey(keyVal) + NL + "  Advanced Mode      : " + hasKey + " (Yin-Yang: " + yinYang.style.display + ")" + NL + "  Last Chat API Call : " + lastApiStatus + NL + "[3. AUDIO & BINAURAL ENGINE]" + NL + "  AudioContext State : " + (ctx ? ctx.state : "OFF") + NL + "  Selected Preset    : " + freq.value + " Hz (" + (freq.value === "7.5" ? "Theta" : "Alpha") + ") | Beat Pulse: " + (beatOn ? "ON" : "OFF") + NL + "  Live Oscillators   : Left=" + liveL + " | Right=" + liveR + " | LFO=" + liveLfo + NL + "  Slider / Log Gain  : " + Math.round(parseFloat(vol.value) * 100) + "% (Effective Gain: " + Math.round(getLogGain() * 100) + "%)" + NL + "[4. VOICE & TTS ENGINE]" + NL + "  Voice Enabled      : " + voiceOn + " | Selected: " + voiceStyle.value + NL + "  Browser Speech API : " + ("speechSynthesis" in window) + NL + "  Last TTS Status    : " + lastTtsStatus + NL + "[5. CONVERSATION & ERRORS]" + NL + "  Memory Turns       : " + chatTurns.length + NL + "  Runtime Errors     : " + errs;
+      diagBox.textContent = "=== BENSON v3 SELF-DIAGNOSTIC ===" + NL + "[1. CORE & INTEGRITY]" + NL + "  Main Script Active : " + window.__bensonReady + NL + "  Complete Paste     : " + hasEnd + " (Chars: " + document.documentElement.innerHTML.length + ")" + NL + "  Protocol / Storage : " + window.location.protocol + " / localStorage=" + storageOk + NL + "  Browser            : " + navigator.userAgent + NL + "[2. API & ADVANCED MODE]" + NL + "  Key Type & Status  : " + getKeyType(keyVal) + " | " + maskKey(keyVal) + NL + "  Advanced Mode      : " + hasKey + " (Yin-Yang: " + yinYang.style.display + ")" + NL + "  Last Chat API Call : " + lastApiStatus + NL + "[3. AUDIO & BINAURAL ENGINE]" + NL + "  AudioContext State : " + (ctx ? ctx.state : "OFF") + NL + "  Selected Preset    : " + freq.value + " Hz (" + (freq.value === "7.5" ? "Theta" : "Alpha") + ") | Beat Pulse: " + (beatOn ? "ON" : "OFF") + NL + "  Live Oscillators   : Left=" + liveL + " | Right=" + liveR + " | LFO=" + liveLfo + NL + "  Slider / Log Gain  : " + Math.round(parseFloat(vol.value) * 100) + "% (Effective Gain: " + Math.round(getLogGain() * 100) + "%)" + NL + "[4. VOICE & TTS ENGINE]" + NL + "  Voice Enabled      : " + voiceOn + " | Selected: " + voiceStyle.value + NL + "  Browser Speech API : " + ("speechSynthesis" in window) + NL + "  Last TTS Status    : " + lastTtsStatus + NL + "[5. CONVERSATION & ERRORS]" + NL + "  Memory Turns       : " + chatTurns.length + NL + "  Runtime Errors     : " + errs;
       diagBox.style.display = "block";
     };
     function cleanTopic(q) {
@@ -247,8 +264,8 @@ index.html
       e.preventDefault(); const q = input.value.trim(); if (!q) return;
       input.value = ""; input.disabled = true; btnAsk.disabled = true; addLine("You", q); const contentSpan = addLine("Benson", "Thinking..."); const key = apiKey.value.trim();
       if (!key) { lastApiStatus = "Standard Mode (No Key)"; setTimeout(function () { offlineReply(q, contentSpan); }, 150); return; }
-      lastApiStatus = "Requesting Gemini 2.5 Flash..."; chatTurns.push({ role: "user", parts: new Array({ text: q }) }); const recentTurns = chatTurns.slice(-8);
-      fetch("https://googleapis.com" + encodeURIComponent(key), {
+      lastApiStatus = "Requesting Gemini 2.5 Flash (" + getKeyType(key) + ")..."; chatTurns.push({ role: "user", parts: new Array({ text: q }) }); const recentTurns = chatTurns.slice(-8);
+      fetch(getEndpoint("gemini-2.5-flash", key), {
         method: "POST", headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ system_instruction: { parts: new Array({ text: PROMPT }) }, contents: recentTurns })
       }).then(function (r) { return r.json(); }).then(function (d) {if (d && d.error) { chatTurns.pop(); lastApiStatus = "API Error: " + d.error.message; finishReply(contentSpan, "Gemini Error: " + d.error.message); return; }
@@ -258,12 +275,23 @@ lastApiStatus = "OK (200)"; chatTurns.push({ role: "model", parts: new Array({ t
 }).catch(function (err) { chatTurns.pop(); lastApiStatus = "Network Fallback (" + (err && err.message ? err.message : "CORS/file://") + ")"; offlineReply(q, contentSpan); });
 };
 addLine("Benson", "Hello. How can I help you today?");
+
+### Quick Checklist on GitHub Before Clicking Commit
+1. Top filename box says **`index.html`**.
+2. Line 1 inside the editor starts with **`<!DOCTYPE html>`**.
+3. The last line at the bottom ends with **`</html>`**.
+4. Click **Commit changes...** → **Commit changes**, wait ~30 seconds for the green checkmark, and open **[https://jcapp80.github.io/benson/](https://jcapp80.github.io/benson/)**.
+
+<FollowUp>
+Paste **Boxes 1–5** into **`index.html`** on GitHub, commit, and let me know once **[https://jcapp80.github.io/benson/](https://jcapp80.github.io/benson/)** loads **Benson**!
+</FollowUp>
   </script>
   <!-- END_MARKER -->
 </body>
 </html>
 
-
+                                                                                     
+                                                                                     
 
 
 
