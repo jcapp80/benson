@@ -108,12 +108,13 @@
       if (k.startsWith("AQ.")) return "Vertex Express Key (AQ.)";
       return "Custom Key";
     }
-    function getEndpoint(model, key) {
+        function getEndpoint(model, key) {
       if (key.startsWith("AQ.")) {
         return "https://googleapis.com" + model + ":generateContent?key=" + encodeURIComponent(key);
       }
       return "https://googleapis.com" + model + ":generateContent?key=" + encodeURIComponent(key);
     }
+
     function maskKey(k) { if (!k) return "None"; return k.length < 10 ? "Invalid (Len: " + k.length + ")" : k.slice(0, 6) + "..." + k.slice(-4) + " (Len: " + k.length + ")"; }
 
     function populateVoiceMenu(isAdvanced) {
