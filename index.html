@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <title>BENSON v4.3 // ARCANE TERMINAL</title>
+  <title>BENSON v4.4 // BIO-FIELD ARCANE TERMINAL</title>
   <style>
     * { box-sizing: border-box; }
     body {
@@ -14,7 +14,7 @@
       background-size: 100% 100%, 100% 4px;
       color: #d1fae5;
       padding: 20px;
-      max-width: 940px;
+      max-width: 960px;
       margin: auto;
       font-size: 17px;
       letter-spacing: 0.35px;
@@ -146,6 +146,11 @@
       border-color: #22d3ee;
       color: #a5f3fc;
     }
+    button.bio-on {
+      background: #042f2e;
+      border-color: #2dd4bf;
+      color: #99f6e4;
+    }
     button.danger {
       background: #450a0a;
       border-color: #f87171;
@@ -202,20 +207,51 @@
     #gwWrap { border-color: #22d3ee; }
     .gw-grid {
       display: grid;
-      grid-template-columns: 220px 1fr;
+      grid-template-columns: 225px 1fr;
       gap: 14px;
       align-items: start;
     }
-    @media (max-width: 680px) {
-      .gw-grid { grid-template-columns: 1fr; }
+    .main-stage {
+      display: grid;
+      grid-template-columns: 245px 1fr;
+      gap: 12px;
+      align-items: stretch;
+      margin-bottom: 12px;
     }
-    .skull-panel {
+    @media (max-width: 740px) {
+      .gw-grid, .main-stage { grid-template-columns: 1fr; }
+    }
+    .skull-panel, .bio-panel {
       background: #02060c;
       border: 2px solid #164e63;
       padding: 10px;
       text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .bio-panel {
+      border-color: #115e59;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .bio-title {
+      color: #2dd4bf;
+      font-size: 0.78rem;
+      font-weight: bold;
+      letter-spacing: 1.2px;
+      margin-bottom: 4px;
     }
     #skullSvg { width: 175px; height: 175px; }
+    #skullSvg.twitch {
+      animation: skullGlitch 0.24s steps(2) 1;
+    }
+    @keyframes skullGlitch {
+      0% { transform: translate(0, 0) skewX(0deg); filter: drop-shadow(-3px 0 #22d3ee); }
+      35% { transform: translate(-4px, 1px) skewX(-6deg); filter: drop-shadow(4px 0 #39ff88); }
+      70% { transform: translate(3px, -1px) skewX(5deg); filter: drop-shadow(-3px 0 #fbbf24); }
+      100% { transform: translate(0, 0) skewX(0deg); }
+    }
     .brain-zone {
       fill: #0f2942;
       stroke: #1e4976;
@@ -232,11 +268,26 @@
       stroke: #cffafe;
       filter: drop-shadow(0 0 8px #22d3ee);
     }
-    #skullReadout {
+    #skullReadout, #bioReadout {
       color: #39ff88;
-      font-size: 0.78rem;
+      font-size: 0.76rem;
       margin-top: 6px;
-      line-height: 1.35;
+      line-height: 1.38;
+    }
+    #bioSvg { width: 195px; height: 245px; margin: auto; }
+    #ghostLeft {
+      animation: phaseL 3.6s ease-in-out infinite alternate;
+    }
+    #ghostRight {
+      animation: phaseR 3.6s ease-in-out infinite alternate;
+    }
+    @keyframes phaseL {
+      0% { transform: translateX(-3px); opacity: 0.38; }
+      100% { transform: translateX(-9px); opacity: 0.72; }
+    }
+    @keyframes phaseR {
+      0% { transform: translateX(3px); opacity: 0.38; }
+      100% { transform: translateX(9px); opacity: 0.72; }
     }
     .panel-title { color: #fbbf24; font-weight: bold; margin-bottom: 8px; }
     .gw-title { color: #22d3ee; font-weight: bold; margin-bottom: 8px; }
@@ -286,10 +337,9 @@
       background: #020508;
       border: 2px solid #1b3b64;
       padding: 16px;
-      height: 300px;
+      height: 325px;
       overflow-y: auto;
       white-space: pre-wrap;
-      margin-bottom: 12px;
       line-height: 1.65;
     }
     .msg { margin-bottom: 14px; }
@@ -320,8 +370,8 @@
   <div class="topbar">
     <div class="brand">
       <div>
-        <h1>BENSON // v4.3</h1>
-        <span class="sub-tag">ARCANE NOOSPHERIC TERMINAL</span>
+        <h1>BENSON // v4.4</h1>
+        <span class="sub-tag">BIO-FIELD ARCANE TERMINAL</span>
       </div>
       <svg id="yinYang" viewBox="0 0 100 100" title="Taoist Balance">
         <circle cx="50" cy="50" r="47" fill="#39ff88"
@@ -398,7 +448,7 @@
     </div>
     <div class="gw-grid">
       <div class="skull-panel">
-                <svg id="skullSvg" viewBox="0 0 200 200">
+        <svg id="skullSvg" viewBox="0 0 200 200">
           <path d="M52,96 C44,76 48,36 74,22 C90,14 110,14 126,22
             C152,36 156,76 148,96 L142,114 L132,126 L126,162
             L74,162 L68,126 L58,114 Z"
@@ -488,7 +538,41 @@
     <button id="btnSave" type="button" class="active">SAVE</button>
     <button id="btnResetKey" type="button" class="danger">RESET</button>
   </div>
-  <div id="chat"></div>
+  <div class="main-stage">
+    <div class="bio-panel">
+      <div class="bio-title">BIO-FIELD // SUPERPOSITION</div>
+      <svg id="bioSvg" viewBox="0 0 180 240">
+        <ellipse id="bioAura" cx="90" cy="120" rx="68" ry="108"
+          fill="none" stroke="#164e63" stroke-width="1.5"
+          stroke-dasharray="4 4" />
+        <g id="ghostLeft" stroke="#22d3ee" fill="none" stroke-width="1.3">
+          <circle cx="90" cy="30" r="14" />
+          <path d="M90,44 L90,122 M60,64 L120,64 M60,64 L48,112
+            M120,64 L132,112 M90,122 L70,198 M90,122 L110,198" />
+        </g>
+        <g id="ghostRight" stroke="#a78bfa" fill="none" stroke-width="1.3">
+          <circle cx="90" cy="30" r="14" />
+          <path d="M90,44 L90,122 M60,64 L120,64 M60,64 L48,112
+            M120,64 L132,112 M90,122 L70,198 M90,122 L110,198" />
+        </g>
+        <g id="bioCore" stroke="#39ff88" fill="none" stroke-width="2">
+          <circle cx="90" cy="30" r="14" />
+          <path d="M90,44 L90,122 M60,64 L120,64 M60,64 L48,112
+            M120,64 L132,112 M90,122 L70,198 M90,122 L110,198" />
+          <circle id="nodeCrown" cx="90" cy="16" r="3" fill="#39ff88" />
+          <circle id="nodeThird" cx="90" cy="28" r="3" fill="#22d3ee" />
+          <circle id="nodeThroat" cx="90" cy="48" r="3" fill="#39ff88" />
+          <circle id="nodeHeart" cx="90" cy="74" r="4" fill="#39ff88" />
+          <circle id="nodeSolar" cx="90" cy="100" r="3" fill="#fbbf24" />
+          <circle id="nodeRoot" cx="90" cy="122" r="3" fill="#39ff88" />
+        </g>
+      </svg>
+      <div id="bioReadout">
+        STATE: COHERENT STANDBY<br />PHASE: 7.5 Hz // DELTA-X: NOMINAL
+      </div>
+    </div>
+    <div id="chat"></div>
+  </div>
   <form id="form" class="row">
     <input id="input" type="text"
       placeholder="ENTER COMMAND OR QUERY FOR BENSON..." autocomplete="off" />
@@ -512,9 +596,13 @@
     const btnGateway = $("btnGateway"), gwWrap = $("gwWrap");
     const gwTool = $("gwTool"), gwDesc = $("gwDesc");
     const btnGwSend = $("btnGwSend"), btnGwTimer = $("btnGwTimer");
-    const gwTimer = $("gwTimer"), skullReadout = $("skullReadout");
+    const gwTimer = $("gwTimer"), skullSvg = $("skullSvg");
+    const skullReadout = $("skullReadout");
     const zoneSync = $("zoneSync"), zoneAlpha = $("zoneAlpha");
     const zoneTheta = $("zoneTheta"), zoneDelta = $("zoneDelta");
+    const bioAura = $("bioAura"), bioCore = $("bioCore");
+    const bioReadout = $("bioReadout"), ghostLeft = $("ghostLeft");
+    const ghostRight = $("ghostRight");
     const btnLogic = $("btnLogic"), btnSuper = $("btnSuper");
     const btnExport = $("btnExport"), btnClear = $("btnClear");
     const btnKey = $("btnKey"), btnDiag = $("btnDiag");
@@ -545,7 +633,6 @@
     let ctx = null, oscL = null, oscR = null;
     let master = null, pulse = null, lfo = null, lfoGain = null;
     let noiseNode = null, noiseGain = null;
-
     const MYSTIC_SYMBOLS = [
       {
         name: "SEED OF LIFE",
@@ -577,20 +664,33 @@
     renderMysticGlyph();
     glyphWrap.onclick = () => { glyphIdx++; renderMysticGlyph(); };
     setInterval(() => { glyphIdx++; renderMysticGlyph(); }, 5000);
+
+    setInterval(() => {
+      if (gwWrap.style.display === "block") {
+        skullSvg.classList.remove("twitch");
+        void skullSvg.offsetWidth;
+        skullSvg.classList.add("twitch");
+      }
+    }, 3400);
+
     const BASE_PROMPT = [
-      "You are Benson, a concise, wise AI assistant (2-4 sentences).",
-      "Keep these facts as silent background context unless asked:",
-      "Nikola Tesla pioneered AC power and wireless RF; in 1943",
-      "MIT Prof. John G. Trump reviewed his papers for the FBI;",
-      "the 1983 CIA Gateway Process report (Lt. Col. McDonnell)",
-      "and Monroe Gateway Workbook cover Hemi-Sync frequency-following",
-      "response, Energy Conversion Box, Resonant Tuning, REBAL,",
-      "Affirmation, Focus 3 (coherence), Focus 10 (mind awake/body",
-      "asleep), Focus 12 (expanded awareness), Energy Bar Tool (EBT),",
-      "Color Breathing, Living Body Map, Problem Solving, Patterning,",
-      "Focus 15 (no-time), Focus 21 (bridge), Focus 27 (The Park),",
-      "and Non-Verbal Communication (NVC);",
-      "the MIT BiDi Screen uses a coded-aperture mask for depth."
+      "You are Benson, an arcane noospheric AI terminal (v4.4).",
+      "SELF-AWARENESS OF THIS APPLICATION: When the user asks about",
+      "this app, Benson, or any of its controls, explain the actual",
+      "app features directly: (1) SUPERPHASE is Benson's built-in",
+      "sandboxed code laboratory where the AI writes HTML/CSS/JS apps",
+      "and runs them live in an iframe, plus a LOAD DEMO Cymatics visualizer;",
+      "(2) GATEWAY WORKBOOK is Benson's Hemi-Sync module with a glitching",
+      "cranial resonance skull, 6 Focus presets (Focus 3 to 27), a 10m",
+      "timer, and Waves I-IV protocols (Conversion Box, Resonant Tuning,",
+      "REBAL, Affirmation, EBT, Color Breathing, Body Map, Patterning, NVC);",
+      "(3) BIO-FIELD SUPERPOSITION is the vector human body readout on the",
+      "left that reacts in real time to audio, voice, logic, and queries;",
+      "(4) DECK 01 is a Web Audio binaural beat & pink noise synthesizer;",
+      "(5) LOGIC MODE structures replies into Premise/Inference/Conclusion;",
+      "(6) EXPORT saves a .txt archive and [DIAG] shows live telemetry.",
+      "Background context: Nikola Tesla, Prof. John G. Trump (1943 FBI",
+      "review), 1983 CIA Gateway Process report, and MIT BiDi Screen."
     ].join(" ");
 
     const LOGIC_ADDON = [
@@ -624,6 +724,29 @@
       "nvc": "WAVE IV NON-VERBAL COMMUNICATION (NVC) & FIVE QUESTIONS: In Focus 12, communicate via holistic thought-balls—compressed packets of imagery, emotion, and knowing rather than words. Contemplate the Five Questions: Who am I? Where and who was I before physical existence? What is my purpose now? What action can I take? What is the most important message I can receive?",
       "cia": "1983 CIA GATEWAY PROCESS ANALYSIS (LT. COL. MCDONNELL): Explains Hemi-Sync via the Frequency Following Response (FFR), where stereo binaural beats phase-lock left and right cortical hemispheres. Quietening the body's bifurcation echo allows brainwave resonance to entrain with deeper fields described in the holographic model of consciousness."
     };
+    function updateBioField(eventLabel) {
+      const hz = parseFloat(freq.value);
+      const active = Boolean(ctx);
+      const speed = Math.max(0.8, Math.min(5.0, 12 / (hz + 1.5)));
+      ghostLeft.style.animationDuration = speed.toFixed(2) + "s";
+      ghostRight.style.animationDuration = speed.toFixed(2) + "s";
+      if (active) {
+        bioAura.setAttribute("stroke", "#39ff88");
+        bioAura.setAttribute("stroke-width", "2.5");
+        bioCore.setAttribute("stroke", "#a7f3d0");
+      } else if (logicOn) {
+        bioAura.setAttribute("stroke", "#818cf8");
+        bioAura.setAttribute("stroke-width", "2");
+        bioCore.setAttribute("stroke", "#38bdf8");
+      } else {
+        bioAura.setAttribute("stroke", "#164e63");
+        bioAura.setAttribute("stroke-width", "1.5");
+        bioCore.setAttribute("stroke", "#39ff88");
+      }
+      const st = eventLabel || (active ? "ENTRAINED (" + hz + " Hz)" : "COHERENT STANDBY");
+      bioReadout.innerHTML = "STATE: " + st + "<br />PHASE: " + hz +
+        " Hz // SHIFT: " + (active ? "LOCKED" : "NOMINAL");
+    }
 
     function updateSkullVisual(hz) {
       zoneSync.classList.remove("lit", "lit-cyan");
@@ -649,6 +772,7 @@
         region = "DEEP BRAINSTEM & BRIDGE (F15-F27)";
       }
       skullReadout.innerHTML = "ACTIVE: " + hz + " Hz<br />" + region;
+      updateBioField();
     }
 
     function firstOf(arr) {
@@ -699,13 +823,14 @@
       const path = parts.join(SLASH) + SLASH + model;
       return "https:" + SLASH + SLASH + path + ":generateContent?key=" + encodeURIComponent(key);
     }
+
     function populateVoiceMenu() {
       const prev = voiceStyle.value;
       voiceStyle.innerHTML = "";
       const list = [
+        { v: "alien", t: "Soothing Alien Guide (Base)" },
         { v: "sage", t: "Elder Sage (Deep Master)" },
         { v: "scholar", t: "Calm Scholar (Measured)" },
-        { v: "warm", t: "Warm Storyteller (Resonant)" },
         { v: "neutral", t: "Standard Clear Voice" }
       ];
       for (const item of list) {
@@ -715,7 +840,7 @@
         voiceStyle.appendChild(opt);
       }
       if (prev) voiceStyle.value = prev;
-      if (!voiceStyle.value) voiceStyle.value = "sage";
+      if (!voiceStyle.value) voiceStyle.value = "alien";
     }
 
     if ("speechSynthesis" in window) {
@@ -775,6 +900,7 @@
       logicOn = !logicOn;
       btnLogic.textContent = logicOn ? "LOGIC: ON" : "LOGIC: OFF";
       btnLogic.classList.toggle("logic-on", logicOn);
+      updateBioField(logicOn ? "DEDUCTIVE MATRIX ON" : null);
       addLine("Benson", logicOn ? "Deductive Logic Mode enabled." : "Deductive Logic Mode disabled.");
       input.focus();
     };
@@ -782,10 +908,10 @@
       const lines = new Array();
       for (const node of chat.children) lines.push(node.textContent);
       const header = [
-        "=== BENSON v4.3 ARCANE TERMINAL EXPORT ===",
+        "=== BENSON v4.4 BIO-FIELD TERMINAL EXPORT ===",
         "Exported : " + new Date().toLocaleString(),
         "Frequency: " + freq.value + " Hz | Logic: " + (logicOn ? "ON" : "OFF"),
-        "==========================================",
+        "============================================",
         ""
       ].join(NL);
       let body = header + lines.join(NL + NL);
@@ -803,10 +929,40 @@
       setTimeout(() => URL.revokeObjectURL(url), 1000);
       addLine("Benson", "Session exported (" + lines.length + " entries archived).");
     };
+    function playAlienShimmer() {
+      try {
+        const AC = window.AudioContext || window.webkitAudioContext;
+        const ac = ctx || new AC();
+        if (ac.state === "suspended") ac.resume();
+        const now = ac.currentTime;
+        const g = ac.createGain();
+        g.gain.setValueAtTime(0.001, now);
+        g.gain.exponentialRampToValueAtTime(
+          0.035 * Math.max(0.2, parseFloat(vol.value)), now + 0.35);
+        g.gain.exponentialRampToValueAtTime(0.0001, now + 1.8);
+        g.connect(ac.destination);
+        const freqs =;
+        for (const f of freqs) {
+          const o = ac.createOscillator();
+          o.type = "sine";
+          o.frequency.setValueAtTime(f, now);
+          o.connect(g);
+          o.start(now);
+          o.stop(now + 1.85);
+        }
+      } catch (e) {}
+    }
 
     function pickBrowserVoice(voices, preset) {
       if (!voices || !voices.length) return null;
       const arr = Object.values(voices);
+      if (preset === "alien") {
+        const soft = arr.find((v) => v.name &&
+          (v.name.includes("Aria") || v.name.includes("Zira") ||
+           v.name.includes("Jenny") || v.name.includes("Natural") ||
+           v.name.includes("Google UK English Female")));
+        if (soft) return soft;
+      }
       if (preset === "sage") {
         const cn = arr.find((v) => v.lang &&
           (v.lang.includes("zh") || v.lang.includes("CN") ||
@@ -814,8 +970,7 @@
         if (cn) return cn;
         const deep = arr.find((v) => v.name &&
           (v.name.includes("Male") || v.name.includes("Daniel") ||
-           v.name.includes("David") || v.name.includes("Guy") ||
-           v.name.includes("George")));
+           v.name.includes("David") || v.name.includes("Guy")));
         if (deep) return deep;
       }
       return arr.find((v) => v.lang && v.lang.startsWith("en")) || firstOf(arr);
@@ -824,7 +979,8 @@
     function say(txt) {
       if (!voiceOn) return;
       if ("speechSynthesis" in window) window.speechSynthesis.cancel();
-      const clean = txt.split("*").join("").split(HASH).join("").split("_").join("").trim();
+      const clean = txt.split("*").join("").split(HASH).join("")
+        .split("_").join("").trim();
       if (!("speechSynthesis" in window)) {
         lastTtsStatus = "Unsupported in browser";
         return;
@@ -833,13 +989,22 @@
       const preset = voiceStyle.value;
       const chosen = pickBrowserVoice(window.speechSynthesis.getVoices(), preset);
       if (chosen) u.voice = chosen;
-      if (preset === "sage") { u.pitch = 0.72; u.rate = 0.84; }
-      else if (preset === "scholar") { u.pitch = 0.90; u.rate = 0.92; }
-      else if (preset === "warm") { u.pitch = 0.82; u.rate = 0.95; }
-      else { u.pitch = 1.0; u.rate = 1.0; }
+      if (preset === "alien") {
+        u.pitch = 0.80; u.rate = 0.78;
+        playAlienShimmer();
+      } else if (preset === "sage") {
+        u.pitch = 0.72; u.rate = 0.84;
+      } else if (preset === "scholar") {
+        u.pitch = 0.90; u.rate = 0.92;
+      } else {
+        u.pitch = 1.0; u.rate = 1.0;
+      }
       u.volume = Math.min(1, Math.max(0.05, parseFloat(vol.value)));
+      updateBioField("VOCAL RESONANCE");
+      u.onend = () => updateBioField();
       window.speechSynthesis.speak(u);
-      lastTtsStatus = "Browser TTS (" + preset + (chosen ? ": " + chosen.name : "") + ")";
+      lastTtsStatus = "Browser TTS (" + preset +
+        (chosen ? ": " + chosen.name : "") + ")";
     }
 
     function addLine(who, txt) {
@@ -865,7 +1030,8 @@
       if (!voiceOn) {
         if ("speechSynthesis" in window) window.speechSynthesis.cancel();
         lastTtsStatus = "Muted (Voice OFF)";
-      } else addLine("Benson", "Voice subsystem online.");
+        updateBioField();
+      } else addLine("Benson", "Soothing harmonic voice channel active.");
       input.focus();
     };
     voiceStyle.onchange = () => {
@@ -886,7 +1052,8 @@
       vuNoise.classList.toggle("on", noiseOn && Boolean(ctx));
       if (!ctx || !noiseGain) return;
       if (ctx.state === "suspended") ctx.resume();
-      noiseGain.gain.setTargetAtTime(noiseOn ? 0.14 : 0.0, ctx.currentTime, 0.04);
+      noiseGain.gain.setTargetAtTime(noiseOn ? 0.14 : 0.0,
+        ctx.currentTime, 0.04);
     }
     function applyFrequency(hz) {
       freq.value = String(hz);
@@ -907,7 +1074,8 @@
       try { localStorage.setItem("benson_v3_vol", vol.value); } catch (e) {}
       if (ctx && master) {
         if (ctx.state === "suspended") ctx.resume();
-        master.gain.setTargetAtTime(getLogGain() * 0.45, ctx.currentTime, 0.02);
+        master.gain.setTargetAtTime(getLogGain() * 0.45,
+          ctx.currentTime, 0.02);
       }
     }
     applyVolume();
@@ -944,7 +1112,8 @@
       pulse = ctx.createGain();
       master = ctx.createGain();
       master.gain.setValueAtTime(0.0001, ctx.currentTime);
-      master.gain.setTargetAtTime(getLogGain() * 0.45, ctx.currentTime, 0.04);
+      master.gain.setTargetAtTime(getLogGain() * 0.45,
+        ctx.currentTime, 0.04);
       oscL = ctx.createOscillator();
       oscR = ctx.createOscillator();
       oscL.frequency.setValueAtTime(200, ctx.currentTime);
@@ -975,7 +1144,9 @@
       if (!ctx) {
         startAudioEngine();
       } else {
-        try { oscL.stop(); oscR.stop(); lfo.stop(); noiseNode.stop(); ctx.close(); } catch (e) {}
+        try {
+          oscL.stop(); oscR.stop(); lfo.stop(); noiseNode.stop(); ctx.close();
+        } catch (e) {}
         ctx = null; oscL = null; oscR = null; lfo = null;
         noiseNode = null; noiseGain = null;
         lblAudio.textContent = "START AUDIO (OFF)";
@@ -1006,6 +1177,7 @@
       const open = gwWrap.style.display === "block";
       gwWrap.style.display = open ? "none" : "block";
       btnGateway.classList.toggle("gw-on", !open);
+      updateBioField(!open ? "GATEWAY DECK OPEN" : null);
     };
     for (const btn of gwWrap.querySelectorAll("button[data-gw]")) {
       btn.onclick = () => {
@@ -1013,16 +1185,19 @@
         applyFrequency(parseFloat(hz));
         beatOn = true; noiseOn = true;
         lblBeat.textContent = "BEAT: ON"; btnBeat.classList.add("active");
-        lblNoise.textContent = "PINK NOISE: ON"; btnNoise.classList.add("active");
+        lblNoise.textContent = "PINK NOISE: ON";
+        btnNoise.classList.add("active");
         startAudioEngine();
         syncBeat(); syncNoise();
         gwDesc.textContent = GW_NOTES[hz] || "";
-        addLine("Benson", GW_NOTES[hz] + " (Binaural, Beat & Pink Noise engaged).");
+        addLine("Benson", GW_NOTES[hz] +
+          " (Binaural, Beat & Pink Noise engaged).");
       };
     }
     btnGwSend.onclick = () => {
       const p = GW_PROTOCOLS[gwTool.value] || "";
       gwDesc.textContent = p;
+      updateBioField("PROTOCOL TRANSMITTED");
       addLine("Benson", p);
     };
     btnGwTimer.onclick = () => {
@@ -1089,6 +1264,7 @@
       const open = superWrap.style.display === "block";
       superWrap.style.display = open ? "none" : "block";
       btnSuper.classList.toggle("super-on", !open);
+      updateBioField(!open ? "SUPERPHASE SANDBOX" : null);
       if (!open) spPrompt.focus();
     };
     function runSuperCode() {
@@ -1096,6 +1272,7 @@
       if (!code) return;
       spFrame.srcdoc = code;
       lastSuperStatus = "Running (" + code.length + " chars)";
+      updateBioField("SANDBOX EXECUTING");
     }
     btnSpRun.onclick = runSuperCode;
     btnSpSave.onclick = () => {
@@ -1131,6 +1308,7 @@
       btnSpGen.disabled = true;
       btnSpGen.textContent = "BUILDING...";
       lastSuperStatus = "Generating...";
+      updateBioField("SYNTHESIZING CODE");
       try {
         const res = await callAiDirect(SUPER_PROMPT, [{ role: "user", content: req }], key);
         let code = res.text;
@@ -1151,7 +1329,6 @@
       btnSpGen.disabled = false;
       btnSpGen.textContent = "GENERATE & RUN";
     };
-
     function buildDiagReport() {
       const kv = apiKey.value.trim();
       const errs = window.__bensonErrors.length ? window.__bensonErrors.join(" | ") : "None";
@@ -1159,7 +1336,7 @@
       const liveR = oscR ? oscR.frequency.value + " Hz" : "OFF";
       const liveLfo = lfo ? lfo.frequency.value + " Hz" : "OFF";
       return [
-        "=== BENSON v4.3 ARCANE TERMINAL DIAGNOSTIC ===",
+        "=== BENSON v4.4 BIO-FIELD TERMINAL DIAGNOSTIC ===",
         "[1. CORE & INTEGRITY]",
         "  Script Active  : " + window.__bensonReady,
         "  Protocol       : " + window.location.protocol,
@@ -1203,13 +1380,20 @@
       input.disabled = false;
       btnAsk.disabled = false;
       chat.scrollTop = chat.scrollHeight;
+      updateBioField();
       input.focus();
     }
 
     function offlineReply(q, span) {
       const low = q.toLowerCase().split("?").join("").trim();
       let ans = "";
-      if (low.includes("tesla") || low.includes("john g. trump")) {
+      if (low.includes("superphase")) {
+        ans = "SUPERPHASE is my built-in sandboxed code laboratory. Click SUPERPHASE in Deck 02 to generate live HTML/JS visualizers and tools or click LOAD DEMO.";
+      } else if (low.includes("bio-field") || low.includes("superposition") || low.includes("body")) {
+        ans = "The BIO-FIELD SUPERPOSITION readout on the left tracks your phase harmonics and reacts in real time to audio frequency, voice, logic, and queries.";
+      } else if (low.includes("benson") || low.includes("this app") || low.includes("what can you do")) {
+        ans = "I am Benson v4.4, an arcane terminal combining binaural entrainment, the Gateway Workbook, a Bio-Field Superposition monitor, and the Superphase code sandbox.";
+      } else if (low.includes("tesla") || low.includes("john g. trump")) {
         ans = "Nikola Tesla pioneered AC power and wireless RF. In 1943, MIT Prof. John G. Trump reviewed Tesla's impounded papers for the FBI.";
       } else if (low.includes("gateway") || low.includes("hemi-sync") || low.includes("rebal") || low.includes("focus")) {
         ans = GW_PROTOCOLS.prep;
@@ -1257,6 +1441,7 @@
       input.value = "";
       input.disabled = true;
       btnAsk.disabled = true;
+      updateBioField("PROCESSING QUERY");
       addLine("You", q);
       const span = addLine("Benson", "Thinking...");
       const key = apiKey.value.trim();
@@ -1282,7 +1467,7 @@
       }
     };
 
-    addLine("Benson", "BENSON v4.3 ARCANE TERMINAL ONLINE. All subsystems standing by.");
+    addLine("Benson", "BENSON v4.4 BIO-FIELD ARCANE TERMINAL ONLINE. All subsystems standing by.");
   </script>
   <!-- END_MARKER -->
 </body>
