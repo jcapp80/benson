@@ -660,9 +660,10 @@
         });
         const md = await mr.json();
         const list = (md && md.data) ? Object.values(md.data) : [];
-        const pick = list.find((m) => m.id &&
-          !m.id.includes("whisper") && !m.id.includes("guard") &&
-          !m.id.includes("tts"));
+                const pick = list.find((m) => m.id &&
+          (m.id.includes("llama") || m.id.includes("qwen") ||
+           m.id.includes("gemma")) &&
+          !m.id.includes("guard") && !m.id.includes("vision"));
         const modelId = (pick && pick.id) ? pick.id : "llama-3.1-8b-instant";
         const msgs = [{ role: "system", content: sys }].concat(messages);
         const r = await fetch(base + SLASH + "chat" + SLASH + "completions", {
