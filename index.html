@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <title>BENSON v4.5 // OBSIDIAN FRACTAL TERMINAL</title>
+  <title>BENSON v4.6 // OBSIDIAN CEPHALOPOD TERMINAL</title>
   <style>
     * { box-sizing: border-box; image-rendering: pixelated; }
     body {
@@ -10,10 +10,10 @@
       background: #010306;
       background-image:
         radial-gradient(circle at 50% 0%, #051324 0%, #010306 74%),
-        linear-gradient(rgba(12, 24, 40, 0.32) 50%, rgba(0, 0, 0, 0.65) 50%);
+        linear-gradient(rgba(12, 24, 40, 0.35) 50%, rgba(0, 0, 0, 0.7) 50%);
       background-size: 100% 100%, 100% 4px;
       color: #c8f7dc;
-      padding: 20px;
+      padding: 18px 18px 95px 18px;
       max-width: 980px;
       margin: auto;
       font-size: 17px;
@@ -25,11 +25,9 @@
       align-items: center;
       flex-wrap: wrap;
       gap: 12px;
-      border: 3px solid #163254;
-      outline: 1px solid #091526;
+      border: 4px solid #18385e;
+      box-shadow: 4px 4px 0 #091526, inset 0 0 18px rgba(46, 230, 115, 0.06);
       background: #030812;
-      box-shadow: 0 0 24px rgba(0, 0, 0, 0.95),
-        inset 0 0 18px rgba(46, 230, 115, 0.06);
       padding: 13px 16px;
       margin-bottom: 10px;
     }
@@ -39,7 +37,7 @@
       margin: 0;
       font-size: 1.72rem;
       letter-spacing: 1.5px;
-      text-shadow: 0 0 10px rgba(46, 230, 115, 0.45);
+      text-shadow: 2px 2px 0 #042f24, 0 0 10px rgba(46, 230, 115, 0.45);
     }
     .sub-tag {
       color: #38bdf8;
@@ -66,7 +64,8 @@
       align-items: center;
       gap: 8px;
       padding: 5px 10px;
-      border: 2px solid #163254;
+      border: 3px solid #18385e;
+      box-shadow: 3px 3px 0 #091526;
       background: #02050b;
       cursor: pointer;
     }
@@ -86,8 +85,9 @@
       font-size: 0.92rem;
       padding: 9px 13px;
       background: #02060d;
-      border: 2px solid #102540;
-      border-left: 5px solid #2ee673;
+      border: 3px solid #122a47;
+      border-left: 6px solid #2ee673;
+      box-shadow: 3px 3px 0 #081220;
       margin-bottom: 12px;
     }
     .decks {
@@ -97,10 +97,10 @@
       margin-bottom: 12px;
     }
     .deck {
-      border: 3px solid #132b49;
+      border: 4px solid #153152;
+      box-shadow: 4px 4px 0 #081322, inset 0 0 14px rgba(0, 0, 0, 0.85);
       background: #040b17;
       padding: 11px 14px;
-      box-shadow: inset 0 0 14px rgba(0, 0, 0, 0.85);
     }
     .deck-label {
       color: #38bdf8;
@@ -120,15 +120,19 @@
       font-family: "Courier New", Courier, Consolas, monospace;
       padding: 9px 12px;
       border-radius: 0;
-      border: 2px solid #1e3f66;
-      box-shadow: 2px 2px 0 #010306;
+      border: 3px solid #20446e;
+      box-shadow: 3px 3px 0 #081322;
       background: #071222;
       color: #dbeafe;
       font-weight: bold;
-      font-size: 0.9rem;
+      font-size: 0.88rem;
       display: inline-flex;
       align-items: center;
       gap: 7px;
+    }
+    button:active {
+      transform: translate(2px, 2px);
+      box-shadow: 1px 1px 0 #081322;
     }
     button, select { cursor: pointer; }
     button:hover { border-color: #2ee673; color: #2ee673; }
@@ -137,7 +141,7 @@
       border-color: #2ee673;
       color: #2ee673;
     }
-    button.music-on {
+    button.music-on, button.browser-on {
       background: #082f49;
       border-color: #38bdf8;
       color: #7dd3fc;
@@ -157,7 +161,7 @@
       border-color: #22d3ee;
       color: #a5f3fc;
     }
-    button.danger {
+    button.doom-on, button.danger {
       background: #3b0707;
       border-color: #ef4444;
       color: #fecaca;
@@ -197,28 +201,56 @@
       align-items: center;
       gap: 8px;
       background: #071222;
-      border: 2px solid #1e3f66;
+      border: 3px solid #20446e;
+      box-shadow: 3px 3px 0 #081322;
       padding: 6px 12px;
     }
-    #vol { width: 92px; padding: 0; accent-color: #2ee673; }
+    #vol { width: 90px; padding: 0; accent-color: #2ee673; }
     #volPct { min-width: 40px; text-align: right; color: #2ee673; }
-    #keyBox, #diagWrap, #superWrap, #gwWrap, #fractalWrap {
+    #keyBox, #diagWrap, #superWrap, #gwWrap, #fractalWrap, #browserWrap, #doomWrap {
       display: none;
       margin-bottom: 12px;
       padding: 12px 14px;
       background: #030914;
-      border: 3px solid #1e3f66;
+      border: 4px solid #20446e;
+      box-shadow: 4px 4px 0 #081322;
     }
     #diagWrap, #superWrap { border-color: #f59e0b; }
     #gwWrap { border-color: #22d3ee; }
-    #fractalWrap { border-color: #38bdf8; }
+    #fractalWrap, #browserWrap { border-color: #38bdf8; }
+    #doomWrap { border-color: #ef4444; }
     #fractalCanvas {
       width: 100%;
       height: 170px;
       display: block;
       background: #010306;
-      border: 2px solid #163254;
+      border: 3px solid #163254;
       margin-top: 8px;
+    }
+    #browserOutput {
+      margin-top: 10px;
+      padding: 12px;
+      background: #010306;
+      border: 3px solid #163254;
+      color: #c8f7dc;
+      max-height: 240px;
+      overflow-y: auto;
+      line-height: 1.55;
+      font-size: 0.9rem;
+      white-space: pre-wrap;
+    }
+    .browser-link {
+      color: #38bdf8;
+      text-decoration: underline;
+      cursor: pointer;
+      display: inline-block;
+      margin: 4px 10px 4px 0;
+    }
+    .doom-grid {
+      display: grid;
+      grid-template-columns: 180px 1fr;
+      gap: 14px;
+      align-items: center;
     }
     .gw-grid {
       display: grid;
@@ -234,11 +266,12 @@
       margin-bottom: 12px;
     }
     @media (max-width: 740px) {
-      .gw-grid, .main-stage { grid-template-columns: 1fr; }
+      .gw-grid, .main-stage, .doom-grid { grid-template-columns: 1fr; }
     }
     .skull-panel, .bio-panel {
       background: #010409;
-      border: 3px solid #144356;
+      border: 4px solid #144356;
+      box-shadow: 4px 4px 0 #071521;
       padding: 10px;
       text-align: center;
       position: relative;
@@ -290,6 +323,27 @@
       line-height: 1.38;
     }
     #bioSvg { width: 215px; height: 275px; margin: auto; }
+    #bioCore.vibrating {
+      animation: harmonicVib 0.11s steps(2) infinite;
+      filter: drop-shadow(0 0 6px #2ee673);
+    }
+    @keyframes harmonicVib {
+      0% { transform: translate(-1.5px, 0.5px); }
+      50% { transform: translate(1.5px, -0.5px); }
+      100% { transform: translate(0px, 1px); }
+    }
+    .q-ring {
+      opacity: 0;
+      transition: opacity 0.4s ease;
+    }
+    .q-ring.on {
+      opacity: 0.75;
+      animation: qPulse 2.4s ease-in-out infinite alternate;
+    }
+    @keyframes qPulse {
+      0% { transform: scale(0.96); opacity: 0.35; }
+      100% { transform: scale(1.04); opacity: 0.85; }
+    }
     #ghostLeft {
       animation: phaseL 3.8s ease-in-out infinite alternate;
     }
@@ -306,6 +360,7 @@
     }
     .panel-title { color: #f59e0b; font-weight: bold; margin-bottom: 8px; }
     .gw-title { color: #22d3ee; font-weight: bold; margin-bottom: 8px; }
+    .doom-title { color: #ef4444; font-weight: bold; margin-bottom: 8px; }
     .gw-desc {
       color: #bae6fd;
       font-size: 0.88rem;
@@ -322,7 +377,7 @@
       background: #010306;
       border: 2px solid #144356;
     }
-    #apiKey, #spPrompt {
+    #apiKey, #spPrompt, #browserQuery {
       flex: 1;
       background: #010306;
       color: #2ee673;
@@ -345,12 +400,13 @@
     #spFrame {
       width: 100%;
       height: 240px;
-      border: 2px solid #1e3f66;
+      border: 3px solid #20446e;
       background: #010306;
     }
     #chat {
       background: #010306;
-      border: 3px solid #163254;
+      border: 4px solid #163254;
+      box-shadow: 4px 4px 0 #081322;
       padding: 16px;
       height: 345px;
       overflow-y: auto;
@@ -365,7 +421,53 @@
       padding: 12px;
       background: #010306;
       color: #2ee673;
-      border: 3px solid #163254;
+      border: 4px solid #163254;
+      box-shadow: 4px 4px 0 #081322;
+    }
+    #octoDock {
+      position: fixed;
+      bottom: 8px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 999;
+      text-align: center;
+      cursor: pointer;
+      user-select: none;
+    }
+    #octoSvg {
+      width: 68px;
+      height: 54px;
+      animation: octoFloat 2.8s ease-in-out infinite alternate;
+      filter: drop-shadow(0 0 4px #38bdf8);
+    }
+    @keyframes octoFloat {
+      0% { transform: translate(-6px, 0px) rotate(-4deg); }
+      100% { transform: translate(6px, -5px) rotate(4deg); }
+    }
+    #octoBubble {
+      display: none;
+      background: #02060d;
+      color: #f59e0b;
+      border: 3px solid #ef4444;
+      box-shadow: 3px 3px 0 #000;
+      padding: 3px 8px;
+      font-size: 0.85rem;
+      font-weight: bold;
+      margin-bottom: 2px;
+      letter-spacing: 1px;
+    }
+    .ink-dot {
+      fill: #0b1120;
+      stroke: #38bdf8;
+      stroke-width: 1;
+      opacity: 0;
+    }
+    .ink-dot.puff {
+      animation: inkPuff 1.6s ease-out forwards;
+    }
+    @keyframes inkPuff {
+      0% { opacity: 0.95; transform: translate(0, 0) scale(1); }
+      100% { opacity: 0; transform: translate(-18px, -22px) scale(2.2); }
     }
   </style>
   <script>
@@ -385,8 +487,8 @@
   <div class="topbar">
     <div class="brand">
       <div>
-        <h1>BENSON // v4.5</h1>
-        <span class="sub-tag">OBSIDIAN FRACTAL TERMINAL</span>
+        <h1>BENSON // v4.6</h1>
+        <span class="sub-tag">OBSIDIAN CEPHALOPOD TERMINAL</span>
       </div>
       <svg id="yinYang" viewBox="0 0 100 100" title="Balance">
         <circle cx="50" cy="50" r="47" fill="#2ee673"
@@ -402,6 +504,7 @@
       </div>
     </div>
     <div class="row">
+      <button id="btnDoom" type="button">DOOMSDAY CLOCK</button>
       <button id="btnKey" type="button">[API KEY]</button>
       <button id="btnDiag" type="button">[DIAG]</button>
     </div>
@@ -446,13 +549,14 @@
       </div>
     </div>
     <div class="deck">
-      <div class="deck-label">02 // Voice, Gateway & Arcane Subsystems</div>
+      <div class="deck-label">02 // Voice, Browser, Gateway & Subsystems</div>
       <div class="row">
         <button id="btnVoice" type="button">
           <span id="lblVoice">VOICE: OFF</span>
           <span id="vuVoice" class="vu"><i></i><i></i><i></i><i></i><i></i></span>
         </button>
         <select id="voiceStyle"></select>
+        <button id="btnBrowser" type="button">TEXT BROWSER</button>
         <button id="btnGateway" type="button">GATEWAY WORKBOOK</button>
         <button id="btnLogic" type="button">LOGIC: OFF</button>
         <button id="btnSuper" type="button">SUPERPHASE</button>
@@ -460,6 +564,58 @@
         <button id="btnClear" type="button">CLEAR</button>
       </div>
     </div>
+  </div>
+  <div id="doomWrap">
+    <div class="doom-title">
+      &gt; BULLETIN OF THE ATOMIC SCIENTISTS // DOOMSDAY CLOCK MONITOR
+    </div>
+    <div class="doom-grid">
+      <div style="text-align:center;">
+        <svg viewBox="0 0 140 140" width="135" height="135">
+          <circle cx="70" cy="70" r="62" fill="#010306"
+            stroke="#ef4444" stroke-width="4" />
+          <line x1="70" y1="12" x2="70" y2="24"
+            stroke="#2ee673" stroke-width="4" />
+          <line x1="38" y1="20" x2="44" y2="30"
+            stroke="#38bdf8" stroke-width="3" />
+          <line x1="18" y1="42" x2="28" y2="48"
+            stroke="#38bdf8" stroke-width="3" />
+          <line x1="12" y1="70" x2="24" y2="70"
+            stroke="#38bdf8" stroke-width="3" />
+          <line x1="70" y1="70" x2="70" y2="22"
+            stroke="#ef4444" stroke-width="3" />
+          <line x1="70" y1="70" x2="62" y2="20"
+            stroke="#f59e0b" stroke-width="3.5" />
+          <circle cx="70" cy="70" r="5" fill="#ef4444" />
+        </svg>
+      </div>
+      <div>
+        <div style="color:#fecaca;font-weight:bold;font-size:1.1rem;">
+          CURRENT SETTING: 85 SECONDS TO MIDNIGHT (2026)
+        </div>
+        <div class="gw-desc">
+          Maintained since 1947 by the Bulletin of the Atomic Scientists,
+          the Doomsday Clock tracks existential global risk from nuclear
+          weapons, climate disruption, and emerging technologies.
+        </div>
+        <button id="btnDoomAsk" type="button" class="danger">
+          ANALYZE THREAT HORIZON WITH BENSON
+        </button>
+      </div>
+    </div>
+  </div>
+  <div id="browserWrap">
+    <div class="gw-title">
+      &gt; LYNX-NET // RETRO TEXT-ONLY NOOSPHERIC WEB BROWSER
+    </div>
+    <div class="row">
+      <input id="browserQuery" type="text"
+        placeholder="Enter topic, keyword, or URL (e.g. Quantum cognition)..." />
+      <button id="btnBrowserGo" type="button" class="browser-on">FETCH</button>
+      <button id="btnBrowserBack" type="button">BACK</button>
+      <button id="btnBrowserHome" type="button">INDEX</button>
+    </div>
+    <div id="browserOutput">READY // Enter a query or click INDEX to browse text-mode nodes.</div>
   </div>
   <div id="fractalWrap">
     <div class="gw-title">
@@ -565,11 +721,17 @@
   </div>
   <div class="main-stage">
     <div class="bio-panel">
-      <div class="bio-title">BIO-FIELD // SUPERPOSITION</div>
+      <div class="bio-title">BIO-FIELD // QUANTUM RESONANCE</div>
       <svg id="bioSvg" viewBox="0 0 200 280">
         <ellipse id="bioAura" cx="100" cy="140" rx="76" ry="128"
           fill="none" stroke="#144356" stroke-width="1.5"
           stroke-dasharray="4 4" />
+        <ellipse id="qRing1" class="q-ring" cx="100" cy="140" rx="86" ry="134"
+          fill="none" stroke="#2ee673" stroke-width="1.2"
+          stroke-dasharray="2 6" />
+        <ellipse id="qRing2" class="q-ring" cx="100" cy="140" rx="64" ry="118"
+          fill="none" stroke="#38bdf8" stroke-width="1.2"
+          stroke-dasharray="3 5" />
         <g id="ghostLeft" stroke="#22d3ee" fill="none" stroke-width="1.1">
           <path d="M100,18 C90,18 87,28 90,38 L94,45 L72,54 L62,92 L56,132
             L63,134 L70,96 L78,66 L80,115 L74,175 L70,248 L80,248 L88,180
@@ -601,7 +763,7 @@
         </g>
       </svg>
       <div id="bioReadout">
-        STATE: COHERENT STANDBY<br />PHASE: 7.5 Hz // SHIFT: NOMINAL
+        STATE: COHERENT STANDBY<br />PHASE: 7.5 Hz // ORCH-OR: NOMINAL
       </div>
     </div>
     <div id="chat"></div>
@@ -611,6 +773,24 @@
       placeholder="ENTER COMMAND OR QUERY FOR BENSON..." autocomplete="off" />
     <button id="btnAsk" type="submit" class="active">EXECUTE</button>
   </form>
+  <div id="octoDock" title="Obsidian Cephalopod">
+    <div id="octoBubble">@!#?@!</div>
+    <svg id="octoSvg" viewBox="0 0 100 80">
+      <circle id="ink1" class="ink-dot" cx="28" cy="46" r="4" />
+      <circle id="ink2" class="ink-dot" cx="20" cy="38" r="6" />
+      <circle id="ink3" class="ink-dot" cx="34" cy="34" r="3.5" />
+      <ellipse cx="50" cy="28" rx="18" ry="16" fill="#05080f"
+        stroke="#38bdf8" stroke-width="2.5" />
+      <rect x="42" y="24" width="4" height="5" fill="#2ee673" />
+      <rect x="54" y="24" width="4" height="5" fill="#2ee673" />
+      <path d="M34,38 Q24,52 20,64" fill="none" stroke="#38bdf8" stroke-width="3" />
+      <path d="M40,42 Q34,58 32,70" fill="none" stroke="#38bdf8" stroke-width="3" />
+      <path d="M47,43 Q45,60 44,72" fill="none" stroke="#38bdf8" stroke-width="3" />
+      <path d="M53,43 Q55,60 56,72" fill="none" stroke="#38bdf8" stroke-width="3" />
+      <path d="M60,42 Q66,58 68,70" fill="none" stroke="#38bdf8" stroke-width="3" />
+      <path d="M66,38 Q76,52 80,64" fill="none" stroke="#38bdf8" stroke-width="3" />
+    </svg>
+  </div>
   <script>
     window.__bensonReady = true;
     const $ = (id) => document.getElementById(id);
@@ -626,6 +806,15 @@
     const btnMusic = $("btnMusic"), lblMusic = $("lblMusic");
     const vuMusic = $("vuMusic"), fractalWrap = $("fractalWrap");
     const fractalCanvas = $("fractalCanvas");
+    const btnDoom = $("btnDoom"), doomWrap = $("doomWrap");
+    const btnDoomAsk = $("btnDoomAsk");
+    const btnBrowser = $("btnBrowser"), browserWrap = $("browserWrap");
+    const browserQuery = $("browserQuery"), btnBrowserGo = $("btnBrowserGo");
+    const btnBrowserBack = $("btnBrowserBack");
+    const btnBrowserHome = $("btnBrowserHome");
+    const browserOutput = $("browserOutput");
+    const octoDock = $("octoDock"), octoBubble = $("octoBubble");
+    const ink1 = $("ink1"), ink2 = $("ink2"), ink3 = $("ink3");
     const vol = $("vol"), volPct = $("volPct"), freq = $("freq");
     const btnVoice = $("btnVoice"), lblVoice = $("lblVoice");
     const vuVoice = $("vuVoice"), voiceStyle = $("voiceStyle");
@@ -637,6 +826,7 @@
     const zoneSync = $("zoneSync"), zoneAlpha = $("zoneAlpha");
     const zoneTheta = $("zoneTheta"), zoneDelta = $("zoneDelta");
     const bioAura = $("bioAura"), bioCore = $("bioCore");
+    const qRing1 = $("qRing1"), qRing2 = $("qRing2");
     const bioReadout = $("bioReadout"), ghostLeft = $("ghostLeft");
     const ghostRight = $("ghostRight");
     const btnLogic = $("btnLogic"), btnSuper = $("btnSuper");
@@ -650,7 +840,6 @@
     const btnSpDemo = $("btnSpDemo"), btnSpRun = $("btnSpRun");
     const btnSpSave = $("btnSpSave"), spCode = $("spCode");
     const spFrame = $("spFrame");
-
     const NL = String.fromCharCode(10);
     const CR = String.fromCharCode(13);
     const HASH = String.fromCharCode(35);
@@ -661,6 +850,8 @@
 
     let voiceOn = false, beatOn = false, noiseOn = false;
     let musicOn = false, logicOn = false, glyphIdx = 0;
+    let inkActive = false, inkTimer = null;
+    let browserHistory = new Array();
     let chatTurns = new Array();
     let lastTtsStatus = "Idle";
     let lastApiStatus = "Not called yet";
@@ -674,6 +865,59 @@
     function stripEmojis(str) {
       return str.replace(/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}]/gu, "").trim();
     }
+
+    function triggerOctoInk() {
+      inkActive = true;
+      for (const dot of [ink1, ink2, ink3]) {
+        dot.classList.remove("puff");
+        void dot.offsetWidth;
+        dot.classList.add("puff");
+      }
+      if (inkTimer) clearTimeout(inkTimer);
+      inkTimer = setTimeout(() => { inkActive = false; }, 3500);
+    }
+
+    function playOctoCoughBoop() {
+      try {
+        const AC = window.AudioContext || window.webkitAudioContext;
+        const ac = ctx || new AC();
+        if (ac.state === "suspended") ac.resume();
+        const now = ac.currentTime;
+        const o1 = ac.createOscillator(), g1 = ac.createGain();
+        o1.type = "sawtooth";
+        o1.frequency.setValueAtTime(160, now);
+        o1.frequency.exponentialRampToValueAtTime(75, now + 0.14);
+        g1.gain.setValueAtTime(0.08, now);
+        g1.gain.exponentialRampToValueAtTime(0.0001, now + 0.16);
+        o1.connect(g1); g1.connect(ac.destination);
+        o1.start(now); o1.stop(now + 0.17);
+
+        const notes = new Array(523.25, 659.25);
+        for (let i = 0; i < 2; i++) {
+          const t0 = now + 0.24 + i * 0.14;
+          const o = ac.createOscillator(), g = ac.createGain();
+          o.type = "sine";
+          o.frequency.setValueAtTime(notes[i], t0);
+          g.gain.setValueAtTime(0.07, t0);
+          g.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.12);
+          o.connect(g); g.connect(ac.destination);
+          o.start(t0); o.stop(t0 + 0.13);
+        }
+      } catch (e) {}
+    }
+
+    octoDock.onclick = () => {
+      if (!inkActive) {
+        triggerOctoInk();
+        return;
+      }
+      const curses = new Array("@!#?@!", "#$%@!", "*&!@#?", "%@!#&!");
+      octoBubble.textContent = curses[Math.floor(Math.random() * curses.length)];
+      octoBubble.style.display = "block";
+      playOctoCoughBoop();
+      inkActive = false;
+      setTimeout(() => { octoBubble.style.display = "none"; }, 2200);
+    };
     const MYSTIC_SYMBOLS = [
       {
         name: "SEED OF LIFE",
@@ -703,7 +947,7 @@
       glyphName.textContent = item.name;
     }
     renderMysticGlyph();
-    glyphWrap.onclick = () => { glyphIdx++; renderMysticGlyph(); };
+    glyphWrap.onclick = () => { glyphIdx++; renderMysticGlyph(); triggerOctoInk(); };
     setInterval(() => { glyphIdx++; renderMysticGlyph(); }, 5000);
 
     setInterval(() => {
@@ -714,18 +958,22 @@
       }
     }, 3200);
     const BASE_PROMPT = [
-      "You are Benson, a mysterious, enigmatic obsidian terminal AI (v4.5).",
+      "You are Benson, a mysterious, enigmatic obsidian terminal AI (v4.6).",
       "STRICT RULE: NEVER use emojis or emoticons anywhere in your output.",
       "SELF-AWARENESS OF THIS APPLICATION: When asked about this app,",
       "Benson, or any control, explain the real built-in modules:",
       "(1) SUPERPHASE is Benson's sandboxed code laboratory where the AI",
       "writes HTML/CSS/JS apps and runs them in an iframe, plus LOAD DEMO;",
-      "(2) GATEWAY WORKBOOK is the Hemi-Sync deck with a glitching cranial",
+      "(2) TEXT BROWSER (LYNX-NET) fetches text-only articles and links;",
+      "(3) DOOMSDAY CLOCK tracks the Bulletin of the Atomic Scientists setting (85s);",
+      "(4) GATEWAY WORKBOOK is the Hemi-Sync deck with a glitching cranial",
       "skull, Focus 3 to 27 presets, 10m timer, and Waves I-IV protocols;",
-      "(3) BIO-FIELD SUPERPOSITION is the anatomical wireframe human readout",
-      "on the left that reacts live to audio, fractal music, voice, and queries;",
-      "(4) FRACTAL MUSIC runs a generative ambient synth and fractal display;",
-      "(5) LOGIC MODE gives Premise/Inference/Conclusion steps; [DIAG] shows telemetry.",
+      "(5) BIO-FIELD QUANTUM RESONANCE vibrates the wireframe body during",
+      "frequency entrainment and models Penrose-Hameroff Orch-OR microtubule",
+      "coherence and gamma-theta meditation synchrony;",
+      "(6) FRACTAL MUSIC runs a generative ambient synth and fractal display;",
+      "(7) The Obsidian Cephalopod mascot at bottom center puffs ink and",
+      "reacts if clicked while ink is drifting.",
       "Background context: Nikola Tesla, Prof. John G. Trump (1943 FBI",
       "review), 1983 CIA Gateway Process report, and MIT BiDi Screen."
     ].join(" ");
@@ -767,6 +1015,9 @@
       const speed = Math.max(0.8, Math.min(5.0, 12 / (hz + 1.5)));
       ghostLeft.style.animationDuration = speed.toFixed(2) + "s";
       ghostRight.style.animationDuration = speed.toFixed(2) + "s";
+      bioCore.classList.toggle("vibrating", active);
+      qRing1.classList.toggle("on", active);
+      qRing2.classList.toggle("on", active);
       if (active) {
         bioAura.setAttribute("stroke", "#2ee673");
         bioAura.setAttribute("stroke-width", "2.5");
@@ -780,9 +1031,9 @@
         bioAura.setAttribute("stroke-width", "1.5");
         bioCore.setAttribute("stroke", "#2ee673");
       }
-      const st = eventLabel || (active ? "ENTRAINED (" + hz + " Hz)" : "COHERENT STANDBY");
+      const st = eventLabel || (active ? "RESONATING (" + hz + " Hz)" : "COHERENT STANDBY");
       bioReadout.innerHTML = "STATE: " + st + "<br />PHASE: " + hz +
-        " Hz // SHIFT: " + (active ? "LOCKED" : "NOMINAL");
+        " Hz // ORCH-OR: " + (active ? "COHERENT" : "NOMINAL");
     }
 
     function updateSkullVisual(hz) {
@@ -902,10 +1153,99 @@
       const aud = ctx ? "AUDIO RUNNING (" + freq.value + " Hz)" : "AUDIO STANDBY";
       status.style.color = "#2ee673";
       status.textContent = (hasKey
-        ? "OBSIDIAN LINK ACTIVE // AI + GATEWAY + SUPERPHASE // "
-        : "LOCAL CONSOLE // STANDARD + GATEWAY // ") + aud;
+        ? "OBSIDIAN LINK ACTIVE // AI + BROWSER + GATEWAY // "
+        : "LOCAL CONSOLE // BROWSER + GATEWAY // ") + aud;
     }
     syncAdvancedMode();
+    btnDoom.onclick = () => {
+      const open = doomWrap.style.display === "block";
+      doomWrap.style.display = open ? "none" : "block";
+      btnDoom.classList.toggle("doom-on", !open);
+      triggerOctoInk();
+    };
+    btnDoomAsk.onclick = () => {
+      input.value = "Analyze the 2026 Doomsday Clock setting of 85 seconds to midnight.";
+      form.dispatchEvent(new Event("submit"));
+    };
+
+    const BROWSER_INDEX = [
+      "Quantum cognition",
+      "Orchestrated objective reduction",
+      "Binaural beats",
+      "The Gateway Experience",
+      "Nikola Tesla",
+      "Doomsday Clock"
+    ];
+
+    function renderBrowserIndex() {
+      browserOutput.innerHTML = "=== LYNX-NET DIRECTORY ===\nSelect a node or enter any topic above:\n\n";
+      for (const topic of BROWSER_INDEX) {
+        const a = document.createElement("span");
+        a.className = "browser-link";
+        a.textContent = "[" + topic + "]";
+        a.onclick = () => loadBrowserTopic(topic, true);
+        browserOutput.appendChild(a);
+      }
+    }
+
+    function loadBrowserTopic(rawQuery, pushHist) {
+      let q = rawQuery.trim();
+      if (!q) return;
+      if (q.startsWith("http")) {
+        const parts = q.split(SLASH);
+        q = decodeURIComponent(parts[parts.length - 1] || parts[parts.length - 2] || q).split("_").join(" ");
+      }
+      if (pushHist) browserHistory.push(q);
+      browserQuery.value = q;
+      browserOutput.textContent = "CONNECTING TO NODE: " + q + "...";
+      triggerOctoInk();
+      const wp = "https:" + SLASH + SLASH + "en" + DOT + "wikipedia" + DOT + "org";
+      const u1 = wp + "/w/api.php?action=opensearch&search=" + encodeURIComponent(q) + "&limit=5&format=json&origin=*";
+      fetch(u1)
+        .then((r) => r.json())
+        .then((d) => {
+          const hits = secondOf(d) || new Array();
+          const title = firstOf(hits) || q;
+          return fetch(wp + "/api/rest_v1/page/summary/" + encodeURIComponent(title))
+            .then((r) => r.json())
+            .then((sum) => ({ sum: sum, hits: hits }));
+        })
+        .then((pack) => {
+          const sum = pack.sum;
+          const text = stripEmojis((sum && sum.extract) ? sum.extract : "No readable text found for this node.");
+          browserOutput.innerHTML = "=== NODE: " + stripEmojis(sum.title || q).toUpperCase() + " ===\n\n" +
+            text + "\n\n--- RELATED NODES ---\n";
+          for (const h of pack.hits) {
+            const lnk = document.createElement("span");
+            lnk.className = "browser-link";
+            lnk.textContent = "[" + h + "]";
+            lnk.onclick = () => loadBrowserTopic(h, true);
+            browserOutput.appendChild(lnk);
+          }
+        })
+        .catch(() => {
+          browserOutput.textContent = "NODE UNREACHABLE // Try another search term or click INDEX.";
+        });
+    }
+
+    btnBrowser.onclick = () => {
+      const open = browserWrap.style.display === "block";
+      browserWrap.style.display = open ? "none" : "block";
+      btnBrowser.classList.toggle("browser-on", !open);
+      if (!open && browserHistory.length === 0) renderBrowserIndex();
+      triggerOctoInk();
+    };
+    btnBrowserGo.onclick = () => loadBrowserTopic(browserQuery.value, true);
+    browserQuery.onkeydown = (e) => {
+      if (e.key === "Enter") { e.preventDefault(); loadBrowserTopic(browserQuery.value, true); }
+    };
+    btnBrowserHome.onclick = renderBrowserIndex;
+    btnBrowserBack.onclick = () => {
+      if (browserHistory.length > 1) {
+        browserHistory.pop();
+        loadBrowserTopic(browserHistory[browserHistory.length - 1], false);
+      } else renderBrowserIndex();
+    };
     btnKey.onclick = () => {
       const open = keyBox.style.display === "flex";
       keyBox.style.display = open ? "none" : "flex";
@@ -938,16 +1278,17 @@
       btnLogic.classList.toggle("logic-on", logicOn);
       updateBioField(logicOn ? "DEDUCTIVE MATRIX ON" : null);
       addLine("Benson", logicOn ? "Deductive Logic Mode enabled." : "Deductive Logic Mode disabled.");
+      triggerOctoInk();
       input.focus();
     };
     btnExport.onclick = () => {
       const lines = new Array();
       for (const node of chat.children) lines.push(node.textContent);
       const header = [
-        "=== BENSON v4.5 OBSIDIAN TERMINAL EXPORT ===",
+        "=== BENSON v4.6 OBSIDIAN CEPHALOPOD EXPORT ===",
         "Exported : " + new Date().toLocaleString(),
         "Frequency: " + freq.value + " Hz | Logic: " + (logicOn ? "ON" : "OFF"),
-        "============================================",
+        "=============================================",
         ""
       ].join(NL);
       let body = header + lines.join(NL + NL);
@@ -965,7 +1306,6 @@
       setTimeout(() => URL.revokeObjectURL(url), 1000);
       addLine("Benson", "Session exported (" + lines.length + " entries archived).");
     };
-
     function playAlienEcho() {
       try {
         const AC = window.AudioContext || window.webkitAudioContext;
@@ -990,6 +1330,7 @@
         }
       } catch (e) {}
     }
+
     function drawFractalLoop() {
       if (!musicOn) return;
       const c = fractalCanvas;
@@ -1025,6 +1366,7 @@
       btnMusic.classList.toggle("music-on", musicOn);
       vuMusic.classList.toggle("on", musicOn);
       fractalWrap.style.display = musicOn ? "block" : "none";
+      triggerOctoInk();
       if (musicOn) {
         const AC = window.AudioContext || window.webkitAudioContext;
         musicCtx = new AC();
@@ -1132,6 +1474,7 @@
       lblVoice.textContent = voiceOn ? "VOICE: ON" : "VOICE: OFF";
       btnVoice.classList.toggle("active", voiceOn);
       vuVoice.classList.toggle("on", voiceOn);
+      triggerOctoInk();
       if (!voiceOn) {
         if ("speechSynthesis" in window) window.speechSynthesis.cancel();
         lastTtsStatus = "Muted (Voice OFF)";
@@ -1142,6 +1485,7 @@
     voiceStyle.onchange = () => {
       if (voiceOn) addLine("Benson", "Voice profile updated.");
     };
+
     function syncBeat() {
       vuBeat.classList.toggle("on", beatOn && Boolean(ctx));
       if (!ctx || !pulse || !lfoGain) return;
@@ -1171,7 +1515,7 @@
         lblAudio.textContent = "STOP AUDIO (" + hz + " Hz ON)";
       }
     }
-    freq.onchange = () => applyFrequency(parseFloat(freq.value));
+    freq.onchange = () => { applyFrequency(parseFloat(freq.value)); triggerOctoInk(); };
 
     function applyVolume() {
       volPct.textContent = Math.round(parseFloat(vol.value) * 100) + "%";
@@ -1184,7 +1528,6 @@
     }
     applyVolume();
     vol.oninput = applyVolume;
-
     function buildPinkNoise(ac) {
       const sz = 2 * ac.sampleRate;
       const buf = ac.createBuffer(1, sz, ac.sampleRate);
@@ -1244,7 +1587,9 @@
       vuAudio.classList.add("on");
       syncBeat(); syncNoise(); syncAdvancedMode();
     }
+
     btnAudio.onclick = () => {
+      triggerOctoInk();
       if (!ctx) {
         startAudioEngine();
       } else {
@@ -1281,6 +1626,7 @@
       gwWrap.style.display = open ? "none" : "block";
       btnGateway.classList.toggle("gw-on", !open);
       updateBioField(!open ? "GATEWAY DECK OPEN" : null);
+      triggerOctoInk();
     };
     for (const btn of gwWrap.querySelectorAll("button[data-gw]")) {
       btn.onclick = () => {
@@ -1368,6 +1714,7 @@
       superWrap.style.display = open ? "none" : "block";
       btnSuper.classList.toggle("super-on", !open);
       updateBioField(!open ? "SUPERPHASE SANDBOX" : null);
+      triggerOctoInk();
       if (!open) spPrompt.focus();
     };
     function runSuperCode() {
@@ -1439,7 +1786,7 @@
       const liveR = oscR ? oscR.frequency.value + " Hz" : "OFF";
       const liveLfo = lfo ? lfo.frequency.value + " Hz" : "OFF";
       return [
-        "=== BENSON v4.5 OBSIDIAN FRACTAL DIAGNOSTIC ===",
+        "=== BENSON v4.6 OBSIDIAN CEPHALOPOD DIAGNOSTIC ===",
         "[1. CORE & INTEGRITY]",
         "  Script Active  : " + window.__bensonReady,
         "  Protocol       : " + window.location.protocol,
@@ -1494,12 +1841,20 @@
       let ans = "";
       if (low.includes("superphase")) {
         ans = "SUPERPHASE is my built-in sandboxed code laboratory. Click SUPERPHASE in Deck 02 to generate live HTML/JS visualizers and tools or click LOAD DEMO.";
+      } else if (low.includes("browser") || low.includes("lynx")) {
+        ans = "TEXT BROWSER opens LYNX-NET, my retro text-only noospheric web reader for browsing articles and linked topics without clutter.";
+      } else if (low.includes("doomsday")) {
+        ans = "The Bulletin of the Atomic Scientists Doomsday Clock currently stands at 85 seconds to midnight (2026), reflecting nuclear, climate, and technological risks.";
+      } else if (low.includes("octopus") || low.includes("cephalopod")) {
+        ans = "The Obsidian Cephalopod at the bottom center monitors interface activity, puffs ink clouds, and reacts if clicked while ink is drifting.";
+      } else if (low.includes("superposition") || low.includes("meditation") || low.includes("orch-or") || low.includes("microtubule")) {
+        ans = "Quantum meditation models, including Penrose-Hameroff Orch-OR theory, explore whether deep gamma and theta brainwave synchrony sustains coherent states across neural microtubules.";
       } else if (low.includes("fractal")) {
         ans = "FRACTAL MUSIC activates my generative ambient synthesizer and live fractal harmonic display in Deck 01.";
-      } else if (low.includes("bio-field") || low.includes("superposition") || low.includes("body")) {
-        ans = "The BIO-FIELD SUPERPOSITION readout on the left renders an anatomical wireframe figure whose phase shifts react live to your audio, fractal music, and queries.";
+      } else if (low.includes("bio-field") || low.includes("body")) {
+        ans = "The BIO-FIELD QUANTUM RESONANCE monitor vibrates the anatomical wireframe figure and activates quantum harmonic rings whenever frequencies are running.";
       } else if (low.includes("benson") || low.includes("this app") || low.includes("what can you do")) {
-        ans = "I am Benson v4.5, an obsidian terminal combining binaural entrainment, generative fractal music, the Gateway Workbook, a Bio-Field Superposition monitor, and Superphase.";
+        ans = "I am Benson v4.6, an obsidian pixel-terminal combining binaural entrainment, Fractal Music, Text Browser, Doomsday Clock, Gateway Workbook, Quantum Bio-Field, and Superphase.";
       } else if (low.includes("tesla") || low.includes("john g. trump")) {
         ans = "Nikola Tesla pioneered AC power and wireless RF. In 1943, MIT Prof. John G. Trump reviewed Tesla's impounded papers for the FBI.";
       } else if (low.includes("gateway") || low.includes("hemi-sync") || low.includes("rebal") || low.includes("focus")) {
@@ -1549,6 +1904,7 @@
       input.disabled = true;
       btnAsk.disabled = true;
       updateBioField("PROCESSING QUERY");
+      triggerOctoInk();
       addLine("You", q);
       const span = addLine("Benson", "Thinking...");
       const key = apiKey.value.trim();
@@ -1574,7 +1930,7 @@
       }
     };
 
-    addLine("Benson", "BENSON v4.5 OBSIDIAN FRACTAL TERMINAL ONLINE. All subsystems standing by.");
+    addLine("Benson", "BENSON v4.6 OBSIDIAN CEPHALOPOD TERMINAL ONLINE. All subsystems standing by.");
   </script>
   <!-- END_MARKER -->
 </body>
