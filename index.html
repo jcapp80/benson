@@ -2,140 +2,206 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <title>Benson v4.1 — Gateway & Superphase</title>
+  <title>BENSON v4.2 // RETRO TERMINAL</title>
   <style>
+    * { box-sizing: border-box; }
     body {
-      font-family: system-ui, sans-serif;
-      background: #0b0e14;
-      color: #f1f5f9;
-      padding: 24px;
-      max-width: 860px;
+      font-family: "Courier New", Courier, Consolas, monospace;
+      background: #030608;
+      background-image: linear-gradient(
+        rgba(18, 28, 42, 0.28) 50%,
+        rgba(0, 0, 0, 0.45) 50%
+      );
+      background-size: 100% 4px;
+      color: #d1fae5;
+      padding: 20px;
+      max-width: 920px;
       margin: auto;
-      font-size: 16px;
+      font-size: 17px;
+      letter-spacing: 0.3px;
     }
-    .header { display: flex; align-items: center; gap: 14px; }
-    h1 { color: #38bdf8; margin: 0; font-size: 1.9rem; }
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      border: 2px solid #1e3a5f;
+      background: #060d18;
+      padding: 12px 16px;
+      margin-bottom: 12px;
+    }
+    .brand { display: flex; align-items: center; gap: 14px; }
+    h1 {
+      color: #39ff88;
+      margin: 0;
+      font-size: 1.75rem;
+      text-shadow: 0 0 8px rgba(57, 255, 136, 0.45);
+    }
     #yinYang {
       display: none;
-      width: 44px;
-      height: 44px;
+      width: 40px;
+      height: 40px;
       animation: spin 10s linear infinite;
     }
     @keyframes spin {
       from { transform: rotate(0deg); }
       to { transform: rotate(360deg); }
     }
-    #status { color: #f87171; font-weight: bold; margin: 10px 0; }
+    #status {
+      color: #39ff88;
+      font-weight: bold;
+      font-size: 0.95rem;
+      padding: 8px 12px;
+      background: #040911;
+      border-left: 4px solid #39ff88;
+      margin-bottom: 12px;
+    }
+    .decks {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    .deck {
+      border: 2px solid #173052;
+      background: #071120;
+      padding: 11px 14px;
+    }
+    .deck-label {
+      color: #38bdf8;
+      font-size: 0.82rem;
+      font-weight: bold;
+      text-transform: uppercase;
+      letter-spacing: 1.2px;
+      margin-bottom: 8px;
+    }
     .row {
       display: flex;
       gap: 8px;
       flex-wrap: wrap;
-      margin-bottom: 12px;
       align-items: center;
     }
     button, select, input, textarea {
+      font-family: "Courier New", Courier, Consolas, monospace;
       padding: 9px 13px;
-      border-radius: 6px;
-      border: 1px solid #334155;
-      background: #1e293b;
-      color: #fff;
-      font-weight: 600;
-      font-size: 0.92rem;
+      border-radius: 2px;
+      border: 2px solid #264b78;
+      background: #0b192c;
+      color: #e2e8f0;
+      font-weight: bold;
+      font-size: 0.95rem;
     }
     button, select { cursor: pointer; }
-    button.active { background: #2563eb; border-color: #3b82f6; }
-    button.adv-on { background: #15803d; border-color: #22c55e; }
-    button.logic-on { background: #6d28d9; border-color: #8b5cf6; }
-    button.super-on { background: #b45309; border-color: #f59e0b; }
-    button.gw-on { background: #0e7490; border-color: #06b6d4; }
-    button.danger { background: #7f1d1d; border-color: #ef4444; }
-    button:disabled, input:disabled { opacity: 0.55; }
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8" />
-  <title>Benson v4.1 — Gateway & Superphase</title>
-  <style>
-    body {
-      font-family: system-ui, sans-serif;
-      background: #0b0e14;
-      color: #f1f5f9;
-      padding: 24px;
-      max-width: 860px;
-      margin: auto;
-      font-size: 16px;
+    button:hover { border-color: #39ff88; color: #39ff88; }
+    button.active {
+      background: #064e3b;
+      border-color: #39ff88;
+      color: #39ff88;
     }
-    .header { display: flex; align-items: center; gap: 14px; }
-    h1 { color: #38bdf8; margin: 0; font-size: 1.9rem; }
-    #yinYang {
+    button.adv-on {
+      background: #064e3b;
+      border-color: #39ff88;
+      color: #39ff88;
+    }
+    button.logic-on {
+      background: #1e1b4b;
+      border-color: #818cf8;
+      color: #c7d2fe;
+    }
+    button.super-on {
+      background: #451a03;
+      border-color: #fbbf24;
+      color: #fde68a;
+    }
+    button.gw-on {
+      background: #083344;
+      border-color: #22d3ee;
+      color: #a5f3fc;
+    }
+    button.danger {
+      background: #450a0a;
+      border-color: #f87171;
+      color: #fecaca;
+    }
+    button:disabled, input:disabled { opacity: 0.5; }
+    .vol-wrap {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: #0b192c;
+      border: 2px solid #264b78;
+      padding: 6px 12px;
+    }
+    #vol { width: 100px; padding: 0; accent-color: #39ff88; }
+    #volPct { min-width: 42px; text-align: right; color: #39ff88; }
+    #keyBox, #diagWrap, #superWrap, #gwWrap {
       display: none;
-      width: 44px;
-      height: 44px;
-      animation: spin 10s linear infinite;
-    }
-    @keyframes spin {
-      from { transform: rotate(0deg); }
-      to { transform: rotate(360deg); }
-    }
-    #status { color: #f87171; font-weight: bold; margin: 10px 0; }
-    .row {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
       margin-bottom: 12px;
-      align-items: center;
+      padding: 12px 14px;
+      background: #060e1a;
+      border: 2px solid #264b78;
     }
-    button, select, input, textarea {
-      padding: 9px 13px;
-      border-radius: 6px;
-      border: 1px solid #334155;
-      background: #1e293b;
-      color: #fff;
-      font-weight: 600;
+    #diagWrap, #superWrap { border-color: #fbbf24; }
+    #gwWrap { border-color: #22d3ee; }
+    #apiKey { flex: 1; background: #030608; color: #39ff88; }
+    #diagBox {
+      color: #fde68a;
+      font-size: 0.88rem;
+      white-space: pre-wrap;
+      line-height: 1.45;
+      margin-bottom: 10px;
+    }
+    .panel-title { color: #fbbf24; font-weight: bold; margin-bottom: 8px; }
+    .gw-title { color: #22d3ee; font-weight: bold; margin-bottom: 8px; }
+    .gw-desc {
+      color: #bae6fd;
       font-size: 0.92rem;
+      line-height: 1.5;
+      margin: 8px 0 10px 0;
     }
-    button, select { cursor: pointer; }
-    button.active { background: #2563eb; border-color: #3b82f6; }
-    button.adv-on { background: #15803d; border-color: #22c55e; }
-    button.logic-on { background: #6d28d9; border-color: #8b5cf6; }
-    button.super-on { background: #b45309; border-color: #f59e0b; }
-    button.gw-on { background: #0e7490; border-color: #06b6d4; }
-    button.danger { background: #7f1d1d; border-color: #ef4444; }
-    button:disabled, input:disabled { opacity: 0.55; }
-    #spPrompt { flex: 1; background: #090c10; font-weight: normal; }
+    #gwTimer {
+      font-size: 1.15rem;
+      color: #39ff88;
+      padding: 6px 12px;
+      background: #030608;
+      border: 2px solid #164e63;
+    }
+    #spPrompt { flex: 1; background: #030608; color: #39ff88; }
     #spCode {
       width: 100%;
-      box-sizing: border-box;
-      height: 125px;
-      background: #090c10;
-      color: #a7f3d0;
-      font-family: monospace;
-      font-size: 0.85rem;
-      font-weight: normal;
+      height: 130px;
+      background: #030608;
+      color: #39ff88;
+      font-size: 0.88rem;
       margin: 8px 0;
     }
     #spFrame {
       width: 100%;
-      height: 230px;
-      border: 1px solid #334155;
-      border-radius: 6px;
-      background: #05070a;
+      height: 240px;
+      border: 2px solid #264b78;
+      background: #030608;
     }
     #chat {
-      background: #090c10;
-      border: 1px solid #2d3748;
-      border-radius: 6px;
+      background: #030608;
+      border: 2px solid #1e3a5f;
       padding: 16px;
-      height: 280px;
+      height: 310px;
       overflow-y: auto;
       white-space: pre-wrap;
       margin-bottom: 12px;
-      line-height: 1.6;
+      line-height: 1.65;
     }
     .msg { margin-bottom: 14px; }
-    .sender-you { color: #94a3b8; font-weight: bold; }
-    .sender-benson { color: #38bdf8; font-weight: bold; }
-    #input { flex: 1; padding: 12px; background: #090c10; }
+    .sender-you { color: #38bdf8; font-weight: bold; }
+    .sender-benson { color: #39ff88; font-weight: bold; }
+    #input {
+      flex: 1;
+      padding: 12px;
+      background: #030608;
+      color: #39ff88;
+      border: 2px solid #1e3a5f;
+    }
   </style>
   <script>
     window.__bensonErrors = new Array();
@@ -145,58 +211,70 @@
       var st = document.getElementById("status");
       if (st) {
         st.style.color = "#f87171";
-        st.textContent = "JS Error on Line " + line + ": " + msg;
+        st.textContent = "JS ERROR L" + line + ": " + msg;
       }
     };
   </script>
 </head>
 <body>
-  <div class="header">
-    <h1>Benson</h1>
-    <svg id="yinYang" viewBox="0 0 100 100">
-      <circle cx="50" cy="50" r="48" fill="#e2e8f0"
-        stroke="#38bdf8" stroke-width="3" />
-      <path d="M50,2 A48,48 0 0,1 50,98 A24,24 0 0,1 50,50
-        A24,24 0 0,0 50,2 Z" fill="#0f172a" />
-      <circle cx="50" cy="26" r="7" fill="#0f172a" />
-      <circle cx="50" cy="74" r="7" fill="#e2e8f0" />
-    </svg>
+  <div class="topbar">
+    <div class="brand">
+      <h1>BENSON // v4.2</h1>
+      <svg id="yinYang" viewBox="0 0 100 100">
+        <circle cx="50" cy="50" r="48" fill="#39ff88"
+          stroke="#38bdf8" stroke-width="3" />
+        <path d="M50,2 A48,48 0 0,1 50,98 A24,24 0 0,1 50,50
+          A24,24 0 0,0 50,2 Z" fill="#060d18" />
+        <circle cx="50" cy="26" r="7" fill="#060d18" />
+        <circle cx="50" cy="74" r="7" fill="#39ff88" />
+      </svg>
+    </div>
+    <div class="row">
+      <button id="btnKey" type="button">[API KEY]</button>
+      <button id="btnDiag" type="button">[DIAG]</button>
+    </div>
   </div>
-  <div id="status">JavaScript is NOT running yet. Click Diag.</div>
-  <div class="row">
-    <button id="btnAudio" type="button">Audio: OFF</button>
-    <select id="freq">
-      <option value="1.5">1.5 Hz (Focus 21 / Delta)</option>
-      <option value="2.5">2.5 Hz (Focus 15 / No-Time)</option>
-      <option value="4">4 Hz (Focus 12 / Deep Theta)</option>
-      <option value="7.5" selected>7.5 Hz (Focus 10 / Theta)</option>
-      <option value="10">10 Hz (Focus 3 / Alpha)</option>
-      <option value="18">18 Hz (Beta)</option>
-      <option value="40">40 Hz (Gamma)</option>
-    </select>
-    <button id="btnBeat" type="button">Beat: OFF</button>
-    <button id="btnNoise" type="button">Noise: OFF</button>
-    <label class="vol-wrap">
-      Vol
-      <input id="vol" type="range" min="0" max="1" step="0.01"
-        value="0.50" />
-      <span id="volPct">50%</span>
-    </label>
-  </div>
-  <div class="row">
-    <button id="btnVoice" type="button">Voice: OFF</button>
-    <select id="voiceStyle"></select>
-    <button id="btnGateway" type="button">Gateway</button>
-    <button id="btnLogic" type="button">Logic: OFF</button>
-    <button id="btnSuper" type="button">Superphase</button>
-    <button id="btnExport" type="button">Export</button>
-    <button id="btnClear" type="button">Clear</button>
-    <button id="btnKey" type="button">API Key</button>
-    <button id="btnDiag" type="button">Diag</button>
+  <div id="status">BOOTING TERMINAL... CLICK [DIAG] IF HALTED.</div>
+  <div class="decks">
+    <div class="deck">
+      <div class="deck-label">01 // Binaural & Frequency Synthesizer</div>
+      <div class="row">
+        <button id="btnAudio" type="button">START AUDIO (OFF)</button>
+        <select id="freq">
+          <option value="1.5">1.5 Hz (Focus 21 / Delta)</option>
+          <option value="2.5">2.5 Hz (Focus 15 / No-Time)</option>
+          <option value="4">4 Hz (Focus 12 / Deep Theta)</option>
+          <option value="7.5" selected>7.5 Hz (Focus 10 / Theta)</option>
+          <option value="10">10 Hz (Focus 3 / Alpha)</option>
+          <option value="18">18 Hz (Beta)</option>
+          <option value="40">40 Hz (Gamma)</option>
+        </select>
+        <button id="btnBeat" type="button">BEAT: OFF</button>
+        <button id="btnNoise" type="button">PINK NOISE: OFF</button>
+        <label class="vol-wrap">
+          VOL
+          <input id="vol" type="range" min="0" max="1" step="0.01"
+            value="0.50" />
+          <span id="volPct">50%</span>
+        </label>
+      </div>
+    </div>
+    <div class="deck">
+      <div class="deck-label">02 // Voice, Logic & Workspace Modules</div>
+      <div class="row">
+        <button id="btnVoice" type="button">VOICE: OFF</button>
+        <select id="voiceStyle"></select>
+        <button id="btnGateway" type="button">GATEWAY</button>
+        <button id="btnLogic" type="button">LOGIC: OFF</button>
+        <button id="btnSuper" type="button">SUPERPHASE</button>
+        <button id="btnExport" type="button">EXPORT</button>
+        <button id="btnClear" type="button">CLEAR</button>
+      </div>
+    </div>
   </div>
   <div id="gwWrap">
     <div class="gw-title">
-      GATEWAY PROCESS — Hemi-Sync Focus States & Prep Protocol
+      &gt; GATEWAY PROCESS // HEMI-SYNC FOCUS STATES & PREP PROTOCOL
     </div>
     <div class="row">
       <button type="button" data-gw="10">Focus 3 (10 Hz)</button>
@@ -206,30 +284,30 @@
       <button type="button" data-gw="1.5">Focus 21 (1.5 Hz)</button>
     </div>
     <div id="gwDesc" class="gw-desc">
-      Prep Sequence: 1) Energy Conversion Box (lock away physical worries)
-      -> 2) Resonant Tuning (deep breathing & vocal humming) -> 3) REBAL
-      (Resonant Energy Balloon) -> 4) Affirmation -> Enter Focus State.
+      PREP SEQUENCE: 1) Energy Conversion Box (lock away physical worries)
+      -&gt; 2) Resonant Tuning (deep breathing & vocal humming) -&gt; 3) REBAL
+      (Resonant Energy Balloon) -&gt; 4) Affirmation -&gt; Enter Focus State.
     </div>
     <div class="row">
       <button id="btnGwPrep" type="button" class="gw-on">
-        Guide Prep Steps
+        GUIDE PREP STEPS
       </button>
-      <button id="btnGwTimer" type="button">Start 10m Timer</button>
+      <button id="btnGwTimer" type="button">START 10M TIMER</button>
       <span id="gwTimer">10:00</span>
     </div>
   </div>
   <div id="superWrap">
     <div class="panel-title">
-      SUPERPHASE — Sandboxed AI Code Environment
+      &gt; SUPERPHASE // SANDBOXED AI CODE LABORATORY
     </div>
     <div class="row">
       <input id="spPrompt" type="text"
         placeholder="Describe a mini-app, visualizer, or tool to build..." />
       <button id="btnSpGen" type="button" class="super-on">
-        Generate & Run
+        GENERATE & RUN
       </button>
-      <button id="btnSpRun" type="button" class="active">Run Code</button>
-      <button id="btnSpSave" type="button">Download .html</button>
+      <button id="btnSpRun" type="button" class="active">RUN CODE</button>
+      <button id="btnSpSave" type="button">DOWNLOAD .HTML</button>
     </div>
     <textarea id="spCode" spellcheck="false"
       placeholder="Generated HTML/JS code appears here..."></textarea>
@@ -238,20 +316,20 @@
   <div id="diagWrap">
     <div id="diagBox"></div>
     <button id="btnCopyDiag" type="button" class="active">
-      Copy Report
+      COPY DIAGNOSTIC REPORT
     </button>
   </div>
-  <div id="keyBox">
+  <div id="keyBox" class="row">
     <input id="apiKey" type="password"
       placeholder="Paste Groq (gsk_...) or Gemini Key..." />
-    <button id="btnSave" type="button" class="active">Save</button>
-    <button id="btnResetKey" type="button" class="danger">Reset</button>
+    <button id="btnSave" type="button" class="active">SAVE</button>
+    <button id="btnResetKey" type="button" class="danger">RESET</button>
   </div>
   <div id="chat"></div>
   <form id="form" class="row">
     <input id="input" type="text"
-      placeholder="Type a message to Benson..." autocomplete="off" />
-    <button id="btnAsk" type="submit" class="active">Ask</button>
+      placeholder="ENTER COMMAND OR QUERY FOR BENSON..." autocomplete="off" />
+    <button id="btnAsk" type="submit" class="active">EXECUTE</button>
   </form>
   <script>
     window.__bensonReady = true;
@@ -285,7 +363,7 @@
     const STORAGE_KEY = "benson_v3_key";
 
     let voiceOn = false, beatOn = false, noiseOn = false;
-    let logicOn = false, audioEl = null;
+    let logicOn = false;
     let chatTurns = new Array();
     let lastTtsStatus = "Idle";
     let lastApiStatus = "Not called yet";
@@ -317,7 +395,7 @@
       "You are Benson's Superphase code generator.",
       "Output ONLY a complete, self-contained HTML document",
       "(with inline CSS and JS) that runs inside a sandboxed",
-      "iframe on a dark background (#05070a) with bright text.",
+      "iframe on a dark background (#030608) with bright text.",
       "Do not include markdown fences or explanations—only HTML."
     ].join(" ");
 
@@ -395,7 +473,7 @@
       const prev = voiceStyle.value;
       voiceStyle.innerHTML = "";
       const list = [
-        { v: "sage", t: "Elder Sage (Deep Wise Master)" },
+        { v: "sage", t: "Elder Sage (Deep Master)" },
         { v: "scholar", t: "Calm Scholar (Measured)" },
         { v: "warm", t: "Warm Storyteller (Resonant)" },
         { v: "neutral", t: "Standard Clear Voice" }
@@ -426,14 +504,15 @@
     function syncAdvancedMode() {
       const kv = apiKey.value.trim();
       const hasKey = kv.length > 0;
-      btnKey.textContent = hasKey ? "API Key: ON" : "API Key";
+      btnKey.textContent = hasKey ? "[KEY: ONLINE]" : "[API KEY]";
       btnKey.classList.toggle("adv-on", hasKey);
       yinYang.style.display = hasKey ? "block" : "none";
       populateVoiceMenu();
-      status.style.color = "#4ade80";
-      status.textContent = hasKey
-        ? "Script Active — Advanced AI + Gateway + Superphase (" + freq.value + " Hz)"
-        : "Script Active — Standard + Gateway Mode (" + freq.value + " Hz)";
+      const aud = ctx ? "AUDIO RUNNING (" + freq.value + " Hz)" : "AUDIO STANDBY";
+      status.style.color = "#39ff88";
+      status.textContent = (hasKey
+        ? "SYS ONLINE // AI + GATEWAY + SUPERPHASE // "
+        : "SYS ONLINE // STANDARD + GATEWAY MODE // ") + aud;
     }
     syncAdvancedMode();
 
@@ -469,7 +548,7 @@
 
     btnLogic.onclick = () => {
       logicOn = !logicOn;
-      btnLogic.textContent = logicOn ? "Logic: ON" : "Logic: OFF";
+      btnLogic.textContent = logicOn ? "LOGIC: ON" : "LOGIC: OFF";
       btnLogic.classList.toggle("logic-on", logicOn);
       addLine("Benson", logicOn
         ? "Deductive Logic Mode enabled."
@@ -483,10 +562,10 @@
         lines.push(node.textContent);
       }
       const header = [
-        "=== BENSON v4.1 SESSION EXPORT ===",
+        "=== BENSON v4.2 TERMINAL SESSION EXPORT ===",
         "Exported : " + new Date().toLocaleString(),
         "Frequency: " + freq.value + " Hz | Logic: " + (logicOn ? "ON" : "OFF"),
-        "==================================",
+        "===========================================",
         ""
       ].join(NL);
       let body = header + lines.join(NL + NL);
@@ -555,7 +634,7 @@
       div.className = "msg";
       const lbl = document.createElement("span");
       lbl.className = who === "You" ? "sender-you" : "sender-benson";
-      lbl.textContent = who + ": ";
+      lbl.textContent = who === "You" ? "USER> " : "BENSON> ";
       const body = document.createElement("span");
       body.textContent = txt;
       div.appendChild(lbl); div.appendChild(body);
@@ -567,17 +646,17 @@
 
     btnVoice.onclick = () => {
       voiceOn = !voiceOn;
-      btnVoice.textContent = voiceOn ? "Voice: ON" : "Voice: OFF";
+      btnVoice.textContent = voiceOn ? "VOICE: ON" : "VOICE: OFF";
       btnVoice.classList.toggle("active", voiceOn);
       if (!voiceOn) {
         if ("speechSynthesis" in window) window.speechSynthesis.cancel();
         lastTtsStatus = "Muted (Voice OFF)";
-      } else addLine("Benson", "Voice is now on.");
+      } else addLine("Benson", "Voice subsystem online.");
       input.focus();
     };
 
     voiceStyle.onchange = () => {
-      if (voiceOn) addLine("Benson", "Voice preset updated.");
+      if (voiceOn) addLine("Benson", "Voice profile updated.");
     };
 
     function syncBeat() {
@@ -606,7 +685,7 @@
         oscL.frequency.setValueAtTime(200, now);
         oscR.frequency.setValueAtTime(200 + hz, now);
         if (lfo) lfo.frequency.setValueAtTime(hz, now);
-        btnAudio.textContent = "Audio: ON (" + hz + " Hz)";
+        btnAudio.textContent = "STOP AUDIO (" + hz + " Hz ON)";
       }
     }
     freq.onchange = () => applyFrequency(parseFloat(freq.value));
@@ -677,8 +756,9 @@
       master.connect(ctx.destination);
       oscL.start(); oscR.start(); lfo.start(); noiseNode.start();
       syncBeat(); syncNoise();
-      btnAudio.textContent = "Audio: ON (" + hz + " Hz)";
+      btnAudio.textContent = "STOP AUDIO (" + hz + " Hz ON)";
       btnAudio.classList.add("active");
+      syncAdvancedMode();
     }
 
     btnAudio.onclick = () => {
@@ -691,15 +771,16 @@
         } catch (e) {}
         ctx = null; oscL = null; oscR = null; lfo = null;
         noiseNode = null; noiseGain = null;
-        btnAudio.textContent = "Audio: OFF";
+        btnAudio.textContent = "START AUDIO (OFF)";
         btnAudio.classList.remove("active");
+        syncAdvancedMode();
       }
       input.focus();
     };
 
     btnBeat.onclick = () => {
       beatOn = !beatOn;
-      btnBeat.textContent = beatOn ? "Beat: ON" : "Beat: OFF";
+      btnBeat.textContent = beatOn ? "BEAT: ON" : "BEAT: OFF";
       btnBeat.classList.toggle("active", beatOn);
       syncBeat();
       input.focus();
@@ -707,7 +788,7 @@
 
     btnNoise.onclick = () => {
       noiseOn = !noiseOn;
-      btnNoise.textContent = noiseOn ? "Noise: ON" : "Noise: OFF";
+      btnNoise.textContent = noiseOn ? "PINK NOISE: ON" : "PINK NOISE: OFF";
       btnNoise.classList.toggle("active", noiseOn);
       syncNoise();
       input.focus();
@@ -723,8 +804,9 @@
         const hz = btn.getAttribute("data-gw");
         applyFrequency(parseFloat(hz));
         beatOn = true; noiseOn = true;
-        btnBeat.textContent = "Beat: ON"; btnBeat.classList.add("active");
-        btnNoise.textContent = "Noise: ON"; btnNoise.classList.add("active");
+        btnBeat.textContent = "BEAT: ON"; btnBeat.classList.add("active");
+        btnNoise.textContent = "PINK NOISE: ON";
+        btnNoise.classList.add("active");
         startAudioEngine();
         syncBeat(); syncNoise();
         gwDesc.textContent = GW_NOTES[hz] || "";
@@ -739,11 +821,11 @@
     btnGwTimer.onclick = () => {
       if (gwInterval) {
         clearInterval(gwInterval); gwInterval = null;
-        btnGwTimer.textContent = "Start 10m Timer";
+        btnGwTimer.textContent = "START 10M TIMER";
         return;
       }
       gwSeconds = 600;
-      btnGwTimer.textContent = "Stop Timer";
+      btnGwTimer.textContent = "STOP TIMER";
       gwInterval = setInterval(() => {
         gwSeconds--;
         const m = String(Math.floor(gwSeconds / 60)).padStart(2, "0");
@@ -751,7 +833,7 @@
         gwTimer.textContent = m + ":" + s;
         if (gwSeconds <= 0) {
           clearInterval(gwInterval); gwInterval = null;
-          btnGwTimer.textContent = "Start 10m Timer";
+          btnGwTimer.textContent = "START 10M TIMER";
           addLine("Benson", "10-minute Gateway Focus session complete.");
         }
       }, 1000);
@@ -760,7 +842,7 @@
     btnClear.onclick = () => {
       chat.innerHTML = "";
       chatTurns = new Array();
-      addLine("Benson", "Chat cleared. How can I help?");
+      addLine("Benson", "Terminal buffer cleared. Ready.");
       input.focus();
     };
 
@@ -838,7 +920,7 @@
         return;
       }
       btnSpGen.disabled = true;
-      btnSpGen.textContent = "Building...";
+      btnSpGen.textContent = "BUILDING...";
       lastSuperStatus = "Generating...";
       try {
         const res = await callAiDirect(SUPER_PROMPT,
@@ -859,7 +941,7 @@
         addLine("Benson", "Superphase Error: " + msg);
       }
       btnSpGen.disabled = false;
-      btnSpGen.textContent = "Generate & Run";
+      btnSpGen.textContent = "GENERATE & RUN";
     };
 
     function buildDiagReport() {
@@ -870,7 +952,7 @@
       const liveR = oscR ? oscR.frequency.value + " Hz" : "OFF";
       const liveLfo = lfo ? lfo.frequency.value + " Hz" : "OFF";
       return [
-        "=== BENSON v4.1 GATEWAY + SUPERPHASE DIAGNOSTIC ===",
+        "=== BENSON v4.2 RETRO TERMINAL DIAGNOSTIC ===",
         "[1. CORE & INTEGRITY]",
         "  Script Active  : " + window.__bensonReady,
         "  Protocol       : " + window.location.protocol,
@@ -908,10 +990,10 @@
       diagBox.textContent = txt;
       try {
         await navigator.clipboard.writeText(txt);
-        btnCopyDiag.textContent = "Copied!";
-        setTimeout(() => { btnCopyDiag.textContent = "Copy Report"; }, 1800);
+        btnCopyDiag.textContent = "COPIED!";
+        setTimeout(() => { btnCopyDiag.textContent = "COPY DIAGNOSTIC REPORT"; }, 1800);
       } catch (e) {
-        btnCopyDiag.textContent = "Select & Copy Above";
+        btnCopyDiag.textContent = "SELECT & COPY ABOVE";
       }
     };
 
@@ -935,11 +1017,11 @@
       } else if (low.includes("bidi") || low.includes("coded-aperture")) {
         ans = "The MIT BiDi Screen alternates between display mode and a coded-aperture optical mask to capture depth.";
       } else if (low === "hi" || low === "hello" || low === "hey") {
-        ans = "Hello! How can I help you today?";
+        ans = "Hello. Terminal ready—how can I assist?";
       } else if (low.includes("time")) {
-        ans = "It is currently " + new Date().toLocaleTimeString() + ".";
+        ans = "System time is " + new Date().toLocaleTimeString() + ".";
       } else if (low.includes("date") || low.includes("today")) {
-        ans = "Today is " + new Date().toLocaleDateString() + ".";
+        ans = "System date is " + new Date().toLocaleDateString() + ".";
       }
       if (ans) { finishReply(span, ans); return; }
       const wp = "https:" + SLASH + SLASH + "en" + DOT + "wikipedia" + DOT + "org";
@@ -997,7 +1079,7 @@
       }
     };
 
-    addLine("Benson", "Hello. Benson v4.1 (Gateway + Superphase) is ready.");
+    addLine("Benson", "BENSON v4.2 RETRO TERMINAL ONLINE. Ready for commands.");
   </script>
   <!-- END_MARKER -->
 </body>
