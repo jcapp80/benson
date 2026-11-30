@@ -174,8 +174,7 @@
       placeholder="Type a message to Benson..." autocomplete="off" />
     <button id="btnAsk" type="submit" class="active">Ask</button>
   </form>
-  <script type="module">
-    import { GoogleGenAI } from "https://esm.sh";
+      <script>
     window.__bensonReady = true;
     const $ = (id) => document.getElementById(id);
     const status = $("status"), yinYang = $("yinYang");
@@ -194,6 +193,8 @@
     const NL = String.fromCharCode(10);
     const CR = String.fromCharCode(13);
     const HASH = String.fromCharCode(35);
+    const SLASH = String.fromCharCode(47);
+    const DOT = String.fromCharCode(46);
     const STORAGE_KEY = "benson_v3_key";
 
     let voiceOn = false, beatOn = false, noiseOn = false;
@@ -265,11 +266,14 @@
         " (Len: " + k.length + ")";
     }
 
-    function makeClient(key) {
-      if (key.startsWith("AQ.")) {
-        return new GoogleGenAI({ vertexai: true, apiKey: key });
-      }
-      return new GoogleGenAI({ apiKey: key });
+    function getEndpoint(model, key) {
+      const g = "googleapis" + DOT + "com";
+      const parts = key.startsWith("AQ" + DOT)
+        ? ["aiplatform" + DOT + g, "v1", "publishers", "google", "models"]
+        : ["generativelanguage" + DOT + g, "v1beta", "models"];
+      const path = parts.join(SLASH) + SLASH + model;
+      return "https:" + SLASH + SLASH + path +
+        ":generateContent?key=" + encodeURIComponent(key);
     }
     function populateVoiceMenu(isAdv) {
       const prev = voiceStyle.value;
@@ -406,11 +410,13 @@
       lastTtsStatus = "Requesting Neural Audio (" +
         voiceStyle.value + ")...";
       try {
-        const ai = makeClient(key);
-        const res = await ai.models.generateContent({
-          model: "gemini-2.5-flash-preview-tts",
-          contents: "Speak in a calm, wise mentor tone: " + clean,
-          config: {
+        const url = getEndpoint("gemini-2.5-flash-preview-tts", key);
+        const payload = {
+          contents: [{
+            role: "user",
+            parts: [{ text: "Speak in a calm, wise tone: " + clean }]
+          }],
+          generationConfig: {
             responseModalities: ["AUDIO"],
             speechConfig: {
               voiceConfig: {
@@ -418,8 +424,15 @@
               }
             }
           }
+        };
+        const r = await fetch(url, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload)
         });
-        const cand = firstOf(res && res.candidates);
+        const d = await r.json();
+        if (d && d.error) throw new Error(d.error.message);
+        const cand = firstOf(d && d.candidates);
         const part = firstOf(cand && cand.content && cand.content.parts);
         const b64 = part && part.inlineData && part.inlineData.data;
         if (!b64) throw new Error("Empty audio");
@@ -672,15 +685,15 @@
         ans = "Today is " + new Date().toLocaleDateString() + ".";
       }
       if (ans) { finishReply(span, ans); return; }
-      const p = "https:" + "//en.wikipedia." + "org";
-      const u1 = p + "/w/api.php?action=opensearch&search=" +
+      const wp = "https:" + SLASH + SLASH + "en" + DOT + "wikipedia" + DOT + "org";
+      const u1 = wp + "/w/api.php?action=opensearch&search=" +
         encodeURIComponent(low) + "&limit=1&format=json&origin=*";
       fetch(u1)
         .then((r) => r.json())
         .then((d) => {
           const t = firstOf(secondOf(d));
           if (!t) throw new Error();
-          return fetch(p + "/api/rest_v1/page/summary/" +
+          return fetch(wp + "/api/rest_v1/page/summary/" +
             encodeURIComponent(t));
         })
         .then((r) => r.json())
@@ -710,17 +723,24 @@
         offlineReply(q, span);
         return;
       }
-      lastApiStatus = "Calling SDK (" + getKeyType(key) + ")...";
+      lastApiStatus = "Calling Gemini (" + getKeyType(key) + ")...";
       chatTurns.push({ role: "user", parts: [{ text: q }] });
       const sys = logicOn ? BASE_PROMPT + " " + LOGIC_ADDON : BASE_PROMPT;
       try {
-        const ai = makeClient(key);
-        const res = await ai.models.generateContent({
-          model: "gemini-2.5-flash",
-          contents: chatTurns.slice(-8),
-          config: { systemInstruction: sys }
+        const url = getEndpoint("gemini-2.5-flash", key);
+        const r = await fetch(url, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            system_instruction: { parts: [{ text: sys }] },
+            contents: chatTurns.slice(-8)
+          })
         });
-        const reply = (res && res.text) ? res.text.trim() : "";
+        const d = await r.json();
+        if (d && d.error) throw new Error(d.error.message);
+        const cand = firstOf(d && d.candidates);
+        const part = firstOf(cand && cand.content && cand.content.parts);
+        const reply = (part && part.text) ? part.text.trim() : "";
         if (!reply) throw new Error("Empty response");
         lastApiStatus = "OK (200)";
         chatTurns.push({ role: "model", parts: [{ text: reply }] });
@@ -728,7 +748,7 @@
       } catch (err) {
         chatTurns.pop();
         const msg = (err && err.message) ? err.message : "Failed";
-        lastApiStatus = "SDK Error: " + msg;
+        lastApiStatus = "API Error: " + msg;
         finishReply(span, "API Error: " + msg);
       }
     };
@@ -738,4 +758,5 @@
   <!-- END_MARKER -->
 </body>
 </html>
+
 
