@@ -653,18 +653,9 @@
       input.focus();
     };
     async function callAiDirect(sys, messages, key) {
-      if (key.startsWith("gsk_")) {
+            if (key.startsWith("gsk_")) {
         const base = getGroqBase();
-        const mr = await fetch(base + SLASH + "models", {
-          headers: { "Authorization": "Bearer " + key }
-        });
-        const md = await mr.json();
-        const list = (md && md.data) ? Object.values(md.data) : [];
-                const pick = list.find((m) => m.id &&
-          (m.id.includes("llama") || m.id.includes("qwen") ||
-           m.id.includes("gemma")) &&
-          !m.id.includes("guard") && !m.id.includes("vision"));
-        const modelId = (pick && pick.id) ? pick.id : "llama-3.1-8b-instant";
+        const modelId = "llama-3.1-8b-instant";
         const msgs = [{ role: "system", content: sys }].concat(messages);
         const r = await fetch(base + SLASH + "chat" + SLASH + "completions", {
           method: "POST",
