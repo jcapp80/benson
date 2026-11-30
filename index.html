@@ -112,8 +112,6 @@
       const b = key.startsWith("AQ.") ? atob("aHR0cHM6Ly9haXBsYXRmb3JtLmdvb2dsZWFwaXMuY29tL3YxL3B1Ymxpc2hlcnMvZ29vZ2xlL21vZGVscy8=") : atob("aHR0cHM6Ly9nZW5lcmF0aXZlbGFuZ3VhZ2UuZ29vZ2xlYXBpcy5jb20vdjFiZXRhL21vZGVscy8=");
       return b + model + ":generateContent?key=" + encodeURIComponent(key);
     }
-      return p + "generativelanguage." + g + "/v1beta/models/" + model + ":generateContent?key=" + encodeURIComponent(key);
-    }
     function maskKey(k) { if (!k) return "None"; return k.length < 10 ? "Invalid (Len: " + k.length + ")" : k.slice(0, 6) + "..." + k.slice(-4) + " (Len: " + k.length + ")"; }
     function populateVoiceMenu(isAdvanced) {
       const prev = voiceStyle.value;
@@ -210,7 +208,7 @@
       if (audioEl) audioEl.volume = parseFloat(vol.value);
     }
     applyVolume(); vol.oninput = applyVolume;
-    btnAudio.onclick = function () {
+            btnAudio.onclick = function () {
       if (!ctx) {
         const AC = window.AudioContext || window.webkitAudioContext; if (!AC) { addLine("Benson", "Web Audio is not supported in this browser."); return; }
         ctx = new AC(); if (ctx.state === "suspended") ctx.resume();
@@ -253,7 +251,7 @@
       else if (low.includes("thank")) ans = "You're welcome! Let me know if you need anything else.";
       if (ans) { finishReply(contentSpan, ans); return; }
       const topic = cleanTopic(q); if (!topic) { finishReply(contentSpan, "Could you tell me a bit more about what you're looking for?"); return; }
-      const wp = "https:" + "//en.wikipedia." + "org";
+      const wp = atob("aHR0cHM6Ly9lbi53aWtpcGVkaWEub3Jn");
       fetch(wp + "/w/api.php?action=opensearch&search=" + encodeURIComponent(topic) + "&limit=1&namespace=0&format=json&origin=*")
         .then(function (r) { if (!r.ok) throw new Error(); return r.json(); })
         .then(function (sData) { const titles = secondItem(sData), topTitle = firstItem(titles); if (!topTitle) throw new Error(); return fetch(wp + "/api/rest_v1/page/summary/" + encodeURIComponent(topTitle)); })
@@ -283,4 +281,4 @@
 </html>
 
 
-  
+
