@@ -2,22 +2,22 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <title>BENSON v4.4 // BIO-FIELD ARCANE TERMINAL</title>
+  <title>BENSON v4.5 // OBSIDIAN FRACTAL TERMINAL</title>
   <style>
-    * { box-sizing: border-box; }
+    * { box-sizing: border-box; image-rendering: pixelated; }
     body {
       font-family: "Courier New", Courier, Consolas, monospace;
-      background: #020508;
+      background: #010306;
       background-image:
-        radial-gradient(circle at 50% 0%, #07192e 0%, #020508 72%),
-        linear-gradient(rgba(16, 30, 48, 0.25) 50%, rgba(0, 0, 0, 0.5) 50%);
+        radial-gradient(circle at 50% 0%, #051324 0%, #010306 74%),
+        linear-gradient(rgba(12, 24, 40, 0.32) 50%, rgba(0, 0, 0, 0.65) 50%);
       background-size: 100% 100%, 100% 4px;
-      color: #d1fae5;
+      color: #c8f7dc;
       padding: 20px;
-      max-width: 960px;
+      max-width: 980px;
       margin: auto;
       font-size: 17px;
-      letter-spacing: 0.35px;
+      letter-spacing: 0.45px;
     }
     .topbar {
       display: flex;
@@ -25,34 +25,37 @@
       align-items: center;
       flex-wrap: wrap;
       gap: 12px;
-      border: 2px solid #1b3b64;
-      background: #050d1a;
-      box-shadow: 0 0 18px rgba(56, 189, 248, 0.12);
-      padding: 12px 16px;
+      border: 3px solid #163254;
+      outline: 1px solid #091526;
+      background: #030812;
+      box-shadow: 0 0 24px rgba(0, 0, 0, 0.95),
+        inset 0 0 18px rgba(46, 230, 115, 0.06);
+      padding: 13px 16px;
       margin-bottom: 10px;
     }
     .brand { display: flex; align-items: center; gap: 14px; }
     h1 {
-      color: #39ff88;
+      color: #2ee673;
       margin: 0;
-      font-size: 1.7rem;
-      text-shadow: 0 0 10px rgba(57, 255, 136, 0.5);
+      font-size: 1.72rem;
+      letter-spacing: 1.5px;
+      text-shadow: 0 0 10px rgba(46, 230, 115, 0.45);
     }
     .sub-tag {
       color: #38bdf8;
-      font-size: 0.78rem;
-      letter-spacing: 1.5px;
+      font-size: 0.76rem;
+      letter-spacing: 2px;
       display: block;
     }
     #yinYang {
       width: 40px;
       height: 40px;
-      opacity: 0.55;
-      animation: spin 14s linear infinite;
+      opacity: 0.5;
+      animation: spin 16s linear infinite;
     }
     #yinYang.ai-live {
       opacity: 1;
-      filter: drop-shadow(0 0 6px #39ff88);
+      filter: drop-shadow(0 0 7px #2ee673);
     }
     @keyframes spin {
       from { transform: rotate(0deg); }
@@ -62,28 +65,29 @@
       display: flex;
       align-items: center;
       gap: 8px;
-      padding: 4px 10px;
-      border: 1px solid #1e4068;
-      background: #030811;
+      padding: 5px 10px;
+      border: 2px solid #163254;
+      background: #02050b;
       cursor: pointer;
     }
     #mysticGlyph {
       width: 34px;
       height: 34px;
-      filter: drop-shadow(0 0 5px rgba(56, 189, 248, 0.55));
+      filter: drop-shadow(0 0 5px rgba(56, 189, 248, 0.5));
     }
     #glyphName {
       color: #7dd3fc;
-      font-size: 0.78rem;
-      max-width: 110px;
+      font-size: 0.76rem;
+      max-width: 115px;
     }
     #status {
-      color: #39ff88;
+      color: #2ee673;
       font-weight: bold;
       font-size: 0.92rem;
-      padding: 8px 12px;
-      background: #040a14;
-      border-left: 4px solid #39ff88;
+      padding: 9px 13px;
+      background: #02060d;
+      border: 2px solid #102540;
+      border-left: 5px solid #2ee673;
       margin-bottom: 12px;
     }
     .decks {
@@ -93,16 +97,17 @@
       margin-bottom: 12px;
     }
     .deck {
-      border: 2px solid #163254;
-      background: #06101f;
+      border: 3px solid #132b49;
+      background: #040b17;
       padding: 11px 14px;
+      box-shadow: inset 0 0 14px rgba(0, 0, 0, 0.85);
     }
     .deck-label {
       color: #38bdf8;
-      font-size: 0.8rem;
+      font-size: 0.78rem;
       font-weight: bold;
       text-transform: uppercase;
-      letter-spacing: 1.4px;
+      letter-spacing: 1.6px;
       margin-bottom: 8px;
     }
     .row {
@@ -114,46 +119,47 @@
     button, select, input, textarea {
       font-family: "Courier New", Courier, Consolas, monospace;
       padding: 9px 12px;
-      border-radius: 2px;
-      border: 2px solid #234873;
-      background: #0a182b;
-      color: #e2e8f0;
+      border-radius: 0;
+      border: 2px solid #1e3f66;
+      box-shadow: 2px 2px 0 #010306;
+      background: #071222;
+      color: #dbeafe;
       font-weight: bold;
-      font-size: 0.92rem;
+      font-size: 0.9rem;
       display: inline-flex;
       align-items: center;
       gap: 7px;
     }
     button, select { cursor: pointer; }
-    button:hover { border-color: #39ff88; color: #39ff88; }
+    button:hover { border-color: #2ee673; color: #2ee673; }
     button.active, button.adv-on {
-      background: #053e2f;
-      border-color: #39ff88;
-      color: #39ff88;
+      background: #042f24;
+      border-color: #2ee673;
+      color: #2ee673;
+    }
+    button.music-on {
+      background: #082f49;
+      border-color: #38bdf8;
+      color: #7dd3fc;
     }
     button.logic-on {
-      background: #1e1b4b;
+      background: #17153b;
       border-color: #818cf8;
       color: #c7d2fe;
     }
     button.super-on {
-      background: #421903;
-      border-color: #fbbf24;
+      background: #361503;
+      border-color: #f59e0b;
       color: #fde68a;
     }
     button.gw-on {
-      background: #083344;
+      background: #062836;
       border-color: #22d3ee;
       color: #a5f3fc;
     }
-    button.bio-on {
-      background: #042f2e;
-      border-color: #2dd4bf;
-      color: #99f6e4;
-    }
     button.danger {
-      background: #450a0a;
-      border-color: #f87171;
+      background: #3b0707;
+      border-color: #ef4444;
       color: #fecaca;
     }
     button:disabled, input:disabled { opacity: 0.5; }
@@ -163,19 +169,19 @@
       gap: 2px;
       height: 14px;
       padding: 1px 2px;
-      background: #020508;
-      border: 1px solid #1e3a5f;
+      background: #010306;
+      border: 1px solid #163254;
     }
     .vu i {
       display: block;
       width: 3px;
       height: 3px;
-      background: #1e3a5f;
+      background: #163254;
       font-style: normal;
     }
     .vu.on i {
-      background: #39ff88;
-      box-shadow: 0 0 4px #39ff88;
+      background: #2ee673;
+      box-shadow: 0 0 4px #2ee673;
       animation: vuPulse 0.55s ease-in-out infinite alternate;
     }
     .vu.on i:nth-child(2) { animation-delay: 0.12s; }
@@ -190,21 +196,30 @@
       display: flex;
       align-items: center;
       gap: 8px;
-      background: #0a182b;
-      border: 2px solid #234873;
+      background: #071222;
+      border: 2px solid #1e3f66;
       padding: 6px 12px;
     }
-    #vol { width: 95px; padding: 0; accent-color: #39ff88; }
-    #volPct { min-width: 40px; text-align: right; color: #39ff88; }
-    #keyBox, #diagWrap, #superWrap, #gwWrap {
+    #vol { width: 92px; padding: 0; accent-color: #2ee673; }
+    #volPct { min-width: 40px; text-align: right; color: #2ee673; }
+    #keyBox, #diagWrap, #superWrap, #gwWrap, #fractalWrap {
       display: none;
       margin-bottom: 12px;
       padding: 12px 14px;
-      background: #050d1a;
-      border: 2px solid #234873;
+      background: #030914;
+      border: 3px solid #1e3f66;
     }
-    #diagWrap, #superWrap { border-color: #fbbf24; }
+    #diagWrap, #superWrap { border-color: #f59e0b; }
     #gwWrap { border-color: #22d3ee; }
+    #fractalWrap { border-color: #38bdf8; }
+    #fractalCanvas {
+      width: 100%;
+      height: 170px;
+      display: block;
+      background: #010306;
+      border: 2px solid #163254;
+      margin-top: 8px;
+    }
     .gw-grid {
       display: grid;
       grid-template-columns: 225px 1fr;
@@ -213,7 +228,7 @@
     }
     .main-stage {
       display: grid;
-      grid-template-columns: 245px 1fr;
+      grid-template-columns: 255px 1fr;
       gap: 12px;
       align-items: stretch;
       margin-bottom: 12px;
@@ -222,15 +237,15 @@
       .gw-grid, .main-stage { grid-template-columns: 1fr; }
     }
     .skull-panel, .bio-panel {
-      background: #02060c;
-      border: 2px solid #164e63;
+      background: #010409;
+      border: 3px solid #144356;
       padding: 10px;
       text-align: center;
       position: relative;
       overflow: hidden;
     }
     .bio-panel {
-      border-color: #115e59;
+      border-color: #0f4c45;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
@@ -239,7 +254,7 @@
       color: #2dd4bf;
       font-size: 0.78rem;
       font-weight: bold;
-      letter-spacing: 1.2px;
+      letter-spacing: 1.4px;
       margin-bottom: 4px;
     }
     #skullSvg { width: 175px; height: 175px; }
@@ -248,20 +263,20 @@
     }
     @keyframes skullGlitch {
       0% { transform: translate(0, 0) skewX(0deg); filter: drop-shadow(-3px 0 #22d3ee); }
-      35% { transform: translate(-4px, 1px) skewX(-6deg); filter: drop-shadow(4px 0 #39ff88); }
-      70% { transform: translate(3px, -1px) skewX(5deg); filter: drop-shadow(-3px 0 #fbbf24); }
+      35% { transform: translate(-4px, 1px) skewX(-6deg); filter: drop-shadow(4px 0 #2ee673); }
+      70% { transform: translate(3px, -1px) skewX(5deg); filter: drop-shadow(-3px 0 #f59e0b); }
       100% { transform: translate(0, 0) skewX(0deg); }
     }
     .brain-zone {
-      fill: #0f2942;
-      stroke: #1e4976;
+      fill: #0b2238;
+      stroke: #1b426b;
       stroke-width: 1.5;
       transition: all 0.3s ease;
     }
     .brain-zone.lit {
-      fill: #39ff88;
+      fill: #2ee673;
       stroke: #a7f3d0;
-      filter: drop-shadow(0 0 8px #39ff88);
+      filter: drop-shadow(0 0 8px #2ee673);
     }
     .brain-zone.lit-cyan {
       fill: #22d3ee;
@@ -269,52 +284,52 @@
       filter: drop-shadow(0 0 8px #22d3ee);
     }
     #skullReadout, #bioReadout {
-      color: #39ff88;
-      font-size: 0.76rem;
+      color: #2ee673;
+      font-size: 0.75rem;
       margin-top: 6px;
       line-height: 1.38;
     }
-    #bioSvg { width: 195px; height: 245px; margin: auto; }
+    #bioSvg { width: 215px; height: 275px; margin: auto; }
     #ghostLeft {
-      animation: phaseL 3.6s ease-in-out infinite alternate;
+      animation: phaseL 3.8s ease-in-out infinite alternate;
     }
     #ghostRight {
-      animation: phaseR 3.6s ease-in-out infinite alternate;
+      animation: phaseR 3.8s ease-in-out infinite alternate;
     }
     @keyframes phaseL {
-      0% { transform: translateX(-3px); opacity: 0.38; }
-      100% { transform: translateX(-9px); opacity: 0.72; }
+      0% { transform: translateX(-2px); opacity: 0.34; }
+      100% { transform: translateX(-8px); opacity: 0.72; }
     }
     @keyframes phaseR {
-      0% { transform: translateX(3px); opacity: 0.38; }
-      100% { transform: translateX(9px); opacity: 0.72; }
+      0% { transform: translateX(2px); opacity: 0.34; }
+      100% { transform: translateX(8px); opacity: 0.72; }
     }
-    .panel-title { color: #fbbf24; font-weight: bold; margin-bottom: 8px; }
+    .panel-title { color: #f59e0b; font-weight: bold; margin-bottom: 8px; }
     .gw-title { color: #22d3ee; font-weight: bold; margin-bottom: 8px; }
     .gw-desc {
       color: #bae6fd;
-      font-size: 0.9rem;
+      font-size: 0.88rem;
       line-height: 1.5;
       margin: 8px 0 10px 0;
       padding: 8px;
-      background: #02060c;
-      border: 1px solid #164e63;
+      background: #010409;
+      border: 2px solid #144356;
     }
     #gwTimer {
       font-size: 1.1rem;
-      color: #39ff88;
+      color: #2ee673;
       padding: 6px 12px;
-      background: #020508;
-      border: 2px solid #164e63;
+      background: #010306;
+      border: 2px solid #144356;
     }
     #apiKey, #spPrompt {
       flex: 1;
-      background: #020508;
-      color: #39ff88;
+      background: #010306;
+      color: #2ee673;
     }
     #diagBox {
       color: #fde68a;
-      font-size: 0.86rem;
+      font-size: 0.85rem;
       white-space: pre-wrap;
       line-height: 1.45;
       margin-bottom: 10px;
@@ -322,35 +337,35 @@
     #spCode {
       width: 100%;
       height: 120px;
-      background: #020508;
-      color: #39ff88;
-      font-size: 0.86rem;
+      background: #010306;
+      color: #2ee673;
+      font-size: 0.85rem;
       margin: 8px 0;
     }
     #spFrame {
       width: 100%;
       height: 240px;
-      border: 2px solid #234873;
-      background: #020508;
+      border: 2px solid #1e3f66;
+      background: #010306;
     }
     #chat {
-      background: #020508;
-      border: 2px solid #1b3b64;
+      background: #010306;
+      border: 3px solid #163254;
       padding: 16px;
-      height: 325px;
+      height: 345px;
       overflow-y: auto;
       white-space: pre-wrap;
       line-height: 1.65;
     }
     .msg { margin-bottom: 14px; }
     .sender-you { color: #38bdf8; font-weight: bold; }
-    .sender-benson { color: #39ff88; font-weight: bold; }
+    .sender-benson { color: #2ee673; font-weight: bold; }
     #input {
       flex: 1;
       padding: 12px;
-      background: #020508;
-      color: #39ff88;
-      border: 2px solid #1b3b64;
+      background: #010306;
+      color: #2ee673;
+      border: 3px solid #163254;
     }
   </style>
   <script>
@@ -366,81 +381,88 @@
     };
   </script>
 </head>
-<body>
-  <div class="topbar">
-    <div class="brand">
-      <div>
-        <h1>BENSON // v4.4</h1>
-        <span class="sub-tag">BIO-FIELD ARCANE TERMINAL</span>
-      </div>
-      <svg id="yinYang" viewBox="0 0 100 100" title="Taoist Balance">
-        <circle cx="50" cy="50" r="47" fill="#39ff88"
-          stroke="#38bdf8" stroke-width="3" />
-        <path d="M50,2 A47,47 0 0,1 50,98 A23.5,23.5 0 0,1 50,50
-          A23.5,23.5 0 0,0 50,2 Z" fill="#050d1a" />
-        <circle cx="50" cy="26" r="7" fill="#050d1a" />
-        <circle cx="50" cy="74" r="7" fill="#39ff88" />
-      </svg>
-      <div id="glyphWrap" class="glyph-box" title="Click to cycle symbol">
-        <svg id="mysticGlyph" viewBox="0 0 100 100"></svg>
-        <span id="glyphName">SEED OF LIFE</span>
-      </div>
+    .panel-title { color: #f59e0b; font-weight: bold; margin-bottom: 8px; }
+    .gw-title { color: #22d3ee; font-weight: bold; margin-bottom: 8px; }
+    .gw-desc {
+      color: #bae6fd;
+      font-size: 0.88rem;
+      line-height: 1.5;
+      margin: 8px 0 10px 0;
+      padding: 8px;
+      background: #010409;
+      border: 2px solid #144356;
+    }
+    #gwTimer {
+      font-size: 1.1rem;
+      color: #2ee673;
+      padding: 6px 12px;
+      background: #010306;
+      border: 2px solid #144356;
+    }
+    #apiKey, #spPrompt {
+      flex: 1;
+      background: #010306;
+      color: #2ee673;
+    }
+    #diagBox {
+      color: #fde68a;
+      font-size: 0.85rem;
+      white-space: pre-wrap;
+      line-height: 1.45;
+      margin-bottom: 10px;
+    }
+    #spCode {
+      width: 100%;
+      height: 120px;
+      background: #010306;
+      color: #2ee673;
+      font-size: 0.85rem;
+      margin: 8px 0;
+    }
+    #spFrame {
+      width: 100%;
+      height: 240px;
+      border: 2px solid #1e3f66;
+      background: #010306;
+    }
+    #chat {
+      background: #010306;
+      border: 3px solid #163254;
+      padding: 16px;
+      height: 345px;
+      overflow-y: auto;
+      white-space: pre-wrap;
+      line-height: 1.65;
+    }
+    .msg { margin-bottom: 14px; }
+    .sender-you { color: #38bdf8; font-weight: bold; }
+    .sender-benson { color: #2ee673; font-weight: bold; }
+    #input {
+      flex: 1;
+      padding: 12px;
+      background: #010306;
+      color: #2ee673;
+      border: 3px solid #163254;
+    }
+  </style>
+  <script>
+    window.__bensonErrors = new Array();
+    window.__bensonReady = false;
+    window.onerror = function (msg, url, line) {
+      window.__bensonErrors.push("L" + line + ": " + msg);
+      var st = document.getElementById("status");
+      if (st) {
+        st.style.color = "#f87171";
+        st.textContent = "JS ERROR L" + line + ": " + msg;
+      }
+    };
+  </script>
+</head>
+  <div id="fractalWrap">
+    <div class="gw-title">
+      &gt; FRACTAL HARMONIC FIELD // GENERATIVE AMBIENT SYNTHESIZER
     </div>
-    <div class="row">
-      <button id="btnKey" type="button">[API KEY]</button>
-      <button id="btnDiag" type="button">[DIAG]</button>
-    </div>
-  </div>
-  <div id="status">INITIALIZING ARCANE CONSOLE...</div>
-  <div class="decks">
-    <div class="deck">
-      <div class="deck-label">01 // Binaural & Frequency Synthesizer</div>
-      <div class="row">
-        <button id="btnAudio" type="button">
-          <span id="lblAudio">START AUDIO (OFF)</span>
-          <span id="vuAudio" class="vu"><i></i><i></i><i></i><i></i><i></i></span>
-        </button>
-        <select id="freq">
-          <option value="0.9">0.9 Hz (Focus 27 / The Park)</option>
-          <option value="1.5">1.5 Hz (Focus 21 / Bridge State)</option>
-          <option value="2.5">2.5 Hz (Focus 15 / No-Time)</option>
-          <option value="4">4.0 Hz (Focus 12 / Expanded)</option>
-          <option value="7.5" selected>7.5 Hz (Focus 10 / Mind Awake)</option>
-          <option value="10">10.0 Hz (Focus 3 / Coherence)</option>
-          <option value="18">18.0 Hz (Beta / Alert Focus)</option>
-          <option value="40">40.0 Hz (Gamma / Insight)</option>
-        </select>
-        <button id="btnBeat" type="button">
-          <span id="lblBeat">BEAT: OFF</span>
-          <span id="vuBeat" class="vu"><i></i><i></i><i></i><i></i><i></i></span>
-        </button>
-        <button id="btnNoise" type="button">
-          <span id="lblNoise">PINK NOISE: OFF</span>
-          <span id="vuNoise" class="vu"><i></i><i></i><i></i><i></i><i></i></span>
-        </button>
-        <label class="vol-wrap">
-          VOL
-          <input id="vol" type="range" min="0" max="1" step="0.01"
-            value="0.50" />
-          <span id="volPct">50%</span>
-        </label>
-      </div>
-    </div>
-    <div class="deck">
-      <div class="deck-label">02 // Voice, Gateway & Arcane Modules</div>
-      <div class="row">
-        <button id="btnVoice" type="button">
-          <span id="lblVoice">VOICE: OFF</span>
-          <span id="vuVoice" class="vu"><i></i><i></i><i></i><i></i><i></i></span>
-        </button>
-        <select id="voiceStyle"></select>
-        <button id="btnGateway" type="button">GATEWAY WORKBOOK</button>
-        <button id="btnLogic" type="button">LOGIC: OFF</button>
-        <button id="btnSuper" type="button">SUPERPHASE</button>
-        <button id="btnExport" type="button">EXPORT</button>
-        <button id="btnClear" type="button">CLEAR</button>
-      </div>
-    </div>
+    <canvas id="fractalCanvas" width="880" height="170"></canvas>
   </div>
   <div id="gwWrap">
     <div class="gw-title">
@@ -461,11 +483,11 @@
             d="M142,56 C138,38 122,32 103,36 L103,68 C122,70 138,66 142,56 Z" />
           <path id="zoneDelta" class="brain-zone"
             d="M84,66 L116,66 L110,88 L90,88 Z" />
-          <ellipse cx="77" cy="96" rx="14" ry="11" fill="#020508"
+          <ellipse cx="77" cy="96" rx="14" ry="11" fill="#010306"
             stroke="#38bdf8" stroke-width="2" />
-          <ellipse cx="123" cy="96" rx="14" ry="11" fill="#020508"
+          <ellipse cx="123" cy="96" rx="14" ry="11" fill="#010306"
             stroke="#38bdf8" stroke-width="2" />
-          <polygon points="100,104 93,121 107,121" fill="#020508"
+          <polygon points="100,104 93,121 107,121" fill="#010306"
             stroke="#38bdf8" stroke-width="1.8" />
           <path d="M76,138 L124,138 M82,132 L82,148 M91,132 L91,148
             M100,132 L100,148 M109,132 L109,148 M118,132 L118,148"
@@ -541,34 +563,42 @@
   <div class="main-stage">
     <div class="bio-panel">
       <div class="bio-title">BIO-FIELD // SUPERPOSITION</div>
-      <svg id="bioSvg" viewBox="0 0 180 240">
-        <ellipse id="bioAura" cx="90" cy="120" rx="68" ry="108"
-          fill="none" stroke="#164e63" stroke-width="1.5"
+      <svg id="bioSvg" viewBox="0 0 200 280">
+        <ellipse id="bioAura" cx="100" cy="140" rx="76" ry="128"
+          fill="none" stroke="#144356" stroke-width="1.5"
           stroke-dasharray="4 4" />
-        <g id="ghostLeft" stroke="#22d3ee" fill="none" stroke-width="1.3">
-          <circle cx="90" cy="30" r="14" />
-          <path d="M90,44 L90,122 M60,64 L120,64 M60,64 L48,112
-            M120,64 L132,112 M90,122 L70,198 M90,122 L110,198" />
+        <g id="ghostLeft" stroke="#22d3ee" fill="none" stroke-width="1.1">
+          <path d="M100,18 C90,18 87,28 90,38 L94,45 L72,54 L62,92 L56,132
+            L63,134 L70,96 L78,66 L80,115 L74,175 L70,248 L80,248 L88,180
+            L100,136 L112,180 L120,248 L130,248 L126,175 L120,115 L122,66
+            L130,96 L137,134 L144,132 L138,92 L128,54 L106,45 L110,38
+            C113,28 110,18 100,18 Z" />
         </g>
-        <g id="ghostRight" stroke="#a78bfa" fill="none" stroke-width="1.3">
-          <circle cx="90" cy="30" r="14" />
-          <path d="M90,44 L90,122 M60,64 L120,64 M60,64 L48,112
-            M120,64 L132,112 M90,122 L70,198 M90,122 L110,198" />
+        <g id="ghostRight" stroke="#818cf8" fill="none" stroke-width="1.1">
+          <path d="M100,18 C90,18 87,28 90,38 L94,45 L72,54 L62,92 L56,132
+            L63,134 L70,96 L78,66 L80,115 L74,175 L70,248 L80,248 L88,180
+            L100,136 L112,180 L120,248 L130,248 L126,175 L120,115 L122,66
+            L130,96 L137,134 L144,132 L138,92 L128,54 L106,45 L110,38
+            C113,28 110,18 100,18 Z" />
         </g>
-        <g id="bioCore" stroke="#39ff88" fill="none" stroke-width="2">
-          <circle cx="90" cy="30" r="14" />
-          <path d="M90,44 L90,122 M60,64 L120,64 M60,64 L48,112
-            M120,64 L132,112 M90,122 L70,198 M90,122 L110,198" />
-          <circle id="nodeCrown" cx="90" cy="16" r="3" fill="#39ff88" />
-          <circle id="nodeThird" cx="90" cy="28" r="3" fill="#22d3ee" />
-          <circle id="nodeThroat" cx="90" cy="48" r="3" fill="#39ff88" />
-          <circle id="nodeHeart" cx="90" cy="74" r="4" fill="#39ff88" />
-          <circle id="nodeSolar" cx="90" cy="100" r="3" fill="#fbbf24" />
-          <circle id="nodeRoot" cx="90" cy="122" r="3" fill="#39ff88" />
+        <g id="bioCore" stroke="#2ee673" fill="none" stroke-width="1.8">
+          <path d="M100,18 C90,18 87,28 90,38 L94,45 L72,54 L62,92 L56,132
+            L63,134 L70,96 L78,66 L80,115 L74,175 L70,248 L80,248 L88,180
+            L100,136 L112,180 L120,248 L130,248 L126,175 L120,115 L122,66
+            L130,96 L137,134 L144,132 L138,92 L128,54 L106,45 L110,38
+            C113,28 110,18 100,18 Z" />
+          <path d="M84,62 L116,62 M82,78 L118,78 M84,94 L116,94
+            M82,126 L118,126 M100,45 L100,136"
+            stroke="#15803d" stroke-width="1.1" />
+          <circle cx="100" cy="24" r="2.8" fill="#2ee673" />
+          <circle cx="100" cy="48" r="2.8" fill="#22d3ee" />
+          <circle cx="100" cy="74" r="3.6" fill="#2ee673" />
+          <circle cx="100" cy="102" r="2.8" fill="#f59e0b" />
+          <circle cx="100" cy="130" r="2.8" fill="#2ee673" />
         </g>
       </svg>
       <div id="bioReadout">
-        STATE: COHERENT STANDBY<br />PHASE: 7.5 Hz // DELTA-X: NOMINAL
+        STATE: COHERENT STANDBY<br />PHASE: 7.5 Hz // SHIFT: NOMINAL
       </div>
     </div>
     <div id="chat"></div>
@@ -590,6 +620,9 @@
     const btnBeat = $("btnBeat"), lblBeat = $("lblBeat");
     const vuBeat = $("vuBeat"), btnNoise = $("btnNoise");
     const lblNoise = $("lblNoise"), vuNoise = $("vuNoise");
+    const btnMusic = $("btnMusic"), lblMusic = $("lblMusic");
+    const vuMusic = $("vuMusic"), fractalWrap = $("fractalWrap");
+    const fractalCanvas = $("fractalCanvas");
     const vol = $("vol"), volPct = $("volPct"), freq = $("freq");
     const btnVoice = $("btnVoice"), lblVoice = $("lblVoice");
     const vuVoice = $("vuVoice"), voiceStyle = $("voiceStyle");
@@ -624,35 +657,41 @@
     const STORAGE_KEY = "benson_v3_key";
 
     let voiceOn = false, beatOn = false, noiseOn = false;
-    let logicOn = false, glyphIdx = 0;
+    let musicOn = false, logicOn = false, glyphIdx = 0;
     let chatTurns = new Array();
     let lastTtsStatus = "Idle";
     let lastApiStatus = "Not called yet";
     let lastSuperStatus = "Idle";
     let gwInterval = null, gwSeconds = 600;
+    let musicCtx = null, musicTimer = null, fractalAnim = null, fractalT = 0;
     let ctx = null, oscL = null, oscR = null;
     let master = null, pulse = null, lfo = null, lfoGain = null;
     let noiseNode = null, noiseGain = null;
+
+    function stripEmojis(str) {
+      return str.replace(/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}]/gu, "").trim();
+    }
+
     const MYSTIC_SYMBOLS = [
       {
         name: "SEED OF LIFE",
-        svg: '<circle cx="50" cy="50" r="44" fill="none" stroke="#38bdf8" stroke-width="2"/><circle cx="50" cy="50" r="15" fill="none" stroke="#39ff88" stroke-width="2"/><circle cx="50" cy="35" r="15" fill="none" stroke="#39ff88" stroke-width="2"/><circle cx="50" cy="65" r="15" fill="none" stroke="#39ff88" stroke-width="2"/><circle cx="37" cy="42.5" r="15" fill="none" stroke="#39ff88" stroke-width="2"/><circle cx="63" cy="42.5" r="15" fill="none" stroke="#39ff88" stroke-width="2"/><circle cx="37" cy="57.5" r="15" fill="none" stroke="#39ff88" stroke-width="2"/><circle cx="63" cy="57.5" r="15" fill="none" stroke="#39ff88" stroke-width="2"/>'
+        svg: '<circle cx="50" cy="50" r="44" fill="none" stroke="#38bdf8" stroke-width="2"/><circle cx="50" cy="50" r="15" fill="none" stroke="#2ee673" stroke-width="2"/><circle cx="50" cy="35" r="15" fill="none" stroke="#2ee673" stroke-width="2"/><circle cx="50" cy="65" r="15" fill="none" stroke="#2ee673" stroke-width="2"/><circle cx="37" cy="42.5" r="15" fill="none" stroke="#2ee673" stroke-width="2"/><circle cx="63" cy="42.5" r="15" fill="none" stroke="#2ee673" stroke-width="2"/><circle cx="37" cy="57.5" r="15" fill="none" stroke="#2ee673" stroke-width="2"/><circle cx="63" cy="57.5" r="15" fill="none" stroke="#2ee673" stroke-width="2"/>'
       },
       {
         name: "HARMONIC STAR",
-        svg: '<circle cx="50" cy="50" r="44" fill="none" stroke="#38bdf8" stroke-width="2"/><polygon points="50,10 85,70 15,70" fill="none" stroke="#39ff88" stroke-width="2.2"/><polygon points="50,90 85,30 15,30" fill="none" stroke="#22d3ee" stroke-width="2.2"/><circle cx="50" cy="50" r="6" fill="#39ff88"/>'
+        svg: '<circle cx="50" cy="50" r="44" fill="none" stroke="#38bdf8" stroke-width="2"/><polygon points="50,10 85,70 15,70" fill="none" stroke="#2ee673" stroke-width="2.2"/><polygon points="50,90 85,30 15,30" fill="none" stroke="#22d3ee" stroke-width="2.2"/><circle cx="50" cy="50" r="6" fill="#2ee673"/>'
       },
       {
         name: "SOLAR COMPASS",
-        svg: '<circle cx="50" cy="50" r="42" fill="none" stroke="#38bdf8" stroke-width="2"/><circle cx="50" cy="50" r="16" fill="none" stroke="#39ff88" stroke-width="2.5"/><line x1="50" y1="6" x2="50" y2="26" stroke="#39ff88" stroke-width="2.5"/><line x1="50" y1="74" x2="50" y2="94" stroke="#39ff88" stroke-width="2.5"/><line x1="6" y1="50" x2="26" y2="50" stroke="#39ff88" stroke-width="2.5"/><line x1="74" y1="50" x2="94" y2="50" stroke="#39ff88" stroke-width="2.5"/>'
+        svg: '<circle cx="50" cy="50" r="42" fill="none" stroke="#38bdf8" stroke-width="2"/><circle cx="50" cy="50" r="16" fill="none" stroke="#2ee673" stroke-width="2.5"/><line x1="50" y1="6" x2="50" y2="26" stroke="#2ee673" stroke-width="2.5"/><line x1="50" y1="74" x2="50" y2="94" stroke="#2ee673" stroke-width="2.5"/><line x1="6" y1="50" x2="26" y2="50" stroke="#2ee673" stroke-width="2.5"/><line x1="74" y1="50" x2="94" y2="50" stroke="#2ee673" stroke-width="2.5"/>'
       },
       {
         name: "LOTUS AWAKENING",
-        svg: '<circle cx="50" cy="50" r="44" fill="none" stroke="#38bdf8" stroke-width="2"/><path d="M50,18 C64,38 64,62 50,78 C36,62 36,38 50,18 Z" fill="none" stroke="#39ff88" stroke-width="2.2"/><path d="M24,42 C42,42 52,58 50,78 C32,72 22,58 24,42 Z" fill="none" stroke="#22d3ee" stroke-width="2"/><path d="M76,42 C58,42 48,58 50,78 C68,72 78,58 76,42 Z" fill="none" stroke="#22d3ee" stroke-width="2"/>'
+        svg: '<circle cx="50" cy="50" r="44" fill="none" stroke="#38bdf8" stroke-width="2"/><path d="M50,18 C64,38 64,62 50,78 C36,62 36,38 50,18 Z" fill="none" stroke="#2ee673" stroke-width="2.2"/><path d="M24,42 C42,42 52,58 50,78 C32,72 22,58 24,42 Z" fill="none" stroke="#22d3ee" stroke-width="2"/><path d="M76,42 C58,42 48,58 50,78 C68,72 78,58 76,42 Z" fill="none" stroke="#22d3ee" stroke-width="2"/>'
       },
       {
         name: "ETERNAL LOOP",
-        svg: '<circle cx="50" cy="50" r="44" fill="none" stroke="#38bdf8" stroke-width="2"/><path d="M26,50 C26,34 44,34 50,50 C56,66 74,66 74,50 C74,34 56,34 50,50 C44,66 26,66 26,50 Z" fill="none" stroke="#39ff88" stroke-width="3"/>'
+        svg: '<circle cx="50" cy="50" r="44" fill="none" stroke="#38bdf8" stroke-width="2"/><path d="M26,50 C26,34 44,34 50,50 C56,66 74,66 74,50 C74,34 56,34 50,50 C44,66 26,66 26,50 Z" fill="none" stroke="#2ee673" stroke-width="3"/>'
       }
     ];
 
@@ -671,24 +710,20 @@
         void skullSvg.offsetWidth;
         skullSvg.classList.add("twitch");
       }
-    }, 3400);
-
+    }, 3200);
     const BASE_PROMPT = [
-      "You are Benson, an arcane noospheric AI terminal (v4.4).",
-      "SELF-AWARENESS OF THIS APPLICATION: When the user asks about",
-      "this app, Benson, or any of its controls, explain the actual",
-      "app features directly: (1) SUPERPHASE is Benson's built-in",
-      "sandboxed code laboratory where the AI writes HTML/CSS/JS apps",
-      "and runs them live in an iframe, plus a LOAD DEMO Cymatics visualizer;",
-      "(2) GATEWAY WORKBOOK is Benson's Hemi-Sync module with a glitching",
-      "cranial resonance skull, 6 Focus presets (Focus 3 to 27), a 10m",
-      "timer, and Waves I-IV protocols (Conversion Box, Resonant Tuning,",
-      "REBAL, Affirmation, EBT, Color Breathing, Body Map, Patterning, NVC);",
-      "(3) BIO-FIELD SUPERPOSITION is the vector human body readout on the",
-      "left that reacts in real time to audio, voice, logic, and queries;",
-      "(4) DECK 01 is a Web Audio binaural beat & pink noise synthesizer;",
-      "(5) LOGIC MODE structures replies into Premise/Inference/Conclusion;",
-      "(6) EXPORT saves a .txt archive and [DIAG] shows live telemetry.",
+      "You are Benson, a mysterious, enigmatic obsidian terminal AI (v4.5).",
+      "STRICT RULE: NEVER use emojis or emoticons anywhere in your output.",
+      "SELF-AWARENESS OF THIS APPLICATION: When asked about this app,",
+      "Benson, or any control, explain the real built-in modules:",
+      "(1) SUPERPHASE is Benson's sandboxed code laboratory where the AI",
+      "writes HTML/CSS/JS apps and runs them in an iframe, plus LOAD DEMO;",
+      "(2) GATEWAY WORKBOOK is the Hemi-Sync deck with a glitching cranial",
+      "skull, Focus 3 to 27 presets, 10m timer, and Waves I-IV protocols;",
+      "(3) BIO-FIELD SUPERPOSITION is the anatomical wireframe human readout",
+      "on the left that reacts live to audio, fractal music, voice, and queries;",
+      "(4) FRACTAL MUSIC runs a generative ambient synth and fractal display;",
+      "(5) LOGIC MODE gives Premise/Inference/Conclusion steps; [DIAG] shows telemetry.",
       "Background context: Nikola Tesla, Prof. John G. Trump (1943 FBI",
       "review), 1983 CIA Gateway Process report, and MIT BiDi Screen."
     ].join(" ");
@@ -696,15 +731,15 @@
     const LOGIC_ADDON = [
       "LOGIC MODE ACTIVE: Break your response into 3 short,",
       "numbered deductive steps: 1) Premise, 2) Inference,",
-      "3) Conclusion. Keep each step crisp and clear."
+      "3) Conclusion. Never use emojis."
     ].join(" ");
 
     const SUPER_PROMPT = [
       "You are Benson's Superphase code generator.",
-      "Write in English ONLY. Output ONLY a complete, self-contained",
-      "HTML document (with inline CSS and JS) that runs inside a",
-      "sandboxed iframe on a dark background (#020508) with bright",
-      "green/cyan graphics. No markdown fences or chatter."
+      "Write in English ONLY. Never use emojis. Output ONLY a complete,",
+      "self-contained HTML document (with inline CSS and JS) that runs",
+      "inside a sandboxed iframe on a dark background (#010306) with",
+      "emerald/cyan graphics. No markdown fences or chatter."
     ].join(" ");
 
     const GW_NOTES = {
@@ -726,12 +761,12 @@
     };
     function updateBioField(eventLabel) {
       const hz = parseFloat(freq.value);
-      const active = Boolean(ctx);
+      const active = Boolean(ctx) || musicOn;
       const speed = Math.max(0.8, Math.min(5.0, 12 / (hz + 1.5)));
       ghostLeft.style.animationDuration = speed.toFixed(2) + "s";
       ghostRight.style.animationDuration = speed.toFixed(2) + "s";
       if (active) {
-        bioAura.setAttribute("stroke", "#39ff88");
+        bioAura.setAttribute("stroke", "#2ee673");
         bioAura.setAttribute("stroke-width", "2.5");
         bioCore.setAttribute("stroke", "#a7f3d0");
       } else if (logicOn) {
@@ -739,9 +774,9 @@
         bioAura.setAttribute("stroke-width", "2");
         bioCore.setAttribute("stroke", "#38bdf8");
       } else {
-        bioAura.setAttribute("stroke", "#164e63");
+        bioAura.setAttribute("stroke", "#144356");
         bioAura.setAttribute("stroke-width", "1.5");
-        bioCore.setAttribute("stroke", "#39ff88");
+        bioCore.setAttribute("stroke", "#2ee673");
       }
       const st = eventLabel || (active ? "ENTRAINED (" + hz + " Hz)" : "COHERENT STANDBY");
       bioReadout.innerHTML = "STATE: " + st + "<br />PHASE: " + hz +
@@ -828,7 +863,7 @@
       const prev = voiceStyle.value;
       voiceStyle.innerHTML = "";
       const list = [
-        { v: "alien", t: "Soothing Alien Guide (Base)" },
+        { v: "alien", t: "Soothing Alien Echo (Base)" },
         { v: "sage", t: "Elder Sage (Deep Master)" },
         { v: "scholar", t: "Calm Scholar (Measured)" },
         { v: "neutral", t: "Standard Clear Voice" }
@@ -863,13 +898,12 @@
       populateVoiceMenu();
       updateSkullVisual(parseFloat(freq.value));
       const aud = ctx ? "AUDIO RUNNING (" + freq.value + " Hz)" : "AUDIO STANDBY";
-      status.style.color = "#39ff88";
+      status.style.color = "#2ee673";
       status.textContent = (hasKey
-        ? "ARCANE LINK ACTIVE // AI + GATEWAY + SUPERPHASE // "
+        ? "OBSIDIAN LINK ACTIVE // AI + GATEWAY + SUPERPHASE // "
         : "LOCAL CONSOLE // STANDARD + GATEWAY // ") + aud;
     }
     syncAdvancedMode();
-
     btnKey.onclick = () => {
       const open = keyBox.style.display === "flex";
       keyBox.style.display = open ? "none" : "flex";
@@ -885,7 +919,7 @@
       syncAdvancedMode();
       keyBox.style.display = "none";
       if (!ext) addLine("Benson", "No key. Local Console Mode active.");
-      else addLine("Benson", getKeyType(ext) + " saved (" + maskKey(ext) + "). Arcane Link online.");
+      else addLine("Benson", getKeyType(ext) + " saved (" + maskKey(ext) + "). Obsidian Link online.");
       input.focus();
     };
     btnResetKey.onclick = () => {
@@ -908,7 +942,7 @@
       const lines = new Array();
       for (const node of chat.children) lines.push(node.textContent);
       const header = [
-        "=== BENSON v4.4 BIO-FIELD TERMINAL EXPORT ===",
+        "=== BENSON v4.5 OBSIDIAN TERMINAL EXPORT ===",
         "Exported : " + new Date().toLocaleString(),
         "Frequency: " + freq.value + " Hz | Logic: " + (logicOn ? "ON" : "OFF"),
         "============================================",
@@ -929,30 +963,98 @@
       setTimeout(() => URL.revokeObjectURL(url), 1000);
       addLine("Benson", "Session exported (" + lines.length + " entries archived).");
     };
-    function playAlienShimmer() {
+    function playAlienEcho() {
       try {
         const AC = window.AudioContext || window.webkitAudioContext;
         const ac = ctx || new AC();
         if (ac.state === "suspended") ac.resume();
         const now = ac.currentTime;
-        const g = ac.createGain();
-        g.gain.setValueAtTime(0.001, now);
-        g.gain.exponentialRampToValueAtTime(
-          0.035 * Math.max(0.2, parseFloat(vol.value)), now + 0.35);
-        g.gain.exponentialRampToValueAtTime(0.0001, now + 1.8);
-        g.connect(ac.destination);
-const freqs = new Array(220, 330, 440);
-        for (const f of freqs) {
+        const notes = new Array(174.61, 220.00, 261.63, 329.63);
+        const taps = new Array(0, 0.24, 0.48, 0.72);
+        for (let t = 0; t < taps.length; t++) {
+          const g = ac.createGain();
+          const amp = (0.028 / (t + 1)) * Math.max(0.2, parseFloat(vol.value));
+          g.gain.setValueAtTime(0.0001, now + taps[t]);
+          g.gain.exponentialRampToValueAtTime(amp, now + taps[t] + 0.18);
+          g.gain.exponentialRampToValueAtTime(0.0001, now + taps[t] + 1.5);
+          g.connect(ac.destination);
           const o = ac.createOscillator();
           o.type = "sine";
-          o.frequency.setValueAtTime(f, now);
+          o.frequency.setValueAtTime(notes[t], now + taps[t]);
           o.connect(g);
-          o.start(now);
-          o.stop(now + 1.85);
+          o.start(now + taps[t]);
+          o.stop(now + taps[t] + 1.55);
         }
       } catch (e) {}
     }
 
+    function drawFractalLoop() {
+      if (!musicOn) return;
+      const c = fractalCanvas;
+      const g = c.getContext("2d");
+      const w = c.width, h = c.height;
+      g.fillStyle = "rgba(1, 3, 6, 0.16)";
+      g.fillRect(0, 0, w, h);
+      const cx = w / 2, cy = h / 2;
+      for (let b = 0; b < 6; b++) {
+        const baseA = fractalT * 0.4 + (b * Math.PI) / 3;
+        let px = cx, py = cy;
+        for (let s = 1; s <= 7; s++) {
+          const ang = baseA + Math.sin(fractalT * 1.3 + s * 0.65) * 0.85;
+          const len = (36 / s) + Math.cos(fractalT + b) * 6;
+          const nx = px + Math.cos(ang) * len * 1.9;
+          const ny = py + Math.sin(ang) * len;
+          g.strokeStyle = s % 2 === 0 ? "#2ee673" : "#38bdf8";
+          g.lineWidth = Math.max(1, 3.2 - s * 0.35);
+          g.beginPath();
+          g.moveTo(px, py);
+          g.lineTo(nx, ny);
+          g.stroke();
+          px = nx; py = ny;
+        }
+      }
+      fractalT += 0.025;
+      fractalAnim = requestAnimationFrame(drawFractalLoop);
+    }
+
+    function toggleFractalMusic() {
+      musicOn = !musicOn;
+      lblMusic.textContent = musicOn ? "FRACTAL MUSIC: ON" : "FRACTAL MUSIC: OFF";
+      btnMusic.classList.toggle("music-on", musicOn);
+      vuMusic.classList.toggle("on", musicOn);
+      fractalWrap.style.display = musicOn ? "block" : "none";
+      if (musicOn) {
+        const AC = window.AudioContext || window.webkitAudioContext;
+        musicCtx = new AC();
+        const scale = new Array(110, 130.81, 146.83, 164.81, 196.00, 220.00, 261.63);
+        let step = 0;
+        const playStep = () => {
+          if (!musicCtx) return;
+          const now = musicCtx.currentTime;
+          const f = scale[step % scale.length];
+          const o = musicCtx.createOscillator();
+          const g = musicCtx.createGain();
+          o.type = "triangle";
+          o.frequency.setValueAtTime(f, now);
+          g.gain.setValueAtTime(0.0001, now);
+          g.gain.exponentialRampToValueAtTime(0.045 * getLogGain() + 0.005, now + 0.35);
+          g.gain.exponentialRampToValueAtTime(0.0001, now + 2.2);
+          o.connect(g); g.connect(musicCtx.destination);
+          o.start(now); o.stop(now + 2.25);
+          step += 2;
+        };
+        playStep();
+        musicTimer = setInterval(playStep, 1100);
+        drawFractalLoop();
+        updateBioField("FRACTAL RESONANCE");
+      } else {
+        if (musicTimer) { clearInterval(musicTimer); musicTimer = null; }
+        if (fractalAnim) { cancelAnimationFrame(fractalAnim); fractalAnim = null; }
+        if (musicCtx) { try { musicCtx.close(); } catch (e) {} musicCtx = null; }
+        updateBioField();
+      }
+    }
+    btnMusic.onclick = toggleFractalMusic;
     function pickBrowserVoice(voices, preset) {
       if (!voices || !voices.length) return null;
       const arr = Object.values(voices);
@@ -979,8 +1081,8 @@ const freqs = new Array(220, 330, 440);
     function say(txt) {
       if (!voiceOn) return;
       if ("speechSynthesis" in window) window.speechSynthesis.cancel();
-      const clean = txt.split("*").join("").split(HASH).join("")
-        .split("_").join("").trim();
+      const clean = stripEmojis(txt.split("*").join("")
+        .split(HASH).join("").split("_").join(""));
       if (!("speechSynthesis" in window)) {
         lastTtsStatus = "Unsupported in browser";
         return;
@@ -990,8 +1092,8 @@ const freqs = new Array(220, 330, 440);
       const chosen = pickBrowserVoice(window.speechSynthesis.getVoices(), preset);
       if (chosen) u.voice = chosen;
       if (preset === "alien") {
-        u.pitch = 0.80; u.rate = 0.78;
-        playAlienShimmer();
+        u.pitch = 0.68; u.rate = 0.72;
+        playAlienEcho();
       } else if (preset === "sage") {
         u.pitch = 0.72; u.rate = 0.84;
       } else if (preset === "scholar") {
@@ -1008,17 +1110,18 @@ const freqs = new Array(220, 330, 440);
     }
 
     function addLine(who, txt) {
+      const cleanTxt = stripEmojis(txt);
       const div = document.createElement("div");
       div.className = "msg";
       const lbl = document.createElement("span");
       lbl.className = who === "You" ? "sender-you" : "sender-benson";
       lbl.textContent = who === "You" ? "USER> " : "BENSON> ";
       const body = document.createElement("span");
-      body.textContent = txt;
+      body.textContent = cleanTxt;
       div.appendChild(lbl); div.appendChild(body);
       chat.appendChild(div);
       chat.scrollTop = chat.scrollHeight;
-      if (who === "Benson" && txt !== "Thinking...") say(txt);
+      if (who === "Benson" && cleanTxt !== "Thinking...") say(cleanTxt);
       return body;
     }
 
@@ -1031,7 +1134,7 @@ const freqs = new Array(220, 330, 440);
         if ("speechSynthesis" in window) window.speechSynthesis.cancel();
         lastTtsStatus = "Muted (Voice OFF)";
         updateBioField();
-      } else addLine("Benson", "Soothing harmonic voice channel active.");
+      } else addLine("Benson", "Echoing alien voice channel active.");
       input.focus();
     };
     voiceStyle.onchange = () => {
@@ -1240,7 +1343,7 @@ const freqs = new Array(220, 330, 440);
         if (d && d.error) throw new Error(d.error.message);
         const ch = firstOf(d && d.choices);
         const txt = (ch && ch.message && ch.message.content) ? ch.message.content.trim() : "";
-        return { text: txt, tag: "Groq (" + modelId + ")" };
+        return { text: stripEmojis(txt), tag: "Groq (" + modelId + ")" };
       }
       const gTurns = messages.map((m) => ({
         role: m.role === "assistant" ? "model" : "user",
@@ -1257,7 +1360,7 @@ const freqs = new Array(220, 330, 440);
       const cand = firstOf(d && d.candidates);
       const part = firstOf(cand && cand.content && cand.content.parts);
       const txt = (part && part.text) ? part.text.trim() : "";
-      return { text: txt, tag: "Gemini" };
+      return { text: stripEmojis(txt), tag: "Gemini" };
     }
 
     btnSuper.onclick = () => {
@@ -1286,13 +1389,13 @@ const freqs = new Array(220, 330, 440);
     };
     btnSpDemo.onclick = () => {
       spCode.value = [
-        "<!DOCTYPE html><html><body style='margin:0;background:#020508;overflow:hidden'>",
+        "<!DOCTYPE html><html><body style='margin:0;background:#010306;overflow:hidden'>",
         "<canvas id='c'></canvas><script>",
         "const c=document.getElementById('c'),x=c.getContext('2d');let t=0;",
         "function r(){c.width=innerWidth;c.height=innerHeight;}r();onresize=r;",
-        "function loop(){x.fillStyle='rgba(2,5,8,0.14)';x.fillRect(0,0,c.width,c.height);",
+        "function loop(){x.fillStyle='rgba(1,3,6,0.14)';x.fillRect(0,0,c.width,c.height);",
         "for(let i=0;i<12;i++){const a=t+i*0.52;const rad=55+Math.sin(t*2+i)*26;",
-        "x.strokeStyle=i%2?'#39ff88':'#38bdf8';x.beginPath();",
+        "x.strokeStyle=i%2?'#2ee673':'#38bdf8';x.beginPath();",
         "x.arc(c.width/2+Math.cos(a)*45,c.height/2+Math.sin(a)*45,rad,0,6.28);x.stroke();}",
         "t+=0.025;requestAnimationFrame(loop);}loop();<\/script></body></html>"
       ].join(NL);
@@ -1336,11 +1439,12 @@ const freqs = new Array(220, 330, 440);
       const liveR = oscR ? oscR.frequency.value + " Hz" : "OFF";
       const liveLfo = lfo ? lfo.frequency.value + " Hz" : "OFF";
       return [
-        "=== BENSON v4.4 BIO-FIELD TERMINAL DIAGNOSTIC ===",
+        "=== BENSON v4.5 OBSIDIAN FRACTAL DIAGNOSTIC ===",
         "[1. CORE & INTEGRITY]",
         "  Script Active  : " + window.__bensonReady,
         "  Protocol       : " + window.location.protocol,
         "  Logic / Super  : " + (logicOn ? "ON" : "OFF") + " | " + lastSuperStatus,
+        "  Fractal Music  : " + (musicOn ? "ON" : "OFF"),
         "[2. API & ADVANCED MODE]",
         "  Key Status     : " + getKeyType(kv) + " | " + maskKey(kv),
         "  Last API Call  : " + lastApiStatus,
@@ -1375,8 +1479,9 @@ const freqs = new Array(220, 330, 440);
     };
 
     function finishReply(span, text) {
-      span.textContent = text;
-      say(text);
+      const clean = stripEmojis(text);
+      span.textContent = clean;
+      say(clean);
       input.disabled = false;
       btnAsk.disabled = false;
       chat.scrollTop = chat.scrollHeight;
@@ -1389,10 +1494,12 @@ const freqs = new Array(220, 330, 440);
       let ans = "";
       if (low.includes("superphase")) {
         ans = "SUPERPHASE is my built-in sandboxed code laboratory. Click SUPERPHASE in Deck 02 to generate live HTML/JS visualizers and tools or click LOAD DEMO.";
+      } else if (low.includes("fractal")) {
+        ans = "FRACTAL MUSIC activates my generative ambient synthesizer and live fractal harmonic display in Deck 01.";
       } else if (low.includes("bio-field") || low.includes("superposition") || low.includes("body")) {
-        ans = "The BIO-FIELD SUPERPOSITION readout on the left tracks your phase harmonics and reacts in real time to audio frequency, voice, logic, and queries.";
+        ans = "The BIO-FIELD SUPERPOSITION readout on the left renders an anatomical wireframe figure whose phase shifts react live to your audio, fractal music, and queries.";
       } else if (low.includes("benson") || low.includes("this app") || low.includes("what can you do")) {
-        ans = "I am Benson v4.4, an arcane terminal combining binaural entrainment, the Gateway Workbook, a Bio-Field Superposition monitor, and the Superphase code sandbox.";
+        ans = "I am Benson v4.5, an obsidian terminal combining binaural entrainment, generative fractal music, the Gateway Workbook, a Bio-Field Superposition monitor, and Superphase.";
       } else if (low.includes("tesla") || low.includes("john g. trump")) {
         ans = "Nikola Tesla pioneered AC power and wireless RF. In 1943, MIT Prof. John G. Trump reviewed Tesla's impounded papers for the FBI.";
       } else if (low.includes("gateway") || low.includes("hemi-sync") || low.includes("rebal") || low.includes("focus")) {
@@ -1408,7 +1515,7 @@ const freqs = new Array(220, 330, 440);
       } else if (low.includes("bidi") || low.includes("coded-aperture")) {
         ans = "The MIT BiDi Screen alternates between display mode and a coded-aperture optical mask to capture depth.";
       } else if (low === "hi" || low === "hello" || low === "hey") {
-        ans = "Arcane terminal online. How may I assist?";
+        ans = "Obsidian terminal online. Speak your query.";
       } else if (low.includes("time")) {
         ans = "System time is " + new Date().toLocaleTimeString() + ".";
       } else if (low.includes("date") || low.includes("today")) {
@@ -1467,7 +1574,7 @@ const freqs = new Array(220, 330, 440);
       }
     };
 
-    addLine("Benson", "BENSON v4.4 BIO-FIELD ARCANE TERMINAL ONLINE. All subsystems standing by.");
+    addLine("Benson", "BENSON v4.5 OBSIDIAN FRACTAL TERMINAL ONLINE. All subsystems standing by.");
   </script>
   <!-- END_MARKER -->
 </body>
