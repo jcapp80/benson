@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <title>Benson v3.2</title>
+  <title>Benson v3.3</title>
   <style>
     body {
       font-family: system-ui, sans-serif;
@@ -269,10 +269,9 @@
         " (Len: " + k.length + ")";
     }
 
-    function getGroqUrl() {
+    function getGroqBase() {
       const h = "api" + DOT + "groq" + DOT + "com";
-      const p = ["openai", "v1", "chat", "completions"].join(SLASH);
-      return "https:" + SLASH + SLASH + h + SLASH + p;
+      return "https:" + SLASH + SLASH + h + SLASH + "openai" + SLASH + "v1";
     }
 
     function getEndpoint(model, key) {
@@ -629,7 +628,7 @@
       const liveR = oscR ? oscR.frequency.value + " Hz" : "OFF";
       const liveLfo = lfo ? lfo.frequency.value + " Hz" : "OFF";
       return [
-        "=== BENSON v3.2 SELF-DIAGNOSTIC ===",
+        "=== BENSON v3.3 SELF-DIAGNOSTIC ===",
         "[1. CORE & INTEGRITY]",
         "  Script Active  : " + window.__bensonReady,
         "  Protocol       : " + window.location.protocol,
@@ -741,18 +740,25 @@
       if (key.startsWith("gsk_")) {
         chatTurns.push({ role: "user", content: q });
         try {
+          const base = getGroqBase();
+          const mr = await fetch(base + SLASH + "models", {
+            headers: { "Authorization": "Bearer " + key }
+          });
+          const md = await mr.json();
+          const list = (md && md.data) ? Object.values(md.data) : [];
+          const pick = list.find((m) => m.id &&
+            !m.id.includes("whisper") && !m.id.includes("guard") &&
+            !m.id.includes("tts"));
+          const modelId = (pick && pick.id) ? pick.id : "llama-3.1-8b-instant";
           const msgs = [{ role: "system", content: sys }]
             .concat(chatTurns.slice(-8));
-          const r = await fetch(getGroqUrl(), {
+          const r = await fetch(base + SLASH + "chat" + SLASH + "completions", {
             method: "POST",
             headers: {
               "Content-Type": "application/json",
               "Authorization": "Bearer " + key
             },
-            body: JSON.stringify({
-              model: "llama-3.3-70b-versatile",
-              messages: msgs
-            })
+            body: JSON.stringify({ model: modelId, messages: msgs })
           });
           const d = await r.json();
           if (d && d.error) throw new Error(d.error.message);
@@ -760,7 +766,7 @@
           const reply = (ch && ch.message && ch.message.content)
             ? ch.message.content.trim() : "";
           if (!reply) throw new Error("Empty response");
-          lastApiStatus = "OK (200) - Groq";
+          lastApiStatus = "OK (200) - Groq (" + modelId + ")";
           chatTurns.push({ role: "assistant", content: reply });
           finishReply(span, reply);
         } catch (err) {
