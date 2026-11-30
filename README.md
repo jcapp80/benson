@@ -7,6 +7,41 @@ A self-contained, single-file vintage terminal browser assistant combining conve
 
 ---
 
+## Quick Start (No Setup Required)
+
+1. Open **[https://github.io](https://github.io)**.
+2. Benson works **immediately** in **Standard Mode** with zero setup—you can turn on binaural frequencies, pink noise, the Gateway Focus timer, voice readout, and ask built-in reference questions right away.
+3. To unlock full conversational AI and the **Superphase** app-builder, follow the simple 2-minute guide below to add your own free AI key.
+
+---
+
+## How to Get & Add Your Free AI Key (Step-by-Step)
+
+To give Benson full AI intelligence without charging users or exposing private accounts, Benson lets you plug in your own **100% free API key** (think of it like a free personal library card that connects your browser to an AI brain).
+
+* **Cost:** **$0.00 (Completely Free)** — No credit card or payment info is ever asked for.
+* **Expiration:** **Never expires** (your free daily message allowance resets automatically every 24 hours).
+* **Privacy:** Your key is saved **only inside your own web browser**—nobody else visiting the website can see or use it.
+
+### Part 1: Create Your Free Key (Takes 1 Minute)
+1. Click here to open Groq's free key page: **[https://groq.com](https://groq.com)**
+2. Sign in using your **Google account**, **GitHub account**, or **Email address** (if using email, check your inbox for a 6-digit login code and type it in).
+3. Click the **Create API Key** button.
+4. Type **`Benson`** as the name, leave expiration set to **No expiration**, and click **Submit**.
+5. Click the **Copy** button next to your new key (it will start with the letters **`gsk_...`**). Keep this copied on your clipboard!
+
+### Part 2: Paste Your Key Into Benson (Takes 10 Seconds)
+1. Go back to **[https://github.io](https://github.io)**.
+2. In the top-right corner of the screen, click the **`[API KEY]`** button. A password box will appear.
+3. Click inside that box, right-click and choose **Paste** (or press **`Ctrl + V`** on Windows / **`Cmd + V`** on Mac).
+4. Click the **`SAVE`** button next to the box.
+5. You will see a green confirmation message: **`Groq Free Key (gsk_) saved... Advanced Mode + Superphase active`**, and a spinning **Yin-Yang** symbol will appear next to Benson's title.
+6. Type any question into the bottom bar and click **`EXECUTE`**!
+
+*(Tip: If you ever want to remove your key from the computer you are using, just click **`[KEY: ONLINE]`** → **`RESET`**.)*
+
+---
+
 ## Core Features
 
 ### 1. Retro Phosphor-Green & Navy Terminal Command Deck
@@ -14,7 +49,7 @@ A self-contained, single-file vintage terminal browser assistant combining conve
 * **Unambiguous Audio State Controls:** Clear `START AUDIO (OFF)` / `STOP AUDIO (Hz ON)` toggle paired with a live system status bar (`AUDIO STANDBY` vs. `AUDIO RUNNING`).
 
 ### 2. Dual-Engine AI & Offline Fallback
-* **Groq & Gemini Support:** Bring your own free API key (`gsk_...` from Groq using `allam-2-7b`, or `AIza...` / `AQ.` from Google using `gemini-2.5-flash`) stored locally in your browser's `localStorage`—never committed to the repository.
+* **Groq & Gemini Support:** Supports free keys from **Groq** (`gsk_...` using `allam-2-7b`) as well as **Google** (`AIza...` or `AQ.` using `gemini-2.5-flash`).
 * **Standard Offline Mode:** Works with zero API key using built-in reference knowledge (Nikola Tesla & Prof. John G. Trump, the 1983 CIA Gateway Process report, and the MIT BiDi Screen) plus live Wikipedia summary fallback.
 
 ### 3. Gateway Process & Hemi-Sync Focus Deck
@@ -33,14 +68,6 @@ A self-contained, single-file vintage terminal browser assistant combining conve
 * **Elder Sage Voice Presets:** Web Speech synthesis tuned for a calm, measured elder master delivery alongside Scholar, Warm Storyteller, and Neutral presets.
 * **Deductive Logic Mode:** Structures responses into crisp **Premise → Inference → Conclusion** steps.
 * **Self-Diagnostic & Session Export:** 1-click **[DIAG] → COPY DIAGNOSTIC REPORT** telemetry readout and timestamped `.txt` session archiving (including Superphase sandbox code).
-
----
-
-## Quick Start
-
-1. Open **[https://github.io](https://github.io)**.
-2. *(Optional)* Click **[API KEY]**, paste a free key from [Groq Console](https://groq.com) or [Google AI Studio](https://google.com), and click **SAVE**.
-3. Click **GATEWAY** to launch Hemi-Sync Focus states and prep guidance, **SUPERPHASE** to generate and run live mini-apps, or toggle **START AUDIO**, **LOGIC**, and **VOICE** in the command decks.
 
 ---
 
