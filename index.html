@@ -2,23 +2,22 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <title>BENSON v4.2 // RETRO TERMINAL</title>
+  <title>BENSON v4.3 // ARCANE TERMINAL</title>
   <style>
     * { box-sizing: border-box; }
     body {
       font-family: "Courier New", Courier, Consolas, monospace;
-      background: #030608;
-      background-image: linear-gradient(
-        rgba(18, 28, 42, 0.28) 50%,
-        rgba(0, 0, 0, 0.45) 50%
-      );
-      background-size: 100% 4px;
+      background: #020508;
+      background-image:
+        radial-gradient(circle at 50% 0%, #07192e 0%, #020508 72%),
+        linear-gradient(rgba(16, 30, 48, 0.25) 50%, rgba(0, 0, 0, 0.5) 50%);
+      background-size: 100% 100%, 100% 4px;
       color: #d1fae5;
       padding: 20px;
-      max-width: 920px;
+      max-width: 940px;
       margin: auto;
       font-size: 17px;
-      letter-spacing: 0.3px;
+      letter-spacing: 0.35px;
     }
     .topbar {
       display: flex;
@@ -26,34 +25,64 @@
       align-items: center;
       flex-wrap: wrap;
       gap: 12px;
-      border: 2px solid #1e3a5f;
-      background: #060d18;
+      border: 2px solid #1b3b64;
+      background: #050d1a;
+      box-shadow: 0 0 18px rgba(56, 189, 248, 0.12);
       padding: 12px 16px;
-      margin-bottom: 12px;
+      margin-bottom: 10px;
     }
     .brand { display: flex; align-items: center; gap: 14px; }
     h1 {
       color: #39ff88;
       margin: 0;
-      font-size: 1.75rem;
-      text-shadow: 0 0 8px rgba(57, 255, 136, 0.45);
+      font-size: 1.7rem;
+      text-shadow: 0 0 10px rgba(57, 255, 136, 0.5);
+    }
+    .sub-tag {
+      color: #38bdf8;
+      font-size: 0.78rem;
+      letter-spacing: 1.5px;
+      display: block;
     }
     #yinYang {
-      display: none;
       width: 40px;
       height: 40px;
-      animation: spin 10s linear infinite;
+      opacity: 0.55;
+      animation: spin 14s linear infinite;
+    }
+    #yinYang.ai-live {
+      opacity: 1;
+      filter: drop-shadow(0 0 6px #39ff88);
     }
     @keyframes spin {
       from { transform: rotate(0deg); }
       to { transform: rotate(360deg); }
     }
+    .glyph-box {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 4px 10px;
+      border: 1px solid #1e4068;
+      background: #030811;
+      cursor: pointer;
+    }
+    #mysticGlyph {
+      width: 34px;
+      height: 34px;
+      filter: drop-shadow(0 0 5px rgba(56, 189, 248, 0.55));
+    }
+    #glyphName {
+      color: #7dd3fc;
+      font-size: 0.78rem;
+      max-width: 110px;
+    }
     #status {
       color: #39ff88;
       font-weight: bold;
-      font-size: 0.95rem;
+      font-size: 0.92rem;
       padding: 8px 12px;
-      background: #040911;
+      background: #040a14;
       border-left: 4px solid #39ff88;
       margin-bottom: 12px;
     }
@@ -64,16 +93,16 @@
       margin-bottom: 12px;
     }
     .deck {
-      border: 2px solid #173052;
-      background: #071120;
+      border: 2px solid #163254;
+      background: #06101f;
       padding: 11px 14px;
     }
     .deck-label {
       color: #38bdf8;
-      font-size: 0.82rem;
+      font-size: 0.8rem;
       font-weight: bold;
       text-transform: uppercase;
-      letter-spacing: 1.2px;
+      letter-spacing: 1.4px;
       margin-bottom: 8px;
     }
     .row {
@@ -84,23 +113,21 @@
     }
     button, select, input, textarea {
       font-family: "Courier New", Courier, Consolas, monospace;
-      padding: 9px 13px;
+      padding: 9px 12px;
       border-radius: 2px;
-      border: 2px solid #264b78;
-      background: #0b192c;
+      border: 2px solid #234873;
+      background: #0a182b;
       color: #e2e8f0;
       font-weight: bold;
-      font-size: 0.95rem;
+      font-size: 0.92rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
     }
     button, select { cursor: pointer; }
     button:hover { border-color: #39ff88; color: #39ff88; }
-    button.active {
-      background: #064e3b;
-      border-color: #39ff88;
-      color: #39ff88;
-    }
-    button.adv-on {
-      background: #064e3b;
+    button.active, button.adv-on {
+      background: #053e2f;
       border-color: #39ff88;
       color: #39ff88;
     }
@@ -110,7 +137,7 @@
       color: #c7d2fe;
     }
     button.super-on {
-      background: #451a03;
+      background: #421903;
       border-color: #fbbf24;
       color: #fde68a;
     }
@@ -125,68 +152,141 @@
       color: #fecaca;
     }
     button:disabled, input:disabled { opacity: 0.5; }
+    .vu {
+      display: inline-flex;
+      align-items: flex-end;
+      gap: 2px;
+      height: 14px;
+      padding: 1px 2px;
+      background: #020508;
+      border: 1px solid #1e3a5f;
+    }
+    .vu i {
+      display: block;
+      width: 3px;
+      height: 3px;
+      background: #1e3a5f;
+      font-style: normal;
+    }
+    .vu.on i {
+      background: #39ff88;
+      box-shadow: 0 0 4px #39ff88;
+      animation: vuPulse 0.55s ease-in-out infinite alternate;
+    }
+    .vu.on i:nth-child(2) { animation-delay: 0.12s; }
+    .vu.on i:nth-child(3) { animation-delay: 0.28s; }
+    .vu.on i:nth-child(4) { animation-delay: 0.08s; }
+    .vu.on i:nth-child(5) { animation-delay: 0.21s; }
+    @keyframes vuPulse {
+      0% { height: 3px; }
+      100% { height: 12px; }
+    }
     .vol-wrap {
       display: flex;
       align-items: center;
       gap: 8px;
-      background: #0b192c;
-      border: 2px solid #264b78;
+      background: #0a182b;
+      border: 2px solid #234873;
       padding: 6px 12px;
     }
-    #vol { width: 100px; padding: 0; accent-color: #39ff88; }
-    #volPct { min-width: 42px; text-align: right; color: #39ff88; }
+    #vol { width: 95px; padding: 0; accent-color: #39ff88; }
+    #volPct { min-width: 40px; text-align: right; color: #39ff88; }
     #keyBox, #diagWrap, #superWrap, #gwWrap {
       display: none;
       margin-bottom: 12px;
       padding: 12px 14px;
-      background: #060e1a;
-      border: 2px solid #264b78;
+      background: #050d1a;
+      border: 2px solid #234873;
     }
     #diagWrap, #superWrap { border-color: #fbbf24; }
     #gwWrap { border-color: #22d3ee; }
-    #apiKey { flex: 1; background: #030608; color: #39ff88; }
-    #diagBox {
-      color: #fde68a;
-      font-size: 0.88rem;
-      white-space: pre-wrap;
-      line-height: 1.45;
-      margin-bottom: 10px;
+    .gw-grid {
+      display: grid;
+      grid-template-columns: 220px 1fr;
+      gap: 14px;
+      align-items: start;
+    }
+    @media (max-width: 680px) {
+      .gw-grid { grid-template-columns: 1fr; }
+    }
+    .skull-panel {
+      background: #02060c;
+      border: 2px solid #164e63;
+      padding: 10px;
+      text-align: center;
+    }
+    #skullSvg { width: 175px; height: 175px; }
+    .brain-zone {
+      fill: #0f2942;
+      stroke: #1e4976;
+      stroke-width: 1.5;
+      transition: all 0.3s ease;
+    }
+    .brain-zone.lit {
+      fill: #39ff88;
+      stroke: #a7f3d0;
+      filter: drop-shadow(0 0 8px #39ff88);
+    }
+    .brain-zone.lit-cyan {
+      fill: #22d3ee;
+      stroke: #cffafe;
+      filter: drop-shadow(0 0 8px #22d3ee);
+    }
+    #skullReadout {
+      color: #39ff88;
+      font-size: 0.78rem;
+      margin-top: 6px;
+      line-height: 1.35;
     }
     .panel-title { color: #fbbf24; font-weight: bold; margin-bottom: 8px; }
     .gw-title { color: #22d3ee; font-weight: bold; margin-bottom: 8px; }
     .gw-desc {
       color: #bae6fd;
-      font-size: 0.92rem;
+      font-size: 0.9rem;
       line-height: 1.5;
       margin: 8px 0 10px 0;
+      padding: 8px;
+      background: #02060c;
+      border: 1px solid #164e63;
     }
     #gwTimer {
-      font-size: 1.15rem;
+      font-size: 1.1rem;
       color: #39ff88;
       padding: 6px 12px;
-      background: #030608;
+      background: #020508;
       border: 2px solid #164e63;
     }
-    #spPrompt { flex: 1; background: #030608; color: #39ff88; }
+    #apiKey, #spPrompt {
+      flex: 1;
+      background: #020508;
+      color: #39ff88;
+    }
+    #diagBox {
+      color: #fde68a;
+      font-size: 0.86rem;
+      white-space: pre-wrap;
+      line-height: 1.45;
+      margin-bottom: 10px;
+    }
     #spCode {
       width: 100%;
-      height: 130px;
-      background: #030608;
+      height: 120px;
+      background: #020508;
       color: #39ff88;
-      font-size: 0.88rem;
+      font-size: 0.86rem;
       margin: 8px 0;
     }
     #spFrame {
       width: 100%;
       height: 240px;
-      border: 2px solid #264b78;
-      background: #030608;
+      border: 2px solid #234873;
+      background: #020508;
     }
     #chat {
-      background: #030608;
-      border: 2px solid #1e3a5f;
+      background: #020508;
+      border: 2px solid #1b3b64;
       padding: 16px;
-      height: 310px;
+      height: 300px;
       overflow-y: auto;
       white-space: pre-wrap;
       margin-bottom: 12px;
@@ -198,9 +298,9 @@
     #input {
       flex: 1;
       padding: 12px;
-      background: #030608;
+      background: #020508;
       color: #39ff88;
-      border: 2px solid #1e3a5f;
+      border: 2px solid #1b3b64;
     }
   </style>
   <script>
@@ -219,38 +319,55 @@
 <body>
   <div class="topbar">
     <div class="brand">
-      <h1>BENSON // v4.2</h1>
-      <svg id="yinYang" viewBox="0 0 100 100">
-        <circle cx="50" cy="50" r="48" fill="#39ff88"
+      <div>
+        <h1>BENSON // v4.3</h1>
+        <span class="sub-tag">ARCANE NOOSPHERIC TERMINAL</span>
+      </div>
+      <svg id="yinYang" viewBox="0 0 100 100" title="Taoist Balance">
+        <circle cx="50" cy="50" r="47" fill="#39ff88"
           stroke="#38bdf8" stroke-width="3" />
-        <path d="M50,2 A48,48 0 0,1 50,98 A24,24 0 0,1 50,50
-          A24,24 0 0,0 50,2 Z" fill="#060d18" />
-        <circle cx="50" cy="26" r="7" fill="#060d18" />
+        <path d="M50,2 A47,47 0 0,1 50,98 A23.5,23.5 0 0,1 50,50
+          A23.5,23.5 0 0,0 50,2 Z" fill="#050d1a" />
+        <circle cx="50" cy="26" r="7" fill="#050d1a" />
         <circle cx="50" cy="74" r="7" fill="#39ff88" />
       </svg>
+      <div id="glyphWrap" class="glyph-box" title="Click to cycle symbol">
+        <svg id="mysticGlyph" viewBox="0 0 100 100"></svg>
+        <span id="glyphName">SEED OF LIFE</span>
+      </div>
     </div>
     <div class="row">
       <button id="btnKey" type="button">[API KEY]</button>
       <button id="btnDiag" type="button">[DIAG]</button>
     </div>
   </div>
-  <div id="status">BOOTING TERMINAL... CLICK [DIAG] IF HALTED.</div>
+  <div id="status">INITIALIZING ARCANE CONSOLE...</div>
   <div class="decks">
     <div class="deck">
       <div class="deck-label">01 // Binaural & Frequency Synthesizer</div>
       <div class="row">
-        <button id="btnAudio" type="button">START AUDIO (OFF)</button>
+        <button id="btnAudio" type="button">
+          <span id="lblAudio">START AUDIO (OFF)</span>
+          <span id="vuAudio" class="vu"><i></i><i></i><i></i><i></i><i></i></span>
+        </button>
         <select id="freq">
-          <option value="1.5">1.5 Hz (Focus 21 / Delta)</option>
+          <option value="0.9">0.9 Hz (Focus 27 / The Park)</option>
+          <option value="1.5">1.5 Hz (Focus 21 / Bridge State)</option>
           <option value="2.5">2.5 Hz (Focus 15 / No-Time)</option>
-          <option value="4">4 Hz (Focus 12 / Deep Theta)</option>
-          <option value="7.5" selected>7.5 Hz (Focus 10 / Theta)</option>
-          <option value="10">10 Hz (Focus 3 / Alpha)</option>
-          <option value="18">18 Hz (Beta)</option>
-          <option value="40">40 Hz (Gamma)</option>
+          <option value="4">4.0 Hz (Focus 12 / Expanded)</option>
+          <option value="7.5" selected>7.5 Hz (Focus 10 / Mind Awake)</option>
+          <option value="10">10.0 Hz (Focus 3 / Coherence)</option>
+          <option value="18">18.0 Hz (Beta / Alert Focus)</option>
+          <option value="40">40.0 Hz (Gamma / Insight)</option>
         </select>
-        <button id="btnBeat" type="button">BEAT: OFF</button>
-        <button id="btnNoise" type="button">PINK NOISE: OFF</button>
+        <button id="btnBeat" type="button">
+          <span id="lblBeat">BEAT: OFF</span>
+          <span id="vuBeat" class="vu"><i></i><i></i><i></i><i></i><i></i></span>
+        </button>
+        <button id="btnNoise" type="button">
+          <span id="lblNoise">PINK NOISE: OFF</span>
+          <span id="vuNoise" class="vu"><i></i><i></i><i></i><i></i><i></i></span>
+        </button>
         <label class="vol-wrap">
           VOL
           <input id="vol" type="range" min="0" max="1" step="0.01"
@@ -260,11 +377,14 @@
       </div>
     </div>
     <div class="deck">
-      <div class="deck-label">02 // Voice, Logic & Workspace Modules</div>
+      <div class="deck-label">02 // Voice, Gateway & Arcane Modules</div>
       <div class="row">
-        <button id="btnVoice" type="button">VOICE: OFF</button>
+        <button id="btnVoice" type="button">
+          <span id="lblVoice">VOICE: OFF</span>
+          <span id="vuVoice" class="vu"><i></i><i></i><i></i><i></i><i></i></span>
+        </button>
         <select id="voiceStyle"></select>
-        <button id="btnGateway" type="button">GATEWAY</button>
+        <button id="btnGateway" type="button">GATEWAY WORKBOOK</button>
         <button id="btnLogic" type="button">LOGIC: OFF</button>
         <button id="btnSuper" type="button">SUPERPHASE</button>
         <button id="btnExport" type="button">EXPORT</button>
@@ -274,26 +394,65 @@
   </div>
   <div id="gwWrap">
     <div class="gw-title">
-      &gt; GATEWAY PROCESS // HEMI-SYNC FOCUS STATES & PREP PROTOCOL
+      &gt; GATEWAY WORKBOOK // CRANIAL RESONANCE & HEMI-SYNC PROTOCOLS
     </div>
-    <div class="row">
-      <button type="button" data-gw="10">Focus 3 (10 Hz)</button>
-      <button type="button" data-gw="7.5">Focus 10 (7.5 Hz)</button>
-      <button type="button" data-gw="4">Focus 12 (4 Hz)</button>
-      <button type="button" data-gw="2.5">Focus 15 (2.5 Hz)</button>
-      <button type="button" data-gw="1.5">Focus 21 (1.5 Hz)</button>
-    </div>
-    <div id="gwDesc" class="gw-desc">
-      PREP SEQUENCE: 1) Energy Conversion Box (lock away physical worries)
-      -&gt; 2) Resonant Tuning (deep breathing & vocal humming) -&gt; 3) REBAL
-      (Resonant Energy Balloon) -&gt; 4) Affirmation -&gt; Enter Focus State.
-    </div>
-    <div class="row">
-      <button id="btnGwPrep" type="button" class="gw-on">
-        GUIDE PREP STEPS
-      </button>
-      <button id="btnGwTimer" type="button">START 10M TIMER</button>
-      <span id="gwTimer">10:00</span>
+    <div class="gw-grid">
+      <div class="skull-panel">
+        <svg id="skullSvg" viewBox="0 0 200 200">
+          <path d="M55,145 L55,118 C34,104 28,74 42,48 C56,22 92,14 126,22
+            C160,30 176,62 168,96 C163,115 150,126 142,135 L142,165
+            L112,165 L112,150 L85,150 L85,165 L55,165 Z"
+            fill="none" stroke="#38bdf8" stroke-width="2.5" />
+          <circle cx="136" cy="86" r="11" fill="#04101e"
+            stroke="#38bdf8" stroke-width="2" />
+          <path d="M156,102 L166,114 L152,116" fill="none"
+            stroke="#38bdf8" stroke-width="2" />
+          <line x1="92" y1="150" x2="92" y2="165" stroke="#38bdf8" />
+          <line x1="104" y1="150" x2="104" y2="165" stroke="#38bdf8" />
+          <path id="zoneSync" class="brain-zone"
+            d="M64,52 C78,30 116,28 138,44 C122,56 84,58 64,52 Z" />
+          <path id="zoneAlpha" class="brain-zone"
+            d="M46,66 C48,54 62,48 84,54 C80,72 62,80 46,66 Z" />
+          <path id="zoneTheta" class="brain-zone"
+            d="M84,56 C108,52 134,54 146,68 C134,86 98,88 80,76 Z" />
+          <path id="zoneDelta" class="brain-zone"
+            d="M74,82 C94,86 114,88 122,106 L96,136 L78,132 L82,104 Z" />
+        </svg>
+        <div id="skullReadout">
+          ACTIVE: 7.5 Hz (FOCUS 10)<br />REGION: LIMBIC / THETA CORE
+        </div>
+      </div>
+      <div>
+        <div class="row">
+          <button type="button" data-gw="10">Focus 3</button>
+          <button type="button" data-gw="7.5">Focus 10</button>
+          <button type="button" data-gw="4">Focus 12</button>
+          <button type="button" data-gw="2.5">Focus 15</button>
+          <button type="button" data-gw="1.5">Focus 21</button>
+          <button type="button" data-gw="0.9">Focus 27</button>
+        </div>
+        <div class="row" style="margin-top:8px;">
+          <select id="gwTool">
+            <option value="prep">Wave I: Prep (Box, Tuning, REBAL, Affirmation)</option>
+            <option value="ebt">Wave II: Energy Bar Tool (EBT) & Color Breathing</option>
+            <option value="bodymap">Wave II: Living Body Map (Scan & Balance)</option>
+            <option value="pattern">Wave II/III: Focus 12 Problem Solving & Patterning</option>
+            <option value="nvc">Wave IV: Non-Verbal Communication (NVC) & 5 Questions</option>
+            <option value="cia">1983 CIA Report: Frequency Following & Hologram</option>
+          </select>
+        </div>
+        <div id="gwDesc" class="gw-desc">
+          Select a Focus state to tune audio & illuminate cranial resonance,
+          or pick a Workbook Protocol below and click TRANSMIT PROTOCOL.
+        </div>
+        <div class="row">
+          <button id="btnGwSend" type="button" class="gw-on">
+            TRANSMIT PROTOCOL
+          </button>
+          <button id="btnGwTimer" type="button">START 10M TIMER</button>
+          <span id="gwTimer">10:00</span>
+        </div>
+      </div>
     </div>
   </div>
   <div id="superWrap">
@@ -302,10 +461,11 @@
     </div>
     <div class="row">
       <input id="spPrompt" type="text"
-        placeholder="Describe a mini-app, visualizer, or tool to build..." />
+        placeholder="Describe a visualizer, timer, or tool to build..." />
       <button id="btnSpGen" type="button" class="super-on">
         GENERATE & RUN
       </button>
+      <button id="btnSpDemo" type="button">LOAD DEMO</button>
       <button id="btnSpRun" type="button" class="active">RUN CODE</button>
       <button id="btnSpSave" type="button">DOWNLOAD .HTML</button>
     </div>
@@ -335,14 +495,23 @@
     window.__bensonReady = true;
     const $ = (id) => document.getElementById(id);
     const status = $("status"), yinYang = $("yinYang");
+    const glyphWrap = $("glyphWrap"), mysticGlyph = $("mysticGlyph");
+    const glyphName = $("glyphName");
     const chat = $("chat"), input = $("input"), form = $("form");
     const btnAsk = $("btnAsk"), btnAudio = $("btnAudio");
-    const btnBeat = $("btnBeat"), btnNoise = $("btnNoise");
+    const lblAudio = $("lblAudio"), vuAudio = $("vuAudio");
+    const btnBeat = $("btnBeat"), lblBeat = $("lblBeat");
+    const vuBeat = $("vuBeat"), btnNoise = $("btnNoise");
+    const lblNoise = $("lblNoise"), vuNoise = $("vuNoise");
     const vol = $("vol"), volPct = $("volPct"), freq = $("freq");
-    const btnVoice = $("btnVoice"), voiceStyle = $("voiceStyle");
+    const btnVoice = $("btnVoice"), lblVoice = $("lblVoice");
+    const vuVoice = $("vuVoice"), voiceStyle = $("voiceStyle");
     const btnGateway = $("btnGateway"), gwWrap = $("gwWrap");
-    const gwDesc = $("gwDesc"), btnGwPrep = $("btnGwPrep");
-    const btnGwTimer = $("btnGwTimer"), gwTimer = $("gwTimer");
+    const gwTool = $("gwTool"), gwDesc = $("gwDesc");
+    const btnGwSend = $("btnGwSend"), btnGwTimer = $("btnGwTimer");
+    const gwTimer = $("gwTimer"), skullReadout = $("skullReadout");
+    const zoneSync = $("zoneSync"), zoneAlpha = $("zoneAlpha");
+    const zoneTheta = $("zoneTheta"), zoneDelta = $("zoneDelta");
     const btnLogic = $("btnLogic"), btnSuper = $("btnSuper");
     const btnExport = $("btnExport"), btnClear = $("btnClear");
     const btnKey = $("btnKey"), btnDiag = $("btnDiag");
@@ -351,8 +520,9 @@
     const apiKey = $("apiKey"), btnSave = $("btnSave");
     const btnResetKey = $("btnResetKey"), superWrap = $("superWrap");
     const spPrompt = $("spPrompt"), btnSpGen = $("btnSpGen");
-    const btnSpRun = $("btnSpRun"), btnSpSave = $("btnSpSave");
-    const spCode = $("spCode"), spFrame = $("spFrame");
+    const btnSpDemo = $("btnSpDemo"), btnSpRun = $("btnSpRun");
+    const btnSpSave = $("btnSpSave"), spCode = $("spCode");
+    const spFrame = $("spFrame");
 
     const NL = String.fromCharCode(10);
     const CR = String.fromCharCode(13);
@@ -363,7 +533,7 @@
     const STORAGE_KEY = "benson_v3_key";
 
     let voiceOn = false, beatOn = false, noiseOn = false;
-    let logicOn = false;
+    let logicOn = false, glyphIdx = 0;
     let chatTurns = new Array();
     let lastTtsStatus = "Idle";
     let lastApiStatus = "Not called yet";
@@ -372,16 +542,56 @@
     let ctx = null, oscL = null, oscR = null;
     let master = null, pulse = null, lfo = null, lfoGain = null;
     let noiseNode = null, noiseGain = null;
+    const MYSTIC_SYMBOLS = [
+      {
+        name: "SEED OF LIFE",
+        svg: '<circle cx="50" cy="50" r="44" fill="none" stroke="#38bdf8" stroke-width="2"/><circle cx="50" cy="50" r="15" fill="none" stroke="#39ff88" stroke-width="2"/><circle cx="50" cy="35" r="15" fill="none" stroke="#39ff88" stroke-width="2"/><circle cx="50" cy="65" r="15" fill="none" stroke="#39ff88" stroke-width="2"/><circle cx="37" cy="42.5" r="15" fill="none" stroke="#39ff88" stroke-width="2"/><circle cx="63" cy="42.5" r="15" fill="none" stroke="#39ff88" stroke-width="2"/><circle cx="37" cy="57.5" r="15" fill="none" stroke="#39ff88" stroke-width="2"/><circle cx="63" cy="57.5" r="15" fill="none" stroke="#39ff88" stroke-width="2"/>'
+      },
+      {
+        name: "HARMONIC STAR",
+        svg: '<circle cx="50" cy="50" r="44" fill="none" stroke="#38bdf8" stroke-width="2"/><polygon points="50,10 85,70 15,70" fill="none" stroke="#39ff88" stroke-width="2.2"/><polygon points="50,90 85,30 15,30" fill="none" stroke="#22d3ee" stroke-width="2.2"/><circle cx="50" cy="50" r="6" fill="#39ff88"/>'
+      },
+      {
+        name: "SOLAR COMPASS",
+        svg: '<circle cx="50" cy="50" r="42" fill="none" stroke="#38bdf8" stroke-width="2"/><circle cx="50" cy="50" r="16" fill="none" stroke="#39ff88" stroke-width="2.5"/><line x1="50" y1="6" x2="50" y2="26" stroke="#39ff88" stroke-width="2.5"/><line x1="50" y1="74" x2="50" y2="94" stroke="#39ff88" stroke-width="2.5"/><line x1="6" y1="50" x2="26" y2="50" stroke="#39ff88" stroke-width="2.5"/><line x1="74" y1="50" x2="94" y2="50" stroke="#39ff88" stroke-width="2.5"/>'
+      },
+      {
+        name: "LOTUS AWAKENING",
+        svg: '<circle cx="50" cy="50" r="44" fill="none" stroke="#38bdf8" stroke-width="2"/><path d="M50,18 C64,38 64,62 50,78 C36,62 36,38 50,18 Z" fill="none" stroke="#39ff88" stroke-width="2.2"/><path d="M24,42 C42,42 52,58 50,78 C32,72 22,58 24,42 Z" fill="none" stroke="#22d3ee" stroke-width="2"/><path d="M76,42 C58,42 48,58 50,78 C68,72 78,58 76,42 Z" fill="none" stroke="#22d3ee" stroke-width="2"/>'
+      },
+      {
+        name: "ETERNAL LOOP",
+        svg: '<circle cx="50" cy="50" r="44" fill="none" stroke="#38bdf8" stroke-width="2"/><path d="M26,50 C26,34 44,34 50,50 C56,66 74,66 74,50 C74,34 56,34 50,50 C44,66 26,66 26,50 Z" fill="none" stroke="#39ff88" stroke-width="3"/>'
+      }
+    ];
+
+    function renderMysticGlyph() {
+      const item = MYSTIC_SYMBOLS[glyphIdx % MYSTIC_SYMBOLS.length];
+      mysticGlyph.innerHTML = item.svg;
+      glyphName.textContent = item.name;
+    }
+    renderMysticGlyph();
+    glyphWrap.onclick = () => {
+      glyphIdx++;
+      renderMysticGlyph();
+    };
+    setInterval(() => {
+      glyphIdx++;
+      renderMysticGlyph();
+    }, 5000);
     const BASE_PROMPT = [
       "You are Benson, a concise, wise AI assistant (2-4 sentences).",
       "Keep these facts as silent background context unless asked:",
       "Nikola Tesla pioneered AC power and wireless RF; in 1943",
       "MIT Prof. John G. Trump reviewed his papers for the FBI;",
       "the 1983 CIA Gateway Process report (Lt. Col. McDonnell)",
-      "examines Hemi-Sync frequency-following response, Energy",
-      "Conversion Box, Resonant Tuning, REBAL, Focus 3 (coherence),",
-      "Focus 10 (mind awake/body asleep), Focus 12 (expanded),",
-      "Focus 15 (no-time), and Focus 21 (bridge state);",
+      "and Monroe Gateway Workbook cover Hemi-Sync frequency-following",
+      "response, Energy Conversion Box, Resonant Tuning, REBAL,",
+      "Affirmation, Focus 3 (coherence), Focus 10 (mind awake/body",
+      "asleep), Focus 12 (expanded awareness), Energy Bar Tool (EBT),",
+      "Color Breathing, Living Body Map, Problem Solving, Patterning,",
+      "Focus 15 (no-time), Focus 21 (bridge), Focus 27 (The Park),",
+      "and Non-Verbal Communication (NVC);",
       "the MIT BiDi Screen uses a coded-aperture mask for depth."
     ].join(" ");
 
@@ -393,44 +603,70 @@
 
     const SUPER_PROMPT = [
       "You are Benson's Superphase code generator.",
-      "Output ONLY a complete, self-contained HTML document",
-      "(with inline CSS and JS) that runs inside a sandboxed",
-      "iframe on a dark background (#030608) with bright text.",
-      "Do not include markdown fences or explanations—only HTML."
+      "Write in English ONLY. Output ONLY a complete, self-contained",
+      "HTML document (with inline CSS and JS) that runs inside a",
+      "sandboxed iframe on a dark background (#020508) with bright",
+      "green/cyan graphics. No markdown fences or chatter."
     ].join(" ");
 
     const GW_NOTES = {
-      "10": "Focus 3 (10 Hz Alpha): Synchronizes left and right brain hemispheres into coherent brainwave balance.",
-      "7.5": "Focus 10 (7.5 Hz Theta): 'Mind Awake, Body Asleep' — deep physical relaxation while keeping conscious awareness sharp.",
-      "4": "Focus 12 (4 Hz Deep Theta): State of expanded awareness and heightened intuition beyond physical sensory input.",
+      "10": "Focus 3 (10.0 Hz Alpha): Synchronizes left and right hemispheres into coherent brainwave balance.",
+      "7.5": "Focus 10 (7.5 Hz Theta): 'Mind Awake, Body Asleep' — deep physical relaxation while keeping awareness sharp.",
+      "4": "Focus 12 (4.0 Hz Deep Theta): Expanded awareness beyond physical senses for intuition, patterning, and problem solving.",
       "2.5": "Focus 15 (2.5 Hz Delta-Theta): 'No-Time' state — deep stillness transcending linear time perception.",
-      "1.5": "Focus 21 (1.5 Hz Deep Delta): 'Bridge State' at the frontier of perceptual awareness."
+      "1.5": "Focus 21 (1.5 Hz Deep Delta): 'Bridge State' at the frontier between physical space-time and non-physical awareness.",
+      "0.9": "Focus 27 (0.9 Hz Sub-Delta): 'The Park' — high-coherence restorative reception and gathering center."
+    };
+    const GW_PROTOCOLS = {
+      "prep": "WAVE I PREPARATORY SEQUENCE: 1) Energy Conversion Box: Visualize a heavy chest and lock inside all physical worries, distractions, and daily concerns. 2) Resonant Tuning: Inhale deeply, draw fresh energy up to the crown, and exhale with a steady vocal hum to vibrate and align cranial resonance. 3) REBAL (Resonant Energy Balloon): Exhale bright energy out the top of your head, curving down around your body into a protective sphere re-entering at your feet. 4) Gateway Affirmation: State clearly that you are more than your physical body and seek only constructive wisdom.",
+      "ebt": "WAVE II ENERGY BAR TOOL (EBT) & COLOR BREATHING: Visualize a cylinder of bright white light in your hand; charge it until it hums with radiant power, using it as a conduit to focus, balance, or direct energy. Pair with Color Breathing: inhale Green to soothe emotional tension, Red for physical vitality, and Purple for restorative cellular healing.",
+      "bodymap": "WAVE II LIVING BODY MAP: In Focus 10 or 12, project a luminous silhouette outline of your physical body in front of you. Scan for dim or stagnant areas, then overlay radiant white and purple light from your Energy Bar Tool to harmonize and restore equilibrium.",
+      "pattern": "WAVE II/III FOCUS 12 PATTERNING & PROBLEM SOLVING: Enter Focus 12 expanded awareness. For Problem Solving, place a clear question at the center of your awareness and release attachment, observing symbolic or intuitive impressions. For Patterning, visualize your desired outcome as already realized in the present, charge it with calm emotional certainty, and release it outward.",
+      "nvc": "WAVE IV NON-VERBAL COMMUNICATION (NVC) & FIVE QUESTIONS: In Focus 12, communicate via holistic thought-balls—compressed packets of imagery, emotion, and knowing rather than words. Contemplate the Five Questions: Who am I? Where and who was I before physical existence? What is my purpose now? What action can I take? What is the most important message I can receive?",
+      "cia": "1983 CIA GATEWAY PROCESS ANALYSIS (LT. COL. MCDONNELL): Explains Hemi-Sync via the Frequency Following Response (FFR), where stereo binaural beats phase-lock left and right cortical hemispheres. Quietening the body's bifurcation echo allows brainwave resonance to entrain with deeper fields described in the holographic model of consciousness."
     };
 
-    function firstOf(arr) {
-      if (!arr || typeof arr.length !== "number" || arr.length === 0) {
-        return null;
+    function updateSkullVisual(hz) {
+      zoneSync.classList.remove("lit", "lit-cyan");
+      zoneAlpha.classList.remove("lit", "lit-cyan");
+      zoneTheta.classList.remove("lit", "lit-cyan");
+      zoneDelta.classList.remove("lit", "lit-cyan");
+      let region = "LIMBIC / THETA CORE";
+      if (hz >= 18) {
+        zoneSync.classList.add("lit-cyan");
+        zoneAlpha.classList.add("lit");
+        region = "PREFRONTAL CORTEX (BETA/GAMMA)";
+      } else if (hz >= 10) {
+        zoneSync.classList.add("lit");
+        zoneAlpha.classList.add("lit-cyan");
+        region = "BILATERAL COHERENCE (FOCUS 3)";
+      } else if (hz >= 4) {
+        zoneTheta.classList.add("lit");
+        zoneSync.classList.add("lit-cyan");
+        region = "LIMBIC & EXPANDED THETA (F10/F12)";
+      } else {
+        zoneDelta.classList.add("lit");
+        zoneTheta.classList.add("lit-cyan");
+        region = "DEEP BRAINSTEM & BRIDGE (F15-F27)";
       }
+      skullReadout.innerHTML = "ACTIVE: " + hz + " Hz<br />" + region;
+    }
+    function firstOf(arr) {
+      if (!arr || typeof arr.length !== "number" || arr.length === 0) return null;
       return Object.values(arr).shift();
     }
-
     function secondOf(arr) {
-      if (!arr || typeof arr.length !== "number" || arr.length < 2) {
-        return null;
-      }
+      if (!arr || typeof arr.length !== "number" || arr.length < 2) return null;
       const c = Object.values(arr);
       c.shift();
       return c.shift();
     }
-
     function getLogGain() {
       const r = parseFloat(vol.value);
       return r * r;
     }
-
     function extractCleanKey(raw) {
-      const c = raw.split(" ").join("").split(NL).join("")
-        .split(CR).join("").trim();
+      const c = raw.split(" ").join("").split(NL).join("").split(CR).join("").trim();
       const i0 = c.indexOf("gsk_");
       if (i0 !== -1) return c.slice(i0);
       const i1 = c.indexOf("AIza");
@@ -439,7 +675,6 @@
       if (i2 !== -1) return c.slice(i2);
       return c;
     }
-
     function getKeyType(k) {
       if (!k) return "None";
       if (k.startsWith("gsk_")) return "Groq Free Key (gsk_)";
@@ -447,28 +682,24 @@
       if (k.startsWith("AQ.")) return "Vertex Express Key (AQ.)";
       return "Custom Key";
     }
-
     function maskKey(k) {
       if (!k) return "None";
       if (k.length < 10) return "Short (Len: " + k.length + ")";
-      return k.slice(0, 6) + "..." + k.slice(-4) +
-        " (Len: " + k.length + ")";
+      return k.slice(0, 6) + "..." + k.slice(-4) + " (Len: " + k.length + ")";
     }
-
     function getGroqBase() {
       const h = "api" + DOT + "groq" + DOT + "com";
       return "https:" + SLASH + SLASH + h + SLASH + "openai" + SLASH + "v1";
     }
-
     function getEndpoint(model, key) {
       const g = "googleapis" + DOT + "com";
       const parts = key.startsWith("AQ" + DOT)
         ? ["aiplatform" + DOT + g, "v1", "publishers", "google", "models"]
         : ["generativelanguage" + DOT + g, "v1beta", "models"];
       const path = parts.join(SLASH) + SLASH + model;
-      return "https:" + SLASH + SLASH + path +
-        ":generateContent?key=" + encodeURIComponent(key);
+      return "https:" + SLASH + SLASH + path + ":generateContent?key=" + encodeURIComponent(key);
     }
+
     function populateVoiceMenu() {
       const prev = voiceStyle.value;
       voiceStyle.innerHTML = "";
@@ -490,9 +721,7 @@
 
     if ("speechSynthesis" in window) {
       window.speechSynthesis.getVoices();
-      window.speechSynthesis.onvoiceschanged = () => {
-        window.speechSynthesis.getVoices();
-      };
+      window.speechSynthesis.onvoiceschanged = () => window.speechSynthesis.getVoices();
     }
 
     try {
@@ -506,22 +735,21 @@
       const hasKey = kv.length > 0;
       btnKey.textContent = hasKey ? "[KEY: ONLINE]" : "[API KEY]";
       btnKey.classList.toggle("adv-on", hasKey);
-      yinYang.style.display = hasKey ? "block" : "none";
+      yinYang.classList.toggle("ai-live", hasKey);
       populateVoiceMenu();
+      updateSkullVisual(parseFloat(freq.value));
       const aud = ctx ? "AUDIO RUNNING (" + freq.value + " Hz)" : "AUDIO STANDBY";
       status.style.color = "#39ff88";
       status.textContent = (hasKey
-        ? "SYS ONLINE // AI + GATEWAY + SUPERPHASE // "
-        : "SYS ONLINE // STANDARD + GATEWAY MODE // ") + aud;
+        ? "ARCANE LINK ACTIVE // AI + GATEWAY + SUPERPHASE // "
+        : "LOCAL CONSOLE // STANDARD + GATEWAY // ") + aud;
     }
     syncAdvancedMode();
-
     btnKey.onclick = () => {
       const open = keyBox.style.display === "flex";
       keyBox.style.display = open ? "none" : "flex";
       if (!open) apiKey.focus();
     };
-
     btnSave.onclick = () => {
       const ext = extractCleanKey(apiKey.value);
       apiKey.value = ext;
@@ -531,41 +759,33 @@
       } catch (e) {}
       syncAdvancedMode();
       keyBox.style.display = "none";
-      if (!ext) addLine("Benson", "No key. Standard Mode active.");
-      else addLine("Benson", getKeyType(ext) + " saved (" +
-        maskKey(ext) + "). Advanced Mode + Superphase active.");
+      if (!ext) addLine("Benson", "No key. Local Console Mode active.");
+      else addLine("Benson", getKeyType(ext) + " saved (" + maskKey(ext) + "). Arcane Link online.");
       input.focus();
     };
-
     btnResetKey.onclick = () => {
       apiKey.value = "";
       try { localStorage.removeItem(STORAGE_KEY); } catch (e) {}
       syncAdvancedMode();
       keyBox.style.display = "none";
-      addLine("Benson", "API key cleared. Standard Mode active.");
+      addLine("Benson", "API key cleared. Local Console Mode active.");
       input.focus();
     };
-
     btnLogic.onclick = () => {
       logicOn = !logicOn;
       btnLogic.textContent = logicOn ? "LOGIC: ON" : "LOGIC: OFF";
       btnLogic.classList.toggle("logic-on", logicOn);
-      addLine("Benson", logicOn
-        ? "Deductive Logic Mode enabled."
-        : "Deductive Logic Mode disabled.");
+      addLine("Benson", logicOn ? "Deductive Logic Mode enabled." : "Deductive Logic Mode disabled.");
       input.focus();
     };
-
     btnExport.onclick = () => {
       const lines = new Array();
-      for (const node of chat.children) {
-        lines.push(node.textContent);
-      }
+      for (const node of chat.children) lines.push(node.textContent);
       const header = [
-        "=== BENSON v4.2 TERMINAL SESSION EXPORT ===",
+        "=== BENSON v4.3 ARCANE TERMINAL EXPORT ===",
         "Exported : " + new Date().toLocaleString(),
         "Frequency: " + freq.value + " Hz | Logic: " + (logicOn ? "ON" : "OFF"),
-        "===========================================",
+        "==========================================",
         ""
       ].join(NL);
       let body = header + lines.join(NL + NL);
@@ -581,8 +801,9 @@
       a.click();
       document.body.removeChild(a);
       setTimeout(() => URL.revokeObjectURL(url), 1000);
-      addLine("Benson", "Session exported (" + lines.length + " messages saved to .txt).");
+      addLine("Benson", "Session exported (" + lines.length + " entries archived).");
     };
+
     function pickBrowserVoice(voices, preset) {
       if (!voices || !voices.length) return null;
       const arr = Object.values(voices);
@@ -603,32 +824,23 @@
     function say(txt) {
       if (!voiceOn) return;
       if ("speechSynthesis" in window) window.speechSynthesis.cancel();
-      const clean = txt.split("*").join("").split(HASH).join("")
-        .split("_").join("").trim();
+      const clean = txt.split("*").join("").split(HASH).join("").split("_").join("").trim();
       if (!("speechSynthesis" in window)) {
         lastTtsStatus = "Unsupported in browser";
         return;
       }
       const u = new SpeechSynthesisUtterance(clean);
       const preset = voiceStyle.value;
-      const voices = window.speechSynthesis.getVoices();
-      const chosen = pickBrowserVoice(voices, preset);
+      const chosen = pickBrowserVoice(window.speechSynthesis.getVoices(), preset);
       if (chosen) u.voice = chosen;
-      if (preset === "sage") {
-        u.pitch = 0.72; u.rate = 0.84;
-      } else if (preset === "scholar") {
-        u.pitch = 0.90; u.rate = 0.92;
-      } else if (preset === "warm") {
-        u.pitch = 0.82; u.rate = 0.95;
-      } else {
-        u.pitch = 1.0; u.rate = 1.0;
-      }
+      if (preset === "sage") { u.pitch = 0.72; u.rate = 0.84; }
+      else if (preset === "scholar") { u.pitch = 0.90; u.rate = 0.92; }
+      else if (preset === "warm") { u.pitch = 0.82; u.rate = 0.95; }
+      else { u.pitch = 1.0; u.rate = 1.0; }
       u.volume = Math.min(1, Math.max(0.05, parseFloat(vol.value)));
       window.speechSynthesis.speak(u);
-      lastTtsStatus = "Browser TTS (" + preset +
-        (chosen ? ": " + chosen.name : "") + ")";
+      lastTtsStatus = "Browser TTS (" + preset + (chosen ? ": " + chosen.name : "") + ")";
     }
-
     function addLine(who, txt) {
       const div = document.createElement("div");
       div.className = "msg";
@@ -646,20 +858,21 @@
 
     btnVoice.onclick = () => {
       voiceOn = !voiceOn;
-      btnVoice.textContent = voiceOn ? "VOICE: ON" : "VOICE: OFF";
+      lblVoice.textContent = voiceOn ? "VOICE: ON" : "VOICE: OFF";
       btnVoice.classList.toggle("active", voiceOn);
+      vuVoice.classList.toggle("on", voiceOn);
       if (!voiceOn) {
         if ("speechSynthesis" in window) window.speechSynthesis.cancel();
         lastTtsStatus = "Muted (Voice OFF)";
       } else addLine("Benson", "Voice subsystem online.");
       input.focus();
     };
-
     voiceStyle.onchange = () => {
       if (voiceOn) addLine("Benson", "Voice profile updated.");
     };
 
     function syncBeat() {
+      vuBeat.classList.toggle("on", beatOn && Boolean(ctx));
       if (!ctx || !pulse || !lfoGain) return;
       if (ctx.state === "suspended") ctx.resume();
       const now = ctx.currentTime;
@@ -668,14 +881,12 @@
       pulse.gain.setValueAtTime(beatOn ? 0.55 : 1.0, now);
       lfoGain.gain.setValueAtTime(beatOn ? 0.45 : 0.0, now);
     }
-
     function syncNoise() {
+      vuNoise.classList.toggle("on", noiseOn && Boolean(ctx));
       if (!ctx || !noiseGain) return;
       if (ctx.state === "suspended") ctx.resume();
-      noiseGain.gain.setTargetAtTime(noiseOn ? 0.14 : 0.0,
-        ctx.currentTime, 0.04);
+      noiseGain.gain.setTargetAtTime(noiseOn ? 0.14 : 0.0, ctx.currentTime, 0.04);
     }
-
     function applyFrequency(hz) {
       freq.value = String(hz);
       syncAdvancedMode();
@@ -685,7 +896,7 @@
         oscL.frequency.setValueAtTime(200, now);
         oscR.frequency.setValueAtTime(200 + hz, now);
         if (lfo) lfo.frequency.setValueAtTime(hz, now);
-        btnAudio.textContent = "STOP AUDIO (" + hz + " Hz ON)";
+        lblAudio.textContent = "STOP AUDIO (" + hz + " Hz ON)";
       }
     }
     freq.onchange = () => applyFrequency(parseFloat(freq.value));
@@ -695,12 +906,12 @@
       try { localStorage.setItem("benson_v3_vol", vol.value); } catch (e) {}
       if (ctx && master) {
         if (ctx.state === "suspended") ctx.resume();
-        master.gain.setTargetAtTime(getLogGain() * 0.45,
-          ctx.currentTime, 0.02);
+        master.gain.setTargetAtTime(getLogGain() * 0.45, ctx.currentTime, 0.02);
       }
     }
     applyVolume();
     vol.oninput = applyVolume;
+
     function buildPinkNoise(ac) {
       const sz = 2 * ac.sampleRate;
       const buf = ac.createBuffer(1, sz, ac.sampleRate);
@@ -733,8 +944,7 @@
       pulse = ctx.createGain();
       master = ctx.createGain();
       master.gain.setValueAtTime(0.0001, ctx.currentTime);
-      master.gain.setTargetAtTime(getLogGain() * 0.45,
-        ctx.currentTime, 0.04);
+      master.gain.setTargetAtTime(getLogGain() * 0.45, ctx.currentTime, 0.04);
       oscL = ctx.createOscillator();
       oscR = ctx.createOscillator();
       oscL.frequency.setValueAtTime(200, ctx.currentTime);
@@ -755,69 +965,65 @@
       pulse.connect(master);
       master.connect(ctx.destination);
       oscL.start(); oscR.start(); lfo.start(); noiseNode.start();
-      syncBeat(); syncNoise();
-      btnAudio.textContent = "STOP AUDIO (" + hz + " Hz ON)";
+      lblAudio.textContent = "STOP AUDIO (" + hz + " Hz ON)";
       btnAudio.classList.add("active");
-      syncAdvancedMode();
+      vuAudio.classList.add("on");
+      syncBeat(); syncNoise(); syncAdvancedMode();
     }
-
     btnAudio.onclick = () => {
       if (!ctx) {
         startAudioEngine();
       } else {
-        try {
-          oscL.stop(); oscR.stop(); lfo.stop(); noiseNode.stop();
-          ctx.close();
-        } catch (e) {}
+        try { oscL.stop(); oscR.stop(); lfo.stop(); noiseNode.stop(); ctx.close(); } catch (e) {}
         ctx = null; oscL = null; oscR = null; lfo = null;
         noiseNode = null; noiseGain = null;
-        btnAudio.textContent = "START AUDIO (OFF)";
+        lblAudio.textContent = "START AUDIO (OFF)";
         btnAudio.classList.remove("active");
+        vuAudio.classList.remove("on");
+        vuBeat.classList.remove("on");
+        vuNoise.classList.remove("on");
         syncAdvancedMode();
       }
       input.focus();
     };
-
     btnBeat.onclick = () => {
       beatOn = !beatOn;
-      btnBeat.textContent = beatOn ? "BEAT: ON" : "BEAT: OFF";
+      lblBeat.textContent = beatOn ? "BEAT: ON" : "BEAT: OFF";
       btnBeat.classList.toggle("active", beatOn);
       syncBeat();
       input.focus();
     };
-
     btnNoise.onclick = () => {
       noiseOn = !noiseOn;
-      btnNoise.textContent = noiseOn ? "PINK NOISE: ON" : "PINK NOISE: OFF";
+      lblNoise.textContent = noiseOn ? "PINK NOISE: ON" : "PINK NOISE: OFF";
       btnNoise.classList.toggle("active", noiseOn);
       syncNoise();
       input.focus();
     };
+
     btnGateway.onclick = () => {
       const open = gwWrap.style.display === "block";
       gwWrap.style.display = open ? "none" : "block";
       btnGateway.classList.toggle("gw-on", !open);
     };
-
     for (const btn of gwWrap.querySelectorAll("button[data-gw]")) {
       btn.onclick = () => {
         const hz = btn.getAttribute("data-gw");
         applyFrequency(parseFloat(hz));
         beatOn = true; noiseOn = true;
-        btnBeat.textContent = "BEAT: ON"; btnBeat.classList.add("active");
-        btnNoise.textContent = "PINK NOISE: ON";
-        btnNoise.classList.add("active");
+        lblBeat.textContent = "BEAT: ON"; btnBeat.classList.add("active");
+        lblNoise.textContent = "PINK NOISE: ON"; btnNoise.classList.add("active");
         startAudioEngine();
         syncBeat(); syncNoise();
         gwDesc.textContent = GW_NOTES[hz] || "";
-        addLine("Benson", GW_NOTES[hz] + " (Audio, Beat & Pink Noise active).");
+        addLine("Benson", GW_NOTES[hz] + " (Binaural, Beat & Pink Noise engaged).");
       };
     }
-
-    btnGwPrep.onclick = () => {
-      addLine("Benson", "Gateway Prep: 1) Visualize placing physical concerns inside your Energy Conversion Box. 2) Breathe deeply with Resonant Tuning. 3) Surround yourself in your protective Resonant Energy Balloon (REBAL). 4) State your Gateway Affirmation and enter Focus 10.");
+    btnGwSend.onclick = () => {
+      const p = GW_PROTOCOLS[gwTool.value] || "";
+      gwDesc.textContent = p;
+      addLine("Benson", p);
     };
-
     btnGwTimer.onclick = () => {
       if (gwInterval) {
         clearInterval(gwInterval); gwInterval = null;
@@ -834,15 +1040,14 @@
         if (gwSeconds <= 0) {
           clearInterval(gwInterval); gwInterval = null;
           btnGwTimer.textContent = "START 10M TIMER";
-          addLine("Benson", "10-minute Gateway Focus session complete.");
+          addLine("Benson", "10-minute Gateway Focus cycle complete.");
         }
       }, 1000);
     };
-
     btnClear.onclick = () => {
       chat.innerHTML = "";
       chatTurns = new Array();
-      addLine("Benson", "Terminal buffer cleared. Ready.");
+      addLine("Benson", "Terminal buffer cleared. Standing by.");
       input.focus();
     };
 
@@ -853,17 +1058,13 @@
         const msgs = [{ role: "system", content: sys }].concat(messages);
         const r = await fetch(base + SLASH + "chat" + SLASH + "completions", {
           method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-            "Authorization": "Bearer " + key
-          },
+          headers: { "Content-Type": "application/json", "Authorization": "Bearer " + key },
           body: JSON.stringify({ model: modelId, messages: msgs })
         });
         const d = await r.json();
         if (d && d.error) throw new Error(d.error.message);
         const ch = firstOf(d && d.choices);
-        const txt = (ch && ch.message && ch.message.content)
-          ? ch.message.content.trim() : "";
+        const txt = (ch && ch.message && ch.message.content) ? ch.message.content.trim() : "";
         return { text: txt, tag: "Groq (" + modelId + ")" };
       }
       const gTurns = messages.map((m) => ({
@@ -874,10 +1075,7 @@
       const r = await fetch(url, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          system_instruction: { parts: [{ text: sys }] },
-          contents: gTurns
-        })
+        body: JSON.stringify({ system_instruction: { parts: [{ text: sys }] }, contents: gTurns })
       });
       const d = await r.json();
       if (d && d.error) throw new Error(d.error.message);
@@ -892,7 +1090,6 @@
       btnSuper.classList.toggle("super-on", !open);
       if (!open) spPrompt.focus();
     };
-
     function runSuperCode() {
       const code = spCode.value.trim();
       if (!code) return;
@@ -900,7 +1097,6 @@
       lastSuperStatus = "Running (" + code.length + " chars)";
     }
     btnSpRun.onclick = runSuperCode;
-
     btnSpSave.onclick = () => {
       const code = spCode.value.trim();
       if (!code) return;
@@ -910,27 +1106,86 @@
       a.download = "superphase_app_" + Date.now() + ".html";
       a.click();
     };
-
+    btnSpDemo.onclick = () => {
+      spCode.value = [
+        "<!DOCTYPE html><html><body style='margin:0;background:#020508;overflow:hidden'>",
+        "<canvas id='c'></canvas><script>",
+        "const c=document.getElementById('c'),x=c.getContext('2d');let t=0;",
+        "function r(){c.width=innerWidth;c.height=innerHeight;}r();onresize=r;",
+        "function loop(){x.fillStyle='rgba(2,5,8,0.14)';x.fillRect(0,0,c.width,c.height);",
+        "for(let i=0;i<12;i++){const a=t+i*0.52;const rad=55+Math.sin(t*2+i)*26;",
+        "x.strokeStyle=i%2?'#39ff88':'#38bdf8';x.beginPath();",
+        "x.arc(c.width/2+Math.cos(a)*45,c.height/2+Math.sin(a)*45,rad,0,6.28);x.stroke();}",
+        "t+=0.025;requestAnimationFrame(loop);}loop();<\/script></body></html>"
+      ].join(NL);
+      runSuperCode();
+      lastSuperStatus = "Demo Visualizer Active";
+      addLine("Benson", "Superphase Cymatics demo visualizer loaded.");
+    };
     btnSpGen.onclick = async () => {
       const req = spPrompt.value.trim();
       const key = apiKey.value.trim();
       if (!req) return;
-      if (!key) {
-        addLine("Benson", "Add an API key first to use Superphase.");
-        return;
-      }
+      if (!key) { addLine("Benson", "Add an API key first to use Superphase."); return; }
       btnSpGen.disabled = true;
       btnSpGen.textContent = "BUILDING...";
       lastSuperStatus = "Generating...";
       try {
-        const res = await callAiDirect(SUPER_PROMPT,
-          [{ role: "user", content: req }], key);
+        const res = await callAiDirect(SUPER_PROMPT, [{ role: "user", content: req }], key);
+            btnSuper.onclick = () => {
+      const open = superWrap.style.display === "block";
+      superWrap.style.display = open ? "none" : "block";
+      btnSuper.classList.toggle("super-on", !open);
+      if (!open) spPrompt.focus();
+    };
+    function runSuperCode() {
+      const code = spCode.value.trim();
+      if (!code) return;
+      spFrame.srcdoc = code;
+      lastSuperStatus = "Running (" + code.length + " chars)";
+    }
+    btnSpRun.onclick = runSuperCode;
+    btnSpSave.onclick = () => {
+      const code = spCode.value.trim();
+      if (!code) return;
+      const blob = new Blob([code], { type: "text/html" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "superphase_app_" + Date.now() + ".html";
+      a.click();
+    };
+    btnSpDemo.onclick = () => {
+      spCode.value = [
+        "<!DOCTYPE html><html><body style='margin:0;background:#020508;overflow:hidden'>",
+        "<canvas id='c'></canvas><script>",
+        "const c=document.getElementById('c'),x=c.getContext('2d');let t=0;",
+        "function r(){c.width=innerWidth;c.height=innerHeight;}r();onresize=r;",
+        "function loop(){x.fillStyle='rgba(2,5,8,0.14)';x.fillRect(0,0,c.width,c.height);",
+        "for(let i=0;i<12;i++){const a=t+i*0.52;const rad=55+Math.sin(t*2+i)*26;",
+        "x.strokeStyle=i%2?'#39ff88':'#38bdf8';x.beginPath();",
+        "x.arc(c.width/2+Math.cos(a)*45,c.height/2+Math.sin(a)*45,rad,0,6.28);x.stroke();}",
+        "t+=0.025;requestAnimationFrame(loop);}loop();<\/script></body></html>"
+      ].join(NL);
+      runSuperCode();
+      lastSuperStatus = "Demo Visualizer Active";
+      addLine("Benson", "Superphase Cymatics demo visualizer loaded.");
+    };
+    btnSpGen.onclick = async () => {
+      const req = spPrompt.value.trim();
+      const key = apiKey.value.trim();
+      if (!req) return;
+      if (!key) { addLine("Benson", "Add an API key first to use Superphase."); return; }
+      btnSpGen.disabled = true;
+      btnSpGen.textContent = "BUILDING...";
+      lastSuperStatus = "Generating...";
+      try {
+        const res = await callAiDirect(SUPER_PROMPT, [{ role: "user", content: req }], key);
         let code = res.text;
-        const fence = TICK + TICK + TICK;
-        if (code.startsWith(fence)) {
-          code = code.split(NL).slice(1).join(NL);
-          if (code.endsWith(fence)) code = code.slice(0, -3).trim();
-        }
+        const iDoc = code.toLowerCase().indexOf("<!doctype");
+        const iHtml = code.toLowerCase().indexOf("<html");
+        const start = iDoc !== -1 ? iDoc : iHtml;
+        const end = code.toLowerCase().lastIndexOf("</html>");
+        if (start !== -1 && end !== -1) code = code.slice(start, end + 7);
         spCode.value = code;
         runSuperCode();
         lastSuperStatus = "OK (" + res.tag + ")";
@@ -946,29 +1201,24 @@
 
     function buildDiagReport() {
       const kv = apiKey.value.trim();
-      const errs = window.__bensonErrors.length
-        ? window.__bensonErrors.join(" | ") : "None";
+      const errs = window.__bensonErrors.length ? window.__bensonErrors.join(" | ") : "None";
       const liveL = oscL ? oscL.frequency.value + " Hz" : "OFF";
       const liveR = oscR ? oscR.frequency.value + " Hz" : "OFF";
       const liveLfo = lfo ? lfo.frequency.value + " Hz" : "OFF";
       return [
-        "=== BENSON v4.2 RETRO TERMINAL DIAGNOSTIC ===",
+        "=== BENSON v4.3 ARCANE TERMINAL DIAGNOSTIC ===",
         "[1. CORE & INTEGRITY]",
         "  Script Active  : " + window.__bensonReady,
         "  Protocol       : " + window.location.protocol,
-        "  Logic / Super  : " + (logicOn ? "ON" : "OFF") +
-          " | " + lastSuperStatus,
+        "  Logic / Super  : " + (logicOn ? "ON" : "OFF") + " | " + lastSuperStatus,
         "[2. API & ADVANCED MODE]",
         "  Key Status     : " + getKeyType(kv) + " | " + maskKey(kv),
         "  Last API Call  : " + lastApiStatus,
         "[3. AUDIO & BINAURAL ENGINE]",
         "  Audio State    : " + (ctx ? ctx.state : "OFF"),
-        "  Preset / Beat  : " + freq.value + " Hz | Beat: " +
-          (beatOn ? "ON" : "OFF") + " | Noise: " + (noiseOn ? "ON" : "OFF"),
-        "  Oscillators    : L=" + liveL + " | R=" + liveR +
-          " | LFO=" + liveLfo,
-        "  Volume / Log   : " + Math.round(parseFloat(vol.value) * 100) +
-          "% (Effective: " + Math.round(getLogGain() * 100) + "%)",
+        "  Preset / Beat  : " + freq.value + " Hz | Beat: " + (beatOn ? "ON" : "OFF") + " | Noise: " + (noiseOn ? "ON" : "OFF"),
+        "  Oscillators    : L=" + liveL + " | R=" + liveR + " | LFO=" + liveLfo,
+        "  Volume / Log   : " + Math.round(parseFloat(vol.value) * 100) + "% (Effective: " + Math.round(getLogGain() * 100) + "%)",
         "[4. VOICE & TTS ENGINE]",
         "  Voice / Style  : " + voiceOn + " | " + voiceStyle.value,
         "  Last TTS       : " + lastTtsStatus,
@@ -984,7 +1234,6 @@
       diagBox.textContent = buildDiagReport();
       diagWrap.style.display = "block";
     };
-
     btnCopyDiag.onclick = async () => {
       const txt = buildDiagReport();
       diagBox.textContent = txt;
@@ -992,11 +1241,8 @@
         await navigator.clipboard.writeText(txt);
         btnCopyDiag.textContent = "COPIED!";
         setTimeout(() => { btnCopyDiag.textContent = "COPY DIAGNOSTIC REPORT"; }, 1800);
-      } catch (e) {
-        btnCopyDiag.textContent = "SELECT & COPY ABOVE";
-      }
+      } catch (e) { btnCopyDiag.textContent = "SELECT & COPY ABOVE"; }
     };
-
     function finishReply(span, text) {
       span.textContent = text;
       say(text);
@@ -1011,13 +1257,20 @@
       let ans = "";
       if (low.includes("tesla") || low.includes("john g. trump")) {
         ans = "Nikola Tesla pioneered AC power and wireless RF. In 1943, MIT Prof. John G. Trump reviewed Tesla's impounded papers for the FBI.";
-      } else if (low.includes("gateway") || low.includes("hemi-sync") ||
-                 low.includes("rebal") || low.includes("focus 10")) {
-        ans = "The 1983 CIA Gateway Process report details Hemi-Sync hemisphere synchronization, Energy Conversion Box, Resonant Tuning, REBAL, and Focus 10 (mind awake, body asleep) through Focus 21.";
+      } else if (low.includes("gateway") || low.includes("hemi-sync") || low.includes("rebal") || low.includes("focus")) {
+        ans = GW_PROTOCOLS.prep;
+      } else if (low.includes("energy bar") || low.includes("ebt") || low.includes("color breathing")) {
+        ans = GW_PROTOCOLS.ebt;
+      } else if (low.includes("body map")) {
+        ans = GW_PROTOCOLS.bodymap;
+      } else if (low.includes("patterning") || low.includes("problem solving")) {
+        ans = GW_PROTOCOLS.pattern;
+      } else if (low.includes("nvc") || low.includes("five questions")) {
+        ans = GW_PROTOCOLS.nvc;
       } else if (low.includes("bidi") || low.includes("coded-aperture")) {
         ans = "The MIT BiDi Screen alternates between display mode and a coded-aperture optical mask to capture depth.";
       } else if (low === "hi" || low === "hello" || low === "hey") {
-        ans = "Hello. Terminal ready—how can I assist?";
+        ans = "Arcane terminal online. How may I assist?";
       } else if (low.includes("time")) {
         ans = "System time is " + new Date().toLocaleTimeString() + ".";
       } else if (low.includes("date") || low.includes("today")) {
@@ -1025,15 +1278,13 @@
       }
       if (ans) { finishReply(span, ans); return; }
       const wp = "https:" + SLASH + SLASH + "en" + DOT + "wikipedia" + DOT + "org";
-      const u1 = wp + "/w/api.php?action=opensearch&search=" +
-        encodeURIComponent(low) + "&limit=1&format=json&origin=*";
+      const u1 = wp + "/w/api.php?action=opensearch&search=" + encodeURIComponent(low) + "&limit=1&format=json&origin=*";
       fetch(u1)
         .then((r) => r.json())
         .then((d) => {
           const t = firstOf(secondOf(d));
           if (!t) throw new Error();
-          return fetch(wp + "/api/rest_v1/page/summary/" +
-            encodeURIComponent(t));
+          return fetch(wp + "/api/rest_v1/page/summary/" + encodeURIComponent(t));
         })
         .then((r) => r.json())
         .then((d) => {
@@ -1042,9 +1293,7 @@
           const pts = ex.split(". ");
           finishReply(span, pts.slice(0, 2).join(". ") + ".");
         })
-        .catch(() => {
-          finishReply(span, "No exact offline match. Add an API key for full AI.");
-        });
+        .catch(() => finishReply(span, "No exact local match. Add an API key for full AI."));
     }
 
     form.onsubmit = async (e) => {
@@ -1058,7 +1307,7 @@
       const span = addLine("Benson", "Thinking...");
       const key = apiKey.value.trim();
       if (!key) {
-        lastApiStatus = "Standard Mode (No Key)";
+        lastApiStatus = "Local Console Mode (No Key)";
         offlineReply(q, span);
         return;
       }
@@ -1079,8 +1328,9 @@
       }
     };
 
-    addLine("Benson", "BENSON v4.2 RETRO TERMINAL ONLINE. Ready for commands.");
+    addLine("Benson", "BENSON v4.3 ARCANE TERMINAL ONLINE. All subsystems standing by.");
   </script>
   <!-- END_MARKER -->
 </body>
 </html>
+
