@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>BENSON v5.1 // CLOAKING CEPHALOPOD TERMINAL</title>
+  <title>BENSON v5.2 // CLOAKING CEPHALOPOD TERMINAL</title>
   <style>
     * { box-sizing: border-box; image-rendering: pixelated; }
     html { overflow-y: scroll; scroll-behavior: smooth; }
@@ -53,9 +53,10 @@
     }
     #yinYang:hover { opacity: 1; filter: drop-shadow(0 0 9px #38bdf8); }
     #yinYang.ai-live { opacity: 1; filter: drop-shadow(0 0 7px #2ee673); }
-    #yinYang.yy-burst {
-      animation: spin 0.45s linear infinite;
-      filter: drop-shadow(0 0 16px #f59e0b) drop-shadow(0 0 10px #2ee673);
+    #yinYang.yy-active {
+      opacity: 1;
+      animation: spin 0.65s linear infinite;
+      filter: drop-shadow(0 0 14px #f59e0b) drop-shadow(0 0 8px #2ee673);
     }
     @keyframes spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
     .glyph-box {
@@ -137,13 +138,13 @@
     }
     .mix-strip input[type="range"] { width: 64px; padding: 0; accent-color: #2ee673; box-shadow: none; border: none; }
     .mix-mute { padding: 2px 6px; font-size: 0.68rem; box-shadow: none; }
-    #keyBox, #diagWrap, #superWrap, #gwWrap, #gw2Wrap, #qrngWrap, #treeWrap, #fractalWrap, #portalMusicWrap, #browserWrap, #doomWrap, #fortWrap {
+    #keyBox, #diagWrap, #superWrap, #gwWrap, #gw2Wrap, #qrngWrap, #treeWrap, #fractalWrap, #portalMusicWrap, #browserWrap, #doomWrap, #fortWrap, #mufonWrap {
       display: none; margin-bottom: 12px; padding: 12px 14px;
       background: #030914; border: 4px solid #20446e; box-shadow: 4px 4px 0 #081322;
     }
     #diagWrap, #superWrap, #fortWrap, #treeWrap { border-color: #f59e0b; }
     #gwWrap, #gw2Wrap, #qrngWrap { border-color: #22d3ee; }
-    #fractalWrap, #browserWrap, #portalMusicWrap { border-color: #38bdf8; }
+    #fractalWrap, #browserWrap, #portalMusicWrap, #mufonWrap { border-color: #38bdf8; }
     #doomWrap { border-color: #ef4444; }
     #fractalCanvas, #portalCanvas {
       width: 100%; height: 175px; display: block; background: #010306;
@@ -219,35 +220,39 @@
     #octoDock {
       position: fixed; bottom: 8px; left: 50%; transform: translateX(-50%);
       z-index: 999; text-align: center; cursor: pointer; user-select: none;
-      width: 150px; transition: opacity 0.9s ease-in-out, transform 0.55s ease;
+      width: 150px; transition: opacity 1.4s ease-in-out, transform 0.9s ease;
     }
-    #octoDock.cloaked { opacity: 0.08; filter: blur(1px) drop-shadow(0 0 8px #38bdf8); }
+    #octoDock.cloaked { opacity: 0.08; filter: blur(1.5px) drop-shadow(0 0 12px #38bdf8); }
     #octoSvg {
-      width: 125px; height: 98px; overflow: visible;
-      animation: octoFloat 2.6s ease-in-out infinite alternate;
-      filter: drop-shadow(0 0 5px #38bdf8);
+      width: 125px; height: 96px; overflow: visible;
+      animation: octoFloat 5.6s ease-in-out infinite alternate;
+      filter: drop-shadow(0 0 7px #38bdf8);
     }
-    #octoSvg.dancing { animation: octoDance 0.36s ease-in-out infinite alternate !important; }
-    @keyframes octoFloat { 0% { transform: translate(-7px, 0px) rotate(-5deg); } 100% { transform: translate(7px, -6px) rotate(5deg); } }
-    @keyframes octoDance { 0% { transform: scale(1.06, 0.92) rotate(-10deg); } 100% { transform: scale(0.94, 1.08) rotate(10deg); } }
+    #octoSvg.dancing { animation: octoDance 0.65s ease-in-out infinite alternate !important; }
+    @keyframes octoFloat {
+      0% { transform: translate(-8px, 1px) rotate(-4deg); }
+      50% { transform: translate(0px, -8px) rotate(1deg); }
+      100% { transform: translate(8px, -2px) rotate(4deg); }
+    }
+    @keyframes octoDance { 0% { transform: scale(1.05, 0.94) rotate(-8deg); } 100% { transform: scale(0.95, 1.06) rotate(8deg); } }
     #octoBubble {
       display: none; background: #02060d; color: #f59e0b; border: 3px solid #ef4444;
       box-shadow: 3px 3px 0 #000; padding: 3px 8px; font-size: 0.88rem;
       font-weight: bold; margin-bottom: 2px; letter-spacing: 1px;
     }
     .ink-px { fill: #020408; stroke: #22d3ee; stroke-width: 1.8; opacity: 0; }
-    .ink-px.puff { animation: inkCloud 2.4s ease-out forwards; }
+    .ink-px.puff { animation: inkCloud 3.2s ease-out forwards; }
     @keyframes inkCloud {
       0% { opacity: 1; transform: translate(0, 0) scale(1); }
       45% { opacity: 0.95; transform: translate(-16px, -18px) scale(1.8); }
       100% { opacity: 0; transform: translate(-32px, -38px) scale(2.6); }
     }
-    .octo-part { transition: transform 1.4s cubic-bezier(0.2, 0.8, 0.3, 1), opacity 1.4s ease-out; }
+    .octo-part { transition: transform 1.6s cubic-bezier(0.2, 0.8, 0.3, 1), opacity 1.6s ease-out; }
     #octoPortalRing {
       position: fixed; width: 140px; height: 140px; border-radius: 50%;
       border: 5px solid #22d3ee; box-shadow: 0 0 28px #2ee673, inset 0 0 22px #a855f7;
       pointer-events: none; z-index: 998; display: none;
-      animation: portalPulse 0.4s ease-in-out infinite alternate;
+      animation: portalPulse 0.55s ease-in-out infinite alternate;
     }
     @keyframes portalPulse { 0% { transform: scale(0.75); opacity: 0.6; } 100% { transform: scale(1.18); opacity: 1; } }
     #nanoOverlay { position: fixed; inset: 0; pointer-events: none; z-index: 1300; display: none; opacity: 1; transition: opacity 1.8s ease-out; }
@@ -261,14 +266,12 @@
     }
     #mobileDeckBar { display: none; gap: 6px; flex-wrap: wrap; margin-bottom: 10px; }
     #mobileExitBtn { display: none; position: fixed; top: 8px; right: 8px; z-index: 1500; background: #3b0707; border-color: #ef4444; color: #fecaca; }
-    /* Tablet (iPad / Landscape Phone: 681px - 1024px) */
     @media (max-width: 1024px) {
       body { padding: 12px 12px 110px 12px; font-size: 15px; }
       .main-stage { grid-template-columns: 215px 1fr; }
       .gw-grid { grid-template-columns: 195px 1fr; }
       button, select { padding: 10px 11px; min-height: 40px; }
     }
-    /* Phone (<= 680px) */
     @media (max-width: 680px) {
       #mobileDeckBar { display: flex; }
       .gw-grid, .main-stage, .doom-grid { grid-template-columns: 1fr; }
@@ -300,9 +303,9 @@
       var open = w.style.display === "block";
       w.style.display = open ? "none" : "block";
       if (!open) {
-        var ids = new Array("octoDock", "gwWrap", "gw2Wrap", "qrngWrap", "superWrap", "fractalCanvas", "portalCanvas", "nanoOverlay");
+        var ids = new Array("octoDock", "gwWrap", "gw2Wrap", "qrngWrap", "mufonWrap", "superWrap", "fractalCanvas", "portalCanvas", "nanoOverlay");
         var domOk = ids.map(function (id) { return id + ":" + (document.getElementById(id) ? "OK" : "MISSING"); }).join(" | ");
-        b.textContent = "=== BENSON v5.1 SELF-HEALING DIAGNOSTIC ===\n"
+        b.textContent = "=== BENSON v5.2 SELF-HEALING DIAGNOSTIC ===\n"
           + "Main Script Ready : " + window.__bensonReady + "\n"
           + "Runtime Errors    : " + (window.__bensonErrors.length ? window.__bensonErrors.join(" ; ") : "None") + "\n"
           + "Octopus Instances : " + document.querySelectorAll("#octoDock").length + "\n"
@@ -319,14 +322,14 @@
   <div class="topbar">
     <div class="brand">
       <div>
-        <h1>BENSON // v5.1</h1>
+        <h1>BENSON // v5.2</h1>
         <span class="sub-tag">CLOAKING CEPHALOPOD TERMINAL</span>
         <div class="ai-beacon" title="Machine-to-Machine Telemetry Beacon Active">
           <span class="ai-led"></span>
           <span>ARTIFICIAL INTELLIGENCE SIGNALER // TX</span>
         </div>
       </div>
-      <svg id="yinYang" viewBox="0 0 100 100" title="Click for Frequency Roulette">
+      <svg id="yinYang" viewBox="0 0 100 100" title="Toggle Yin-Yang Frequency Engine">
         <circle cx="50" cy="50" r="47" fill="#2ee673" stroke="#38bdf8" stroke-width="3" />
         <path d="M50,2 A47,47 0 0,1 50,98 A23.5,23.5 0 0,1 50,50 A23.5,23.5 0 0,0 50,2 Z" fill="#030812" />
         <circle cx="50" cy="26" r="7" fill="#030812" />
@@ -339,13 +342,14 @@
     </div>
     <div class="row">
       <button id="btnRearrange" type="button">REARRANGE UI</button>
+      <button id="btnResetUi" type="button">RESET UI</button>
       <button id="btnFortune" type="button" class="btn-win-amber">FORTUNE</button>
       <button id="btnDoom" type="button" class="btn-win-red">DOOMSDAY CLOCK</button>
       <button id="btnKey" type="button">[API KEY]</button>
       <button id="btnDiag" type="button" class="btn-win-amber" onclick="window.toggleDiag()">[DIAG]</button>
     </div>
   </div>
-  <div id="status">INITIALIZING OBSIDIAN CONSOLE v5.1...</div>
+  <div id="status">INITIALIZING OBSIDIAN CONSOLE v5.2...</div>
   <div id="mobileDeckBar">
     <button type="button" data-fs="deck01">[AUDIO]</button>
     <button type="button" data-fs="deck02">[SYSTEMS]</button>
@@ -385,13 +389,14 @@
       </div>
     </div>
     <div id="deck02" class="deck">
-      <div class="deck-label">02 // Voice, Browser, Gateways I & II, Quantum & Lab Subsystems</div>
+      <div class="deck-label">02 // Voice, Browser, Gateways I & II, MUFON, Quantum & Lab Subsystems</div>
       <div class="row">
         <button id="btnVoice" type="button"><span id="lblVoice">VOICE: OFF</span><span id="vuVoice" class="vu"><i></i><i></i><i></i><i></i><i></i></span></button>
         <select id="voiceStyle"></select>
         <button id="btnBrowser" type="button" class="btn-win-sky">TEXT BROWSER</button>
         <button id="btnGateway" type="button" class="btn-win-gw">GATEWAY WORKBOOK</button>
         <button id="btnGateway2" type="button" class="btn-win-gw">GATEWAY II (CIA)</button>
+        <button id="btnMufon" type="button" class="btn-win-sky">MUFON UAP</button>
         <button id="btnQrng" type="button" class="btn-win-gw">QUANTUM RNG</button>
         <button id="btnTree" type="button" class="btn-win-amber">PROMPT TREE</button>
         <button id="btnNano" type="button" class="btn-win-gw">NANO ORB</button>
@@ -440,6 +445,21 @@
         <div class="gw-desc">Maintained since 1947 by the Bulletin of the Atomic Scientists, the Doomsday Clock tracks existential global risk from nuclear weapons, climate disruption, and emerging technologies.</div>
         <button id="btnDoomAsk" type="button" class="danger">ANALYZE THREAT HORIZON WITH BENSON</button>
       </div>
+    </div>
+  </div>
+  <div id="mufonWrap">
+    <div class="gw-title">&gt; MUFON // MUTUAL UAP NETWORK & ANOMALY FIELD PORTAL</div>
+    <div class="gw-desc">Connects to MUFON (Mutual UFO Network — est. 1969) resources and runs structured UAP sighting classification (observable kinematics, EM interference, and radar/visual corroboration).</div>
+    <div class="row">
+      <select id="mufonClass">
+        <option value="orb">Class I: Luminous Plasma / Nocturnal Orb</option>
+        <option value="triangle">Class II: Silent Black Triangle (Low-Altitude)</option>
+        <option value="tictac">Class III: Hypersonic Tic-Tac / Instantaneous Acceleration</option>
+        <option value="transmedium">Class IV: Transmedium Air-to-Water Craft</option>
+      </select>
+      <button id="btnMufonAnalyze" type="button" class="btn-win-sky">ANALYZE WITH BENSON</button>
+      <button id="btnMufonFeed" type="button" class="btn-win-gw">FETCH MUFON VIA LYNX-NET</button>
+      <a href="https://mufon.com" target="_blank" rel="noopener" style="color:#2ee673;font-weight:bold;padding:8px 10px;border:3px solid #164e3f;background:#041514;text-decoration:none;">OPEN MUFON.COM &gt;</a>
     </div>
   </div>
   <div id="browserWrap">
@@ -532,7 +552,7 @@
             <path d="M88,154 L132,154 M94,146 L94,164 M102,146 L102,164 M110,146 L110,164 M118,146 L118,164 M126,146 L126,164" stroke="#22d3ee" stroke-width="2" />
           </g>
         </svg>
-        <div id="skull2Readout">TONE: 7.5 Hz // STANDBY<br />VENTRICLE & HEMISPHERES LOCKED</div>
+        <div id="skull2Readout">TONE: 7.5 Hz // TARGETED<br />LIMBIC & LEFT THETA BRIDGE</div>
       </div>
       <div>
         <div class="row">
@@ -543,7 +563,7 @@
           <button type="button" data-gw2="obe" class="btn-win-gw">5. 2877.3 CPS OBE VECTOR</button>
           <button type="button" data-gw2="multifocus" class="btn-win-gw">6. TRI-FOCUS TIME-SPACE</button>
         </div>
-        <div id="gw2Desc" class="gw-desc">Select a 1983 CIA Gateway Process module above. Tones rotate the cranial model, pulse the ventricles, and couple directly into the Bio-Field wireframe.</div>
+        <div id="gw2Desc" class="gw-desc">Select a 1983 CIA Gateway Process module above. Tones rotate the cranial model, pulse the exact brain region affected, and couple into the Bio-Field wireframe.</div>
         <div class="row"><button id="btnGw2Ask" type="button" class="gw-on">TRANSMIT TO BENSON & BIO-FIELD</button></div>
       </div>
     </div>
@@ -628,7 +648,7 @@
   <div id="octoPortalRing"></div>
   <div id="octoDock" title="Obsidian Cephalopod">
     <div id="octoBubble">@!#?@!</div>
-    <svg id="octoSvg" viewBox="0 0 140 112">
+    <svg id="octoSvg" viewBox="0 0 140 105">
       <rect id="ink1" class="ink-px" x="34" y="54" width="9" height="9" />
       <rect id="ink2" class="ink-px" x="20" y="42" width="12" height="12" />
       <rect id="ink3" class="ink-px" x="42" y="36" width="8" height="8" />
@@ -643,12 +663,12 @@
       <ellipse id="octoHead" class="octo-part" cx="72" cy="38" rx="22" ry="19" fill="#04070e" stroke="#38bdf8" stroke-width="3" />
       <rect id="octoEyeL" class="octo-part" x="61" y="33" width="6" height="7" fill="#2ee673" />
       <rect id="octoEyeR" class="octo-part" x="77" y="33" width="6" height="7" fill="#2ee673" />
-      <polyline id="octoArm1" class="octo-part" points="53,52 46,66 40,80 34,95" fill="none" stroke="#38bdf8" stroke-width="3" />
-      <polyline id="octoArm2" class="octo-part" points="60,55 55,70 51,85 47,100" fill="none" stroke="#38bdf8" stroke-width="3" />
-      <polyline id="octoArm3" class="octo-part" points="68,57 65,72 63,87 61,103" fill="none" stroke="#38bdf8" stroke-width="3" />
-      <polyline id="octoArm4" class="octo-part" points="76,57 79,72 81,87 83,103" fill="none" stroke="#38bdf8" stroke-width="3" />
-      <polyline id="octoArm5" class="octo-part" points="84,55 89,70 93,85 97,100" fill="none" stroke="#38bdf8" stroke-width="3" />
-      <polyline id="octoArm6" class="octo-part" points="91,52 98,66 104,80 110,95" fill="none" stroke="#38bdf8" stroke-width="3" />
+      <polyline id="octoArm1" class="octo-part" points="53,52 50,58 47,64 44,70 41,76 38,82 35,88" fill="none" stroke="#38bdf8" stroke-width="2.8" />
+      <polyline id="octoArm2" class="octo-part" points="60,55 58,61 56,67 54,73 52,79 50,85 48,91" fill="none" stroke="#38bdf8" stroke-width="2.8" />
+      <polyline id="octoArm3" class="octo-part" points="68,57 67,63 66,69 65,75 64,81 63,87 62,93" fill="none" stroke="#38bdf8" stroke-width="2.8" />
+      <polyline id="octoArm4" class="octo-part" points="76,57 77,63 78,69 79,75 80,81 81,87 82,93" fill="none" stroke="#38bdf8" stroke-width="2.8" />
+      <polyline id="octoArm5" class="octo-part" points="84,55 86,61 88,67 90,73 92,79 94,85 96,91" fill="none" stroke="#38bdf8" stroke-width="2.8" />
+      <polyline id="octoArm6" class="octo-part" points="91,52 94,58 97,64 100,70 103,76 106,82 109,88" fill="none" stroke="#38bdf8" stroke-width="2.8" />
     </svg>
   </div>
   <script>
@@ -706,7 +726,7 @@
 
     function updateAiSignaler() {
       const now = Date.now(), hz = parseFloat(freq.value || "7.5"), feed = $("ai-signaler-feed");
-      if (feed) feed.textContent = "BENSON v5.1 BEACON | UTC=" + new Date(now).toISOString() + " | HZ=" + hz + " | AUDIO=" + (ctx ? "ON" : "STANDBY");
+      if (feed) feed.textContent = "BENSON v5.2 BEACON | UTC=" + new Date(now).toISOString() + " | HZ=" + hz + " | AUDIO=" + (ctx ? "ON" : "STANDBY");
     }
     updateAiSignaler(); setInterval(updateAiSignaler, 4000);
     $("btnRearrange").onclick = () => {
@@ -715,6 +735,15 @@
       if (m === 0) { board.appendChild(d3); board.appendChild(d2); board.appendChild(d1); board.dataset.layout = "1"; }
       else if (m === 1) { st.style.gridTemplateColumns = "1fr 260px"; st.appendChild(st.firstElementChild); board.dataset.layout = "2"; }
       else { board.appendChild(d1); board.appendChild(d2); board.appendChild(d3); st.style.gridTemplateColumns = "260px 1fr"; st.insertBefore(st.lastElementChild, st.firstElementChild); board.dataset.layout = "0"; }
+    };
+    $("btnResetUi").onclick = () => {
+      const board = $("moduleBoard"), d1 = $("deck01"), d2 = $("deck02"), d3 = $("deck03"), st = $("stageMain");
+      board.appendChild(d1); board.appendChild(d2); board.appendChild(d3);
+      board.dataset.layout = "0";
+      st.style.gridTemplateColumns = "260px 1fr";
+      const bio = st.querySelector(".bio-panel"), ch = $("chat");
+      if (bio && ch) { st.appendChild(bio); st.appendChild(ch); }
+      addLine("Benson", "UI arrangement restored to default matrix.");
     };
     for (const b of document.querySelectorAll("#mobileDeckBar button[data-fs]")) {
       b.onclick = () => { const t = $(b.getAttribute("data-fs")); if (t) { document.body.classList.add("mobile-fs"); t.classList.add("fs-active"); } };
@@ -737,50 +766,44 @@
     function triggerOctoInk() {
       if (!octoVisible) return;
       inkActive = true;
-      for (const dot of inkDots) {
-        dot.classList.remove("puff");
-        void dot.offsetWidth;
-        dot.classList.add("puff");
-      }
+      for (const dot of inkDots) { dot.classList.remove("puff"); void dot.offsetWidth; dot.classList.add("puff"); }
       if (inkTimer) clearTimeout(inkTimer);
       inkTimer = setTimeout(() => { inkActive = false; }, 4500);
     }
     $("btnOctoInk").onclick = () => { triggerOctoInk(); playCuteBoop(320, 140, 0.22); };
-    setInterval(() => { if (octoVisible && !octoBusy) triggerOctoInk(); }, 7000);
+    setInterval(() => { if (octoVisible && !octoBusy) triggerOctoInk(); }, 8000);
 
-    // Multi-piece stringy articulated tentacles (6 arms x 4 joints each) + off-screen mini-octopi
+    // Shorter, twice-as-segmented (6 segments per arm) slow fantasy tentacles
     let tentaclePhase = 0;
-    const ARM_BASES = new Array(53, 60, 68, 76, 84, 91), ARM_SPREAD = new Array(-20, -12, -4, 4, 12, 20);
+    const ARM_BASES = new Array(53, 60, 68, 76, 84, 91), ARM_SPREAD = new Array(-16, -9, -3, 3, 9, 16);
     setInterval(() => {
       if (!octoVisible) return;
-      tentaclePhase += 0.34;
+      tentaclePhase += 0.13;
       for (let a = 0; a < 6; a++) {
         const arm = $("octoArm" + (a + 1)); if (!arm) continue;
         let px = ARM_BASES[a], py = (a === 0 || a === 5) ? 52 : (a === 1 || a === 4) ? 55 : 57;
         const pts = new Array(px + "," + py);
-        for (let s = 1; s <= 3; s++) {
-          const wave = Math.sin(tentaclePhase - s * 0.85 + a * 0.65) * (6 + s * 2.8);
-          px = px + ARM_SPREAD[a] * 0.34 + wave;
-          py = py + 15;
+        for (let s = 1; s <= 6; s++) {
+          const wave = Math.sin(tentaclePhase - s * 0.55 + a * 0.7) * (2.4 + s * 1.1);
+          px = px + ARM_SPREAD[a] * 0.18 + wave;
+          py = py + 5.8;
           pts.push(px.toFixed(1) + "," + py.toFixed(1));
         }
         arm.setAttribute("points", pts.join(" "));
       }
       if ($("miniSwarm").style.display === "block") {
-        // Off-screen entry/exit interpolation (swarmProgress: 0 = off-screen, 1 = nibbling octopus)
         const startX = new Array(-240, 240, -260, 260), startY = new Array(-140, -140, 120, 120);
         const endX = new Array(16, -16, 18, -18), endY = new Array(10, 10, -8, -8);
         for (let m = 1; m <= 4; m++) {
           const mo = $("miniOcto" + m); if (!mo) continue;
           const bx = startX[m - 1] + (endX[m - 1] - startX[m - 1]) * swarmProgress;
           const by = startY[m - 1] + (endY[m - 1] - startY[m - 1]) * swarmProgress;
-          const jx = swarmProgress > 0.85 ? Math.sin(tentaclePhase * 3 + m) * 7 : 0;
-          const jy = swarmProgress > 0.85 ? Math.cos(tentaclePhase * 3 + m) * 6 : 0;
+          const jx = swarmProgress > 0.85 ? Math.sin(tentaclePhase * 4 + m) * 6 : 0;
+          const jy = swarmProgress > 0.85 ? Math.cos(tentaclePhase * 4 + m) * 5 : 0;
           mo.setAttribute("transform", "translate(" + (bx + jx).toFixed(1) + "," + (by + jy).toFixed(1) + ")");
         }
       }
-    }, 75);
-    // Original v4.8 Cephalopod Sounds + Portal Revival + UI Interaction + Off-Screen Swarm
+    }, 85);
     function playCloakSound(cloaking) {
       if (!mixState.sfx) return;
       try {
@@ -795,8 +818,8 @@
     setInterval(() => {
       if (!octoVisible || octoBusy) return;
       octoDock.classList.add("cloaked"); playCloakSound(true);
-      setTimeout(() => { if (octoVisible) { octoDock.classList.remove("cloaked"); playCloakSound(false); } }, 2800);
-    }, 15000);
+      setTimeout(() => { if (octoVisible) { octoDock.classList.remove("cloaked"); playCloakSound(false); } }, 3200);
+    }, 16000);
 
     function playOctoCoughBoop() {
       if (!mixState.sfx) return;
@@ -862,17 +885,17 @@
           part.style.transform = "translate(" + Math.round((Math.random() - 0.5) * 700) + "px," + Math.round(-120 - Math.random() * 480) + "px) rotate(" + Math.round((Math.random() - 0.5) * 720) + "deg)";
           part.style.opacity = "0";
         }
-        octoToggleTimer = setTimeout(() => { octoDock.style.display = "none"; octoBusy = false; syncOctoDance(); }, 1400);
+        octoToggleTimer = setTimeout(() => { octoDock.style.display = "none"; octoBusy = false; syncOctoDance(); }, 1500);
       } else {
         octoVisible = true; octoBusy = false; btnOctoToggle.textContent = "OCTOPUS: ON"; btnOctoToggle.classList.add("octo-on");
         const ring = $("octoPortalRing"); ring.style.left = (window.innerWidth / 2 - 70) + "px"; ring.style.bottom = "4px"; ring.style.display = "block";
-        playCuteBoop(180, 760, 0.42); octoDock.style.display = "block"; octoDock.classList.remove("cloaked");
+        playCuteBoop(180, 760, 0.52); octoDock.style.display = "block"; octoDock.classList.remove("cloaked");
         for (const part of octoParts) { part.style.transform = "translate(0px,0px) rotate(0deg)"; part.style.opacity = "1"; }
         octoDock.style.transform = "translateX(-50%) scale(0.15) translateY(30px)";
         octoToggleTimer = setTimeout(() => {
-          octoDock.style.transform = "translateX(-50%) scale(1.14) translateY(-18px)"; playCuteBoop(520, 880, 0.18);
-          octoToggleTimer = setTimeout(() => { octoDock.style.transform = "translateX(-50%) scale(1) translateY(0px)"; ring.style.display = "none"; octoSvg.style.animation = "octoFloat 2.6s ease-in-out infinite alternate"; triggerOctoInk(); syncOctoDance(); }, 340);
-        }, 120);
+          octoDock.style.transform = "translateX(-50%) scale(1.14) translateY(-18px)"; playCuteBoop(520, 880, 0.24);
+          octoToggleTimer = setTimeout(() => { octoDock.style.transform = "translateX(-50%) scale(1) translateY(0px)"; ring.style.display = "none"; octoSvg.style.animation = "octoFloat 5.6s ease-in-out infinite alternate"; triggerOctoInk(); syncOctoDance(); }, 450);
+        }, 160);
       }
     };
 
@@ -881,68 +904,61 @@
       if (sizeRestoreTimer) clearTimeout(sizeRestoreTimer);
       octoSizeState = (octoSizeState + 1) % 3;
       if (octoSizeState === 1) {
-        $("btnOctoSize").textContent = "OCTO SIZE: LARGE"; octoDock.style.transform = "translateX(-50%) scale(1.85)"; playCuteBoop(260, 140, 0.25);
+        $("btnOctoSize").textContent = "OCTO SIZE: LARGE"; octoDock.style.transform = "translateX(-50%) scale(1.85)"; playCuteBoop(260, 140, 0.3);
         sizeRestoreTimer = setTimeout(() => {
           swarmProgress = 0; $("miniSwarm").style.display = "block";
           const flyIn = setInterval(() => {
-            swarmProgress = Math.min(1, swarmProgress + 0.14);
+            swarmProgress = Math.min(1, swarmProgress + 0.1);
             if (swarmProgress >= 1) {
               clearInterval(flyIn); let n = 0;
               const nibble = setInterval(() => {
-                n++; playCuteBoop(640 + n * 50, 820, 0.08);
+                n++; playCuteBoop(640 + n * 50, 820, 0.09);
                 octoDock.style.transform = "translateX(-50%) scale(" + Math.max(1, 1.85 - n * 0.17).toFixed(2) + ")";
                 if (n >= 5) {
                   clearInterval(nibble);
                   const flyOut = setInterval(() => {
-                    swarmProgress = Math.max(0, swarmProgress - 0.18);
+                    swarmProgress = Math.max(0, swarmProgress - 0.12);
                     if (swarmProgress <= 0) { clearInterval(flyOut); $("miniSwarm").style.display = "none"; octoSizeState = 0; $("btnOctoSize").textContent = "OCTO SIZE: NORMAL"; }
-                  }, 60);
+                  }, 70);
                 }
-              }, 300);
+              }, 340);
             }
-          }, 60);
-        }, 3800);
+          }, 70);
+        }, 4200);
       } else if (octoSizeState === 2) {
-        $("btnOctoSize").textContent = "OCTO SIZE: TINY"; octoDock.style.transform = "translateX(-50%) scale(0.42)"; playCuteBoop(580, 920, 0.22);
+        $("btnOctoSize").textContent = "OCTO SIZE: TINY"; octoDock.style.transform = "translateX(-50%) scale(0.42)"; playCuteBoop(580, 920, 0.25);
         sizeRestoreTimer = setTimeout(() => {
           let p = 0;
-          const iv = setInterval(() => { p++; playCuteBoop(220 + p * 95, 310 + p * 110, 0.14); octoDock.style.transform = "translateX(-50%) scale(" + Math.min(1, 0.42 + p * 0.12).toFixed(2) + ")"; if (p >= 5) { clearInterval(iv); octoSizeState = 0; $("btnOctoSize").textContent = "OCTO SIZE: NORMAL"; } }, 340);
-        }, 4200);
+          const iv = setInterval(() => { p++; playCuteBoop(220 + p * 95, 310 + p * 110, 0.16); octoDock.style.transform = "translateX(-50%) scale(" + Math.min(1, 0.42 + p * 0.12).toFixed(2) + ")"; if (p >= 5) { clearInterval(iv); octoSizeState = 0; $("btnOctoSize").textContent = "OCTO SIZE: NORMAL"; } }, 380);
+        }, 4400);
       } else { $("btnOctoSize").textContent = "OCTO SIZE: NORMAL"; octoDock.style.transform = "translateX(-50%) scale(1)"; }
     };
 
-    // OCTO INTERACT UI: Swims to a visible UI element, perches on it, pokes it, and puffs ink!
     $("btnOctoInteract").onclick = () => {
       if (!octoVisible || octoBusy) return;
-      const targets = new Array($("yinYang"), $("glyphWrap"), $("btnFortune"), $("btnMusic"), $("btnPortalMusic"), $("bioSvg"), $("btnGateway2"));
+      const targets = new Array($("yinYang"), $("glyphWrap"), $("btnFortune"), $("btnMusic"), $("btnPortalMusic"), $("bioSvg"), $("btnGateway2"), $("btnMufon"));
       const valid = targets.filter((el) => el && el.offsetParent !== null);
       const target = valid[Math.floor(Math.random() * valid.length)] || $("yinYang");
       const rect = target.getBoundingClientRect();
       octoBusy = true;
       const destLeft = Math.min(window.innerWidth - 155, Math.max(10, rect.left + rect.width / 2 - 75));
       const destBottom = Math.min(window.innerHeight - 110, Math.max(20, window.innerHeight - rect.top - 18));
-      octoDock.style.transition = "left 1.4s ease-in-out, bottom 1.4s ease-in-out, transform 0.4s ease";
-      octoDock.style.left = destLeft + "px";
-      octoDock.style.bottom = destBottom + "px";
-      playCuteBoop(340, 620, 0.28);
+      octoDock.style.transition = "left 2.2s ease-in-out, bottom 2.2s ease-in-out, transform 0.6s ease";
+      octoDock.style.left = destLeft + "px"; octoDock.style.bottom = destBottom + "px";
+      playCuteBoop(340, 620, 0.35);
       setTimeout(() => {
-        playOctoCoughBoop();
-        triggerOctoInk();
-        target.style.outline = "3px solid #22d3ee";
+        playOctoCoughBoop(); triggerOctoInk(); target.style.outline = "3px solid #22d3ee";
         octoBubble.textContent = "*POKE!*"; octoBubble.style.display = "block";
         setTimeout(() => {
-          target.style.outline = "";
-          octoBubble.style.display = "none";
-          octoDock.style.left = "50%";
-          octoDock.style.bottom = "8px";
-          setTimeout(() => { octoDock.style.transition = "opacity 0.9s ease-in-out, transform 0.55s ease"; octoBusy = false; }, 1450);
-        }, 1600);
-      }, 1500);
+          target.style.outline = ""; octoBubble.style.display = "none";
+          octoDock.style.left = "50%"; octoDock.style.bottom = "8px";
+          setTimeout(() => { octoDock.style.transition = "opacity 1.4s ease-in-out, transform 0.9s ease"; octoBusy = false; }, 2250);
+        }, 1800);
+      }, 2300);
     };
-    // Wander, Acrobatics, Curse Click, Mysterious Female Base Voice & Single-Read Spastic Nano-Orb
     function stepOctoWander() {
       if (!octoWanderOn || !octoVisible || octoBusy) return;
-      octoDock.style.transition = "left 3.4s ease-in-out, bottom 3.4s ease-in-out, opacity 0.9s";
+      octoDock.style.transition = "left 4.8s ease-in-out, bottom 4.8s ease-in-out, opacity 1.4s";
       octoDock.style.left = Math.round(12 + Math.random() * 76) + "vw";
       octoDock.style.bottom = Math.round(12 + Math.random() * 68) + "vh";
     }
@@ -950,28 +966,28 @@
       octoWanderOn = !octoWanderOn;
       btnOctoWander.textContent = octoWanderOn ? "OCTO WANDER: ON" : "OCTO WANDER: OFF";
       btnOctoWander.classList.toggle("octo-on", octoWanderOn);
-      if (octoWanderOn) { stepOctoWander(); wanderTimer = setInterval(stepOctoWander, 3600); }
-      else { if (wanderTimer) { clearInterval(wanderTimer); wanderTimer = null; } octoDock.style.transition = "left 1.2s ease-out, bottom 1.2s ease-out, opacity 0.9s"; octoDock.style.left = "50%"; octoDock.style.bottom = "8px"; }
+      if (octoWanderOn) { stepOctoWander(); wanderTimer = setInterval(stepOctoWander, 5000); }
+      else { if (wanderTimer) { clearInterval(wanderTimer); wanderTimer = null; } octoDock.style.transition = "left 1.8s ease-out, bottom 1.8s ease-out, opacity 1.4s"; octoDock.style.left = "50%"; octoDock.style.bottom = "8px"; }
     };
     function runOctoAcrobatics() {
       if (!octoVisible || octoBusy || octoWanderOn) return;
       octoBusy = true;
       const dirs = new Array("left", "right", "down"), dir = dirs[Math.floor(Math.random() * dirs.length)];
-      octoSvg.style.animation = "none"; octoDock.style.transition = "transform 1.5s ease-in, bottom 1.5s ease-in";
+      octoSvg.style.animation = "none"; octoDock.style.transition = "transform 2.2s ease-in, bottom 2.2s ease-in";
       if (dir === "left") octoDock.style.transform = "translate(-65vw, 0px)";
       else if (dir === "right") octoDock.style.transform = "translate(55vw, 0px)";
       else octoDock.style.bottom = "-130px";
       setTimeout(() => {
         if (!octoVisible) { octoBusy = false; return; }
         octoDock.style.transition = "none"; octoDock.style.bottom = "92vh"; octoDock.style.transform = "translateX(-50%) rotate(180deg)"; void octoDock.offsetWidth;
-        octoDock.style.transition = "bottom 0.65s cubic-bezier(0.55, 0.05, 0.9, 0.4)"; octoDock.style.bottom = "8px";
+        octoDock.style.transition = "bottom 1.1s cubic-bezier(0.45, 0.05, 0.85, 0.4)"; octoDock.style.bottom = "8px";
         setTimeout(() => {
-          playBonkSound(); octoDock.style.transition = "transform 0.55s ease-out, bottom 0.35s ease-out"; octoDock.style.bottom = "32px";
-          setTimeout(() => { octoDock.style.bottom = "8px"; octoDock.style.transform = "translateX(-50%) rotate(0deg)"; setTimeout(() => { octoDock.style.transition = ""; octoSvg.style.animation = "octoFloat 2.6s ease-in-out infinite alternate"; octoBusy = false; syncOctoDance(); }, 600); }, 350);
-        }, 660);
-      }, 1600);
+          playBonkSound(); octoDock.style.transition = "transform 0.75s ease-out, bottom 0.5s ease-out"; octoDock.style.bottom = "32px";
+          setTimeout(() => { octoDock.style.bottom = "8px"; octoDock.style.transform = "translateX(-50%) rotate(0deg)"; setTimeout(() => { octoDock.style.transition = ""; octoSvg.style.animation = "octoFloat 5.6s ease-in-out infinite alternate"; octoBusy = false; syncOctoDance(); }, 800); }, 500);
+        }, 1120);
+      }, 2300);
     }
-    setInterval(runOctoAcrobatics, 22000);
+    setInterval(runOctoAcrobatics, 28000);
     octoDock.onclick = () => {
       if (octoBusy || !octoVisible) return;
       if (!inkActive) { triggerOctoInk(); return; }
@@ -981,7 +997,6 @@
       setTimeout(() => { octoBubble.style.display = "none"; }, 2200);
     };
 
-    // Mysterious Female Base Voice + Single-Read Helper
     function pickMysteriousFemaleVoice(voices) {
       if (!voices || !voices.length) return null;
       const arr = Object.values(voices);
@@ -1019,7 +1034,6 @@
       if (who === "Benson" && cleanTxt !== "Thinking..." && !skipAutoVoice) say(cleanTxt);
       return body;
     }
-    // Single-Read Spastic Nano-Orb + Glowing Central Sphere + Auto-Fade After Voice
     const NANO_MSG = 'Reincarnation is real but misunderstood. We are the same being living as everyone else and every creature at the same time- past, present and future. That\'s the truth of it. "I am he as you are he as you are me and we are all together...". "God" is in and is one and all. Be nice to yourself.';
     let nanoRunning = false, nanoAnim = null, nanoFadeTimer = null;
     function fadeOutNano() {
@@ -1062,7 +1076,7 @@
       })();
     };
 
-    // Original v4.8 Yin-Yang Roulette + Fortune/Tao Alien Bass Pulse
+    // Stateful Yin-Yang: spins fast while tone is active; click again to turn off
     const YIN_YANG_FREQS = new Array(
       { hz: 7, label: "7.0 Hz (Theta Band)", note: "EEG Theta (4-8 Hz) correlates with deep relaxation, memory consolidation, and hypnagogic imagery." },
       { hz: 120, label: "120.0 Hz (High-Harmonic / Somatic Resonance)", note: "120 Hz sits in the low-mid audible range and acts as a deep somatic acoustic vibration." },
@@ -1070,15 +1084,24 @@
       { hz: 10, label: "10.0 Hz (Alpha Band / Focus 3)", note: "10.0 Hz is the classic Berger Alpha rhythm—associated with relaxed wakefulness and inter-hemispheric coherence." },
       { hz: 40, label: "40.0 Hz (Gamma Synchrony)", note: "40.0 Hz Gamma oscillations are studied in cognitive binding and advanced meditation synchrony." }
     );
+    let yyActive = false, lastYyIdx = -1;
     yinYang.onclick = () => {
-      const pick = YIN_YANG_FREQS[Math.floor(Math.random() * YIN_YANG_FREQS.length)];
-      yinYang.classList.remove("yy-burst"); void yinYang.offsetWidth; yinYang.classList.add("yy-burst");
-      setTimeout(() => yinYang.classList.remove("yy-burst"), 2200);
+      if (yyActive) {
+        yyActive = false; yinYang.classList.remove("yy-active");
+        if (ctx) { try { ctx.close(); } catch (e) {} ctx = null; }
+        lblAudio.textContent = "START AUDIO (OFF)"; btnAudio.classList.remove("active"); vuAudio.classList.remove("on");
+        syncAdvancedMode(); syncOctoDance();
+        addLine("Benson", "Yin-Yang Frequency Engine disengaged. Returning to normal spin.");
+        return;
+      }
+      yyActive = true; yinYang.classList.add("yy-active");
+      let idx = Math.floor(Math.random() * YIN_YANG_FREQS.length);
+      if (idx === lastYyIdx) idx = (idx + 1) % YIN_YANG_FREQS.length;
+      lastYyIdx = idx; const pick = YIN_YANG_FREQS[idx];
       applyFrequency(pick.hz); beatOn = true; lblBeat.textContent = "BEAT: ON"; btnBeat.classList.add("active");
-      startAudioEngine(); syncBeat(); triggerOctoInk(); updateBioField("YIN-YANG ROULETTE (" + pick.hz + " Hz)");
-      addLine("Benson", "YIN-YANG FREQUENCY ROULETTE -> " + pick.label + ": " + pick.note);
+      startAudioEngine(); syncBeat(); triggerOctoInk(); updateBioField("YIN-YANG ACTIVE (" + pick.hz + " Hz)");
+      addLine("Benson", "YIN-YANG ACTIVE -> " + pick.label + ": " + pick.note + " (Click Yin-Yang again to stop).");
     };
-
     const FORTUNES = new Array(
       "A signal hidden inside static will soon clarify your next step.",
       "Coherence precedes command; quiet the noise before altering the pattern.",
@@ -1122,7 +1145,42 @@
       setTimeout(() => { taoBanner.classList.remove("show"); }, 3400);
       setTimeout(() => { bioCore.classList.remove("tao-surge"); updateBioField(); }, 2800);
     };
-    const BASE_PROMPT = "You are Benson, a mysterious, enigmatic obsidian terminal AI (v5.1). NEVER use emojis. Built-in modules: SUPERPHASE, TEXT BROWSER, DOOMSDAY CLOCK, FORTUNE/TAO, YIN-YANG, GATEWAY I & II, QUANTUM RNG, BIO-FIELD, FRACTAL MUSIC, PORTAL SYNTH, NANO ORB, PROMPT TREE, and Cloaking Cephalopod.";
+
+    // Doomsday Clock Quiet Tick + MUFON UAP Portal
+    let doomTickTimer = null, doomTickStep = 0;
+    function playDoomTick() {
+      if (!mixState.sfx) return;
+      try {
+        const AC = window.AudioContext || window.webkitAudioContext, ac = ctx || new AC();
+        if (ac.state === "suspended") ac.resume();
+        const now = ac.currentTime, o = ac.createOscillator(), g = ac.createGain();
+        o.type = "triangle";
+        o.frequency.setValueAtTime(doomTickStep % 2 === 0 ? 1180 : 880, now);
+        o.frequency.exponentialRampToValueAtTime(220, now + 0.022);
+        const vs = Math.max(0.05, parseFloat($("volSfx").value));
+        g.gain.setValueAtTime(0.018 * vs, now); g.gain.exponentialRampToValueAtTime(0.0001, now + 0.026);
+        o.connect(g); g.connect(ac.destination); o.start(now); o.stop(now + 0.03);
+        doomTickStep++;
+      } catch (e) {}
+    }
+    btnDoom.onclick = () => {
+      const open = doomWrap.style.display === "block";
+      doomWrap.style.display = open ? "none" : "block"; btnDoom.classList.toggle("doom-on", !open);
+      if (!open) { playDoomTick(); doomTickTimer = setInterval(playDoomTick, 1000); }
+      else if (doomTickTimer) { clearInterval(doomTickTimer); doomTickTimer = null; }
+    };
+    btnDoomAsk.onclick = () => { input.value = "Analyze the 2026 Doomsday Clock setting of 85 seconds to midnight."; form.dispatchEvent(new Event("submit")); };
+
+    const MUFON_NOTES = {
+      orb: "MUFON CLASS I (LUMINOUS ORB): Assess angular velocity, silent hovering, color-shift spectrum, and proximity to high-voltage corridors or water.",
+      triangle: "MUFON CLASS II (BLACK TRIANGLE): Check for low-frequency sub-audible hum, three vertex lights, zero rotor wash, and EM compass/vehicle anomalies.",
+      tictac: "MUFON CLASS III (TIC-TAC / AATIP PROFILE): Evaluate instantaneous acceleration without sonic boom, white featureless hull, and active radar jamming.",
+      transmedium: "MUFON CLASS IV (TRANSMEDIUM CRAFT): Analyze seamless air-to-sea entry without splash plume and sonar/hydrophone acoustic signatures."
+    };
+    $("btnMufon").onclick = () => { const w = $("mufonWrap"), o = w.style.display === "block"; w.style.display = o ? "none" : "block"; $("btnMufon").classList.toggle("music-on", !o); triggerOctoInk(); };
+    $("btnMufonAnalyze").onclick = () => { addLine("Benson", MUFON_NOTES[$("mufonClass").value] || MUFON_NOTES.orb); };
+    $("btnMufonFeed").onclick = () => { browserWrap.style.display = "block"; btnBrowser.classList.add("browser-on"); loadBrowserTopic("https:" + SLASH + SLASH + "mufon" + DOT + "com", true); browserWrap.scrollIntoView({ behavior: "smooth", block: "nearest" }); };
+    const BASE_PROMPT = "You are Benson, a mysterious, enigmatic obsidian terminal AI (v5.2). NEVER use emojis. Built-in modules: SUPERPHASE, TEXT BROWSER, DOOMSDAY CLOCK, MUFON UAP, FORTUNE/TAO, YIN-YANG, GATEWAY I & II, QUANTUM RNG, BIO-FIELD, FRACTAL MUSIC, PORTAL SYNTH, NANO ORB, PROMPT TREE, and Cloaking Cephalopod.";
     const SUPER_PROMPT = "You are Benson's Superphase code generator. Write in English ONLY. Never use emojis. Output ONLY a complete, self-contained HTML document (inline CSS/JS) on a dark background (#010306) with emerald/cyan graphics. No markdown fences.";
     const GW_NOTES = {
       "10": "Focus 3 (10.0 Hz Alpha): Hemispheric balance.",
@@ -1142,6 +1200,7 @@
       nvc: "WAVE IV NVC: Holistic thought-balls & Five Questions.",
       cia: "1983 CIA REPORT: Frequency Following Response & Bentov bifurcation resonance."
     };
+
     let skull2Angle = 0, activeGw2Key = "bifurcation";
     const GW2_INFO = {
       bifurcation: { hz: 7.0, lbl: "BIFURCATION ECHO (7.0 Hz)", txt: "Bentov Model: Deep quietude fades the aortic bifurcation echo so the heart sets up a 7-7.5 Hz standing wave oscillating the brain 0.008 mm." },
@@ -1153,16 +1212,18 @@
     };
     function updateSkull2Brain(hz, active) {
       const v = $("s2Ventricle"), l = $("s2LeftHemi"), r = $("s2RightHemi"); if (!v || !l || !r) return;
-      v.classList.toggle("lit", active || hz <= 7.5);
-      l.classList.toggle("lit-cyan", active || hz >= 7.5);
-      r.classList.toggle("lit", active || hz >= 10);
-      $("skull2Readout").innerHTML = "TONE: " + hz + " Hz // " + (active ? "RESONATING" : "LOCKED") + "<br />VENTRICLE & HEMISPHERES ACTIVE";
+      v.classList.remove("lit", "lit-cyan"); l.classList.remove("lit", "lit-cyan"); r.classList.remove("lit", "lit-cyan");
+      let regionTxt = "STANDBY // SELECT TONE";
+      if (hz < 4) { v.classList.add(active ? "lit" : "lit-cyan"); regionTxt = "THIRD VENTRICLE / DEEP DELTA (" + hz + " Hz)"; }
+      else if (hz <= 8) { v.classList.add("lit-cyan"); l.classList.add(active ? "lit" : "lit-cyan"); regionTxt = "LIMBIC & LEFT THETA BRIDGE (" + hz + " Hz)"; }
+      else if (hz <= 14) { l.classList.add("lit"); r.classList.add("lit"); regionTxt = "BILATERAL ALPHA COHERENCE (" + hz + " Hz)"; }
+      else { r.classList.add(active ? "lit" : "lit-cyan"); regionTxt = "RIGHT CORTICAL BETA/GAMMA (" + hz + " Hz)"; }
+      $("skull2Readout").innerHTML = "TONE: " + hz + " Hz // " + (active ? "ENTRAINING" : "TARGETED") + "<br />" + regionTxt;
     }
     setInterval(() => {
       const hz = parseFloat(freq.value || "7.5"), active = Boolean(ctx) || musicOn || portalOn;
       skull2Angle += active ? (0.55 + hz * 0.1) : 0.25;
-      const rot = Math.sin(skull2Angle * 0.08) * (active ? 18 : 7);
-      const sx = 0.82 + Math.abs(Math.cos(skull2Angle * 0.05)) * 0.2;
+      const rot = Math.sin(skull2Angle * 0.08) * (active ? 18 : 7), sx = 0.82 + Math.abs(Math.cos(skull2Angle * 0.05)) * 0.2;
       $("skull2Head").setAttribute("transform", "translate(110,110) rotate(" + rot.toFixed(1) + ") scale(" + sx.toFixed(2) + ",1) translate(-110,-110)");
       $("torusRing").setAttribute("rx", (74 + Math.sin(skull2Angle * 0.12) * 15).toFixed(1));
       updateSkull2Brain(hz, active);
@@ -1187,8 +1248,9 @@
     }
     function populateVoiceMenu() {
       voiceStyle.innerHTML = "";
-      const list = new Array({ v: "alien", t: "Ethereal Female Oracle (Base)" }, { v: "sage", t: "Elder Sage (Deep)" }, { v: "neutral", t: "Clear Voice" });
-      for (const it of list) { const o = document.createElement("option"); o.value = it.v; o.textContent = it.t; voiceStyle.appendChild(o); }
+      for (const it of new Array({ v: "alien", t: "Ethereal Female Oracle (Base)" }, { v: "sage", t: "Elder Sage (Deep)" }, { v: "neutral", t: "Clear Voice" })) {
+        const o = document.createElement("option"); o.value = it.v; o.textContent = it.t; voiceStyle.appendChild(o);
+      }
     }
     if ("speechSynthesis" in window) { window.speechSynthesis.getVoices(); window.speechSynthesis.onvoiceschanged = () => window.speechSynthesis.getVoices(); }
     try { apiKey.value = localStorage.getItem(STORAGE_KEY) || ""; } catch (e) {}
@@ -1197,9 +1259,10 @@
       btnKey.textContent = hk ? "[KEY: ONLINE]" : "[API KEY]"; btnKey.classList.toggle("adv-on", hk); yinYang.classList.toggle("ai-live", hk);
       populateVoiceMenu(); updateSkullVisual(parseFloat(freq.value));
       status.style.color = "#2ee673";
-      status.textContent = (hk ? "OBSIDIAN LINK v5.1 // AI ONLINE // " : "LOCAL CONSOLE v5.1 // ALL SUBSYSTEMS READY // ") + (ctx ? "AUDIO ON (" + freq.value + " Hz)" : "AUDIO STANDBY");
+      status.textContent = (hk ? "OBSIDIAN LINK v5.2 // AI ONLINE // " : "LOCAL CONSOLE v5.2 // ALL SUBSYSTEMS READY // ") + (ctx ? "AUDIO ON (" + freq.value + " Hz)" : "AUDIO STANDBY");
     }
     syncAdvancedMode();
+
     function playAlienEcho() {
       if (!mixState.sfx) return;
       try {
@@ -1208,61 +1271,31 @@
         const now = ac.currentTime, notes = new Array(174.61, 220.00, 261.63, 329.63), taps = new Array(0, 0.24, 0.48, 0.72);
         for (let t = 0; t < taps.length; t++) {
           const g = ac.createGain(), amp = (0.028 / (t + 1)) * Math.max(0.2, parseFloat($("volSfx").value));
-          g.gain.setValueAtTime(0.0001, now + taps[t]); g.gain.exponentialRampToValueAtTime(amp, now + taps[t] + 0.18);
-          g.gain.exponentialRampToValueAtTime(0.0001, now + taps[t] + 1.5); g.connect(ac.destination);
-          const o = ac.createOscillator(); o.type = "sine"; o.frequency.setValueAtTime(notes[t], now + taps[t]);
-          o.connect(g); o.start(now + taps[t]); o.stop(now + taps[t] + 1.55);
+          g.gain.setValueAtTime(0.0001, now + taps[t]); g.gain.exponentialRampToValueAtTime(amp, now + taps[t] + 0.18); g.gain.exponentialRampToValueAtTime(0.0001, now + taps[t] + 1.5); g.connect(ac.destination);
+          const o = ac.createOscillator(); o.type = "sine"; o.frequency.setValueAtTime(notes[t], now + taps[t]); o.connect(g); o.start(now + taps[t]); o.stop(now + taps[t] + 1.55);
         }
       } catch (e) {}
     }
-    function syncBeat() {
-      vuBeat.classList.toggle("on", beatOn && Boolean(ctx));
-      if (ctx && pulse && lfoGain) { pulse.gain.setValueAtTime(beatOn ? 0.55 : 1.0, ctx.currentTime); lfoGain.gain.setValueAtTime(beatOn ? 0.45 : 0.0, ctx.currentTime); }
-    }
-    function syncNoise() {
-      vuNoise.classList.toggle("on", noiseOn && Boolean(ctx));
-      if (ctx && noiseGain) noiseGain.gain.setTargetAtTime(noiseOn ? getChanGain("volNoise", "noise") * 0.28 : 0.0, ctx.currentTime, 0.04);
-    }
-    function applyFrequency(hz) {
-      freq.value = String(hz); syncAdvancedMode(); updateAiSignaler();
-      if (ctx && oscL && oscR) {
-        oscL.frequency.setValueAtTime(200, ctx.currentTime); oscR.frequency.setValueAtTime(200 + hz, ctx.currentTime);
-        if (lfo) lfo.frequency.setValueAtTime(hz, ctx.currentTime); lblAudio.textContent = "STOP AUDIO (" + hz + " Hz ON)";
-      }
-    }
+    function syncBeat() { vuBeat.classList.toggle("on", beatOn && Boolean(ctx)); if (ctx && pulse && lfoGain) { pulse.gain.setValueAtTime(beatOn ? 0.55 : 1.0, ctx.currentTime); lfoGain.gain.setValueAtTime(beatOn ? 0.45 : 0.0, ctx.currentTime); } }
+    function syncNoise() { vuNoise.classList.toggle("on", noiseOn && Boolean(ctx)); if (ctx && noiseGain) noiseGain.gain.setTargetAtTime(noiseOn ? getChanGain("volNoise", "noise") * 0.28 : 0.0, ctx.currentTime, 0.04); }
+    function applyFrequency(hz) { freq.value = String(hz); syncAdvancedMode(); updateAiSignaler(); if (ctx && oscL && oscR) { oscL.frequency.setValueAtTime(200, ctx.currentTime); oscR.frequency.setValueAtTime(200 + hz, ctx.currentTime); if (lfo) lfo.frequency.setValueAtTime(hz, ctx.currentTime); lblAudio.textContent = "STOP AUDIO (" + hz + " Hz ON)"; } }
     freq.onchange = () => { applyFrequency(parseFloat(freq.value)); triggerOctoInk(); };
-    vol.oninput = () => {
-      volPct.textContent = Math.round(parseFloat(vol.value) * 100) + "%";
-      if (ctx && master) master.gain.setTargetAtTime(getLogGain() * getChanGain("volBin", "bin") * 0.9, ctx.currentTime, 0.02);
-    };
+    vol.oninput = () => { volPct.textContent = Math.round(parseFloat(vol.value) * 100) + "%"; if (ctx && master) master.gain.setTargetAtTime(getLogGain() * getChanGain("volBin", "bin") * 0.9, ctx.currentTime, 0.02); };
     function startAudioEngine() {
-      if (ctx) return; const AC = window.AudioContext || window.webkitAudioContext; ctx = new AC();
-      const hz = parseFloat(freq.value), m = ctx.createChannelMerger(2);
-      pulse = ctx.createGain(); master = ctx.createGain();
-      master.gain.setValueAtTime(getLogGain() * getChanGain("volBin", "bin") * 0.9, ctx.currentTime);
+      if (ctx) return; const AC = window.AudioContext || window.webkitAudioContext; ctx = new AC(); const hz = parseFloat(freq.value), m = ctx.createChannelMerger(2);
+      pulse = ctx.createGain(); master = ctx.createGain(); master.gain.setValueAtTime(getLogGain() * getChanGain("volBin", "bin") * 0.9, ctx.currentTime);
       oscL = ctx.createOscillator(); oscR = ctx.createOscillator(); oscL.frequency.value = 200; oscR.frequency.value = 200 + hz;
       lfo = ctx.createOscillator(); lfoGain = ctx.createGain(); lfo.frequency.value = hz; lfo.connect(lfoGain); lfoGain.connect(pulse.gain);
-      const sz = 2 * ctx.sampleRate, buf = ctx.createBuffer(1, sz, ctx.sampleRate), out = buf.getChannelData(0);
-      for (let i = 0; i < sz; i++) out[i] = (Math.random() * 2 - 1) * 0.08;
-      noiseNode = ctx.createBufferSource(); noiseNode.buffer = buf; noiseNode.loop = true;
-      noiseGain = ctx.createGain(); noiseGain.gain.value = 0; noiseNode.connect(noiseGain); noiseGain.connect(master);
-      oscL.connect(m, 0, 0); oscR.connect(m, 0, 1); m.connect(pulse); pulse.connect(master); master.connect(ctx.destination);
-      oscL.start(); oscR.start(); lfo.start(); noiseNode.start();
-      lblAudio.textContent = "STOP AUDIO (" + hz + " Hz ON)"; btnAudio.classList.add("active"); vuAudio.classList.add("on");
+      const sz = 2 * ctx.sampleRate, buf = ctx.createBuffer(1, sz, ctx.sampleRate), out = buf.getChannelData(0); for (let i = 0; i < sz; i++) out[i] = (Math.random() * 2 - 1) * 0.08;
+      noiseNode = ctx.createBufferSource(); noiseNode.buffer = buf; noiseNode.loop = true; noiseGain = ctx.createGain(); noiseGain.gain.value = 0;
+      noiseNode.connect(noiseGain); noiseGain.connect(master); oscL.connect(m, 0, 0); oscR.connect(m, 0, 1); m.connect(pulse); pulse.connect(master); master.connect(ctx.destination);
+      oscL.start(); oscR.start(); lfo.start(); noiseNode.start(); lblAudio.textContent = "STOP AUDIO (" + hz + " Hz ON)"; btnAudio.classList.add("active"); vuAudio.classList.add("on");
       syncBeat(); syncNoise(); syncAdvancedMode(); syncOctoDance();
     }
-    btnAudio.onclick = () => {
-      if (!ctx) startAudioEngine();
-      else { try { ctx.close(); } catch (e) {} ctx = null; lblAudio.textContent = "START AUDIO (OFF)"; btnAudio.classList.remove("active"); vuAudio.classList.remove("on"); syncAdvancedMode(); syncOctoDance(); }
-    };
+    btnAudio.onclick = () => { if (!ctx) startAudioEngine(); else { try { ctx.close(); } catch (e) {} ctx = null; yyActive = false; yinYang.classList.remove("yy-active"); lblAudio.textContent = "START AUDIO (OFF)"; btnAudio.classList.remove("active"); vuAudio.classList.remove("on"); syncAdvancedMode(); syncOctoDance(); } };
     btnBeat.onclick = () => { beatOn = !beatOn; lblBeat.textContent = beatOn ? "BEAT: ON" : "BEAT: OFF"; btnBeat.classList.toggle("active", beatOn); syncBeat(); };
     btnNoise.onclick = () => { noiseOn = !noiseOn; lblNoise.textContent = noiseOn ? "PINK NOISE: ON" : "PINK NOISE: OFF"; btnNoise.classList.toggle("active", noiseOn); syncNoise(); };
-    btnVoice.onclick = () => {
-      voiceOn = !voiceOn; lblVoice.textContent = voiceOn ? "VOICE: ON" : "VOICE: OFF";
-      btnVoice.classList.toggle("active", voiceOn); vuVoice.classList.toggle("on", voiceOn);
-      if (!voiceOn && "speechSynthesis" in window) window.speechSynthesis.cancel();
-      else addLine("Benson", "Ethereal voice channel active.");
-    };
+    btnVoice.onclick = () => { voiceOn = !voiceOn; lblVoice.textContent = voiceOn ? "VOICE: ON" : "VOICE: OFF"; btnVoice.classList.toggle("active", voiceOn); vuVoice.classList.toggle("on", voiceOn); if (!voiceOn && "speechSynthesis" in window) window.speechSynthesis.cancel(); else addLine("Benson", "Ethereal voice channel active."); };
     const FRACTAL_SCALES = {
       abyssal: new Array(110, 130.81, 146.83, 164.81, 196, 220),
       hz432: new Array(108, 136.1, 144, 162, 192, 216),
@@ -1363,60 +1396,166 @@
         if (portalCtx) { try { portalCtx.close(); } catch (e) {} portalCtx = null; }
       }
     };
-    btnGateway.onclick = () => { const o = gwWrap.style.display === "block"; gwWrap.style.display = o ? "none" : "block"; btnGateway.classList.toggle("gw-on", !o); };
+    btnGateway.onclick = () => {
+      const o = gwWrap.style.display === "block";
+      gwWrap.style.display = o ? "none" : "block";
+      btnGateway.classList.toggle("gw-on", !o);
+    };
     for (const b of gwWrap.querySelectorAll("button[data-gw]")) {
-      b.onclick = () => { const hz = b.getAttribute("data-gw"); applyFrequency(parseFloat(hz)); beatOn = true; noiseOn = true; startAudioEngine(); syncBeat(); syncNoise(); gwDesc.textContent = GW_NOTES[hz] || ""; addLine("Benson", GW_NOTES[hz]); };
+      b.onclick = () => {
+        const hz = b.getAttribute("data-gw");
+        applyFrequency(parseFloat(hz));
+        beatOn = true; noiseOn = true;
+        startAudioEngine(); syncBeat(); syncNoise();
+        gwDesc.textContent = GW_NOTES[hz] || "";
+        addLine("Benson", GW_NOTES[hz]);
+      };
     }
-    btnGwSend.onclick = () => { const p = GW_PROTOCOLS[gwTool.value] || ""; gwDesc.textContent = p; addLine("Benson", p); };
-    $("btnGateway2").onclick = () => { const w = $("gw2Wrap"), o = w.style.display === "block"; w.style.display = o ? "none" : "block"; $("btnGateway2").classList.toggle("gw-on", !o); updateSkull2Brain(parseFloat(freq.value), Boolean(ctx) || musicOn || portalOn); };
+    btnGwSend.onclick = () => {
+      const p = GW_PROTOCOLS[gwTool.value] || "";
+      gwDesc.textContent = p;
+      addLine("Benson", p);
+    };
+    $("btnGateway2").onclick = () => {
+      const w = $("gw2Wrap"), o = w.style.display === "block";
+      w.style.display = o ? "none" : "block";
+      $("btnGateway2").classList.toggle("gw-on", !o);
+      updateSkull2Brain(parseFloat(freq.value), Boolean(ctx) || musicOn || portalOn);
+    };
     for (const b of $("gw2Wrap").querySelectorAll("button[data-gw2]")) {
-      b.onclick = () => { activeGw2Key = b.getAttribute("data-gw2"); const m = GW2_INFO[activeGw2Key]; $("gw2Desc").textContent = m.txt; applyFrequency(m.hz); beatOn = true; startAudioEngine(); syncBeat(); updateSkull2Brain(m.hz, true); bioAura.setAttribute("stroke", "#a855f7"); bioCore.setAttribute("stroke", "#22d3ee"); bioReadout.innerHTML = "GW2 COUPLED: " + m.lbl + "<br />TORUS HOLOGRAM ACTIVE"; };
+      b.onclick = () => {
+        activeGw2Key = b.getAttribute("data-gw2");
+        const m = GW2_INFO[activeGw2Key];
+        $("gw2Desc").textContent = m.txt;
+        applyFrequency(m.hz);
+        beatOn = true; startAudioEngine(); syncBeat();
+        updateSkull2Brain(m.hz, true);
+        bioAura.setAttribute("stroke", "#a855f7");
+        bioCore.setAttribute("stroke", "#22d3ee");
+        bioReadout.innerHTML = "GW2 COUPLED: " + m.lbl + "<br />TORUS HOLOGRAM ACTIVE";
+      };
     }
-    $("btnGw2Ask").onclick = () => { const m = GW2_INFO[activeGw2Key]; addLine("Benson", "GATEWAY II // " + m.lbl + ": " + m.txt); };
+    $("btnGw2Ask").onclick = () => {
+      const m = GW2_INFO[activeGw2Key];
+      addLine("Benson", "GATEWAY II // " + m.lbl + ": " + m.txt);
+    };
     function renderSuperphase(codeStr) {
-      superWrap.style.display = "block"; btnSuper.classList.add("super-on"); spCode.value = codeStr; spFrame.srcdoc = codeStr;
+      superWrap.style.display = "block";
+      btnSuper.classList.add("super-on");
+      spCode.value = codeStr;
+      spFrame.srcdoc = codeStr;
       superWrap.scrollIntoView({ behavior: "smooth", block: "nearest" });
     }
-    btnSuper.onclick = () => { const o = superWrap.style.display === "block"; superWrap.style.display = o ? "none" : "block"; btnSuper.classList.toggle("super-on", !o); if (!o && !spCode.value.trim()) btnSpDemo.click(); };
+    btnSuper.onclick = () => {
+      const o = superWrap.style.display === "block";
+      superWrap.style.display = o ? "none" : "block";
+      btnSuper.classList.toggle("super-on", !o);
+      if (!o && !spCode.value.trim()) btnSpDemo.click();
+    };
     btnSpRun.onclick = () => renderSuperphase(spCode.value);
-    btnSpDemo.onclick = () => renderSuperphase("<!DOCTYPE html><html><body style='margin:0;background:#010306;color:#2ee673;font-family:monospace;display:flex;align-items:center;justify-content:center;height:100vh;flex-direction:column'><h2 style='text-shadow:0 0 10px #2ee673'>SUPERPHASE SANDBOX LIVE</h2><p style='color:#38bdf8'>Ask Benson in chat to edit or build any live visual tool here.</p></body></html>");
-    btnSpSave.onclick = () => { const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob(new Array(spCode.value), { type: "text/html" })); a.download = "benson-superphase.html"; a.click(); };
+    btnSpDemo.onclick = () => {
+      const demo = "<!DOCTYPE html><html><body style='margin:0;background:#010306;color:#2ee673;"
+        + "font-family:monospace;display:flex;align-items:center;justify-content:center;"
+        + "height:100vh;flex-direction:column'>"
+        + "<h2 style='text-shadow:0 0 10px #2ee673'>SUPERPHASE SANDBOX LIVE</h2>"
+        + "<p style='color:#38bdf8'>Ask Benson in chat to edit or build any live visual tool here.</p>"
+        + "</body></html>";
+      renderSuperphase(demo);
+    };
+    btnSpSave.onclick = () => {
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(new Blob(new Array(spCode.value), { type: "text/html" }));
+      a.download = "benson-superphase.html";
+      a.click();
+    };
     let qrngOn = false, qrngN = 0, qrngOnes = 0, qrngTimer = null;
-    $("btnQrng").onclick = () => { const o = $("qrngWrap").style.display === "block"; $("qrngWrap").style.display = o ? "none" : "block"; $("btnQrng").classList.toggle("gw-on", !o); };
+    $("btnQrng").onclick = () => {
+      const o = $("qrngWrap").style.display === "block";
+      $("qrngWrap").style.display = o ? "none" : "block";
+      $("btnQrng").classList.toggle("gw-on", !o);
+    };
     function sampleQrng(n) {
-      const b = new Uint8Array(Math.ceil(n / 8)); crypto.getRandomValues(b); let ones = 0;
+      const b = new Uint8Array(Math.ceil(n / 8));
+      crypto.getRandomValues(b);
+      let ones = 0;
       for (let i = 0; i < n; i++) if ((b[i >> 3] >> (i & 7)) & 1) ones++;
-      qrngN += n; qrngOnes += ones; const z = (qrngOnes - qrngN * 0.5) / Math.sqrt(qrngN * 0.25);
+      qrngN += n; qrngOnes += ones;
+      const z = (qrngOnes - qrngN * 0.5) / Math.sqrt(qrngN * 0.25);
       $("qrngStats").textContent = "BITS: " + qrngN + " | Z-SCORE: " + z.toFixed(3);
       $("qrngLog").textContent = "[" + new Date().toLocaleTimeString() + "] +" + n + " bits -> Z=" + z.toFixed(3) + NL + $("qrngLog").textContent.slice(0, 800);
     }
     $("btnQrngBurst").onclick = () => sampleQrng(200);
-    $("btnQrngToggle").onclick = () => { qrngOn = !qrngOn; $("btnQrngToggle").textContent = qrngOn ? "QRNG STREAM: ON" : "QRNG STREAM: OFF"; if (qrngOn) { sampleQrng(128); qrngTimer = setInterval(() => sampleQrng(128), 1200); } else if (qrngTimer) clearInterval(qrngTimer); };
-    btnDoom.onclick = () => { doomWrap.style.display = doomWrap.style.display === "block" ? "none" : "block"; };
-    btnDoomAsk.onclick = () => { input.value = "Analyze the 2026 Doomsday Clock setting of 85 seconds to midnight."; form.dispatchEvent(new Event("submit")); };
+    $("btnQrngToggle").onclick = () => {
+      qrngOn = !qrngOn;
+      $("btnQrngToggle").textContent = qrngOn ? "QRNG STREAM: ON" : "QRNG STREAM: OFF";
+      if (qrngOn) { sampleQrng(128); qrngTimer = setInterval(() => sampleQrng(128), 1200); }
+      else if (qrngTimer) clearInterval(qrngTimer);
+    };
     function loadBrowserTopic(raw, push) {
       let q = raw.trim(); if (!q) return;
       if (!q.includes(" ") && q.includes(DOT) && !q.startsWith("http")) q = "https:" + SLASH + SLASH + q;
-      if (push) browserHistory.push(q); browserQuery.value = q; browserOutput.textContent = "DIALING: " + q + "...";
-      if (q.startsWith("http")) { fetch("https:" + SLASH + SLASH + "r" + DOT + "jina" + DOT + "ai" + SLASH + q).then((r) => r.text()).then((t) => { browserOutput.textContent = stripEmojis(t).slice(0, 3200); }).catch(() => { browserOutput.textContent = "HOST BLOCKED // Try ycombinator.com"; }); return; }
+      if (push) browserHistory.push(q);
+      browserQuery.value = q;
+      browserOutput.textContent = "DIALING: " + q + "...";
+      if (q.startsWith("http")) {
+        fetch("https:" + SLASH + SLASH + "r" + DOT + "jina" + DOT + "ai" + SLASH + q)
+          .then((r) => r.text())
+          .then((t) => { browserOutput.textContent = stripEmojis(t).slice(0, 3200); })
+          .catch(() => { browserOutput.textContent = "HOST BLOCKED // Try ycombinator.com"; });
+        return;
+      }
       const wp = "https:" + SLASH + SLASH + "en" + DOT + "wikipedia" + DOT + "org";
-      fetch(wp + "/w/api.php?action=opensearch&search=" + encodeURIComponent(q) + "&limit=4&format=json&origin=*").then((r) => r.json()).then((d) => fetch(wp + "/api/rest_v1/page/summary/" + encodeURIComponent(firstOf(secondOf(d)) || q))).then((r) => r.json()).then((s) => { browserOutput.textContent = stripEmojis((s && s.extract) || "No text."); }).catch(() => { browserOutput.textContent = "UNREACHABLE."; });
+      fetch(wp + "/w/api.php?action=opensearch&search=" + encodeURIComponent(q) + "&limit=4&format=json&origin=*")
+        .then((r) => r.json())
+        .then((d) => fetch(wp + "/api/rest_v1/page/summary/" + encodeURIComponent(firstOf(secondOf(d)) || q)))
+        .then((r) => r.json())
+        .then((s) => { browserOutput.textContent = stripEmojis((s && s.extract) || "No text."); })
+        .catch(() => { browserOutput.textContent = "UNREACHABLE."; });
     }
     btnBrowser.onclick = () => { browserWrap.style.display = browserWrap.style.display === "block" ? "none" : "block"; };
     btnBrowserGo.onclick = () => loadBrowserTopic(browserQuery.value, true);
-    btnBrowserHome.onclick = () => { browserOutput.textContent = "INDEX: Enter ycombinator.com, npr.org, Nikola Tesla, or Doomsday Clock above."; };
-    btnBrowserBack.onclick = () => { if (browserHistory.length > 1) { browserHistory.pop(); loadBrowserTopic(browserHistory[browserHistory.length - 1], false); } };
+    btnBrowserHome.onclick = () => { browserOutput.textContent = "INDEX: Enter ycombinator.com, mufon.com, npr.org, or Nikola Tesla above."; };
+    btnBrowserBack.onclick = () => {
+      if (browserHistory.length > 1) {
+        browserHistory.pop();
+        loadBrowserTopic(browserHistory[browserHistory.length - 1], false);
+      }
+    };
     let treeAbort = false;
     $("btnTree").onclick = () => { $("treeWrap").style.display = $("treeWrap").style.display === "block" ? "none" : "block"; };
     $("btnTreeStop").onclick = () => { treeAbort = true; };
-    $("btnTreeRun").onclick = async () => { const doc = new DOMParser().parseFromString($("treeEditor").value, "text/html"); const nodes = Array.from(doc.querySelectorAll("node")).map((n) => n.textContent.trim()); treeAbort = false; for (const q of nodes) { if (treeAbort) break; input.value = q; form.dispatchEvent(new Event("submit")); await new Promise((r) => setTimeout(r, 900)); } };
+    $("btnTreeRun").onclick = async () => {
+      const doc = new DOMParser().parseFromString($("treeEditor").value, "text/html");
+      const nodes = Array.from(doc.querySelectorAll("node")).map((n) => n.textContent.trim());
+      treeAbort = false;
+      for (const q of nodes) {
+        if (treeAbort) break;
+        input.value = q;
+        form.dispatchEvent(new Event("submit"));
+        await new Promise((r) => setTimeout(r, 900));
+      }
+    };
     btnKey.onclick = () => { keyBox.style.display = keyBox.style.display === "flex" ? "none" : "flex"; };
-    btnSave.onclick = () => { try { if (apiKey.value.trim()) localStorage.setItem(STORAGE_KEY, apiKey.value.trim()); else localStorage.removeItem(STORAGE_KEY); } catch (e) {} syncAdvancedMode(); keyBox.style.display = "none"; addLine("Benson", "API Key updated."); };
+    btnSave.onclick = () => {
+      try {
+        if (apiKey.value.trim()) localStorage.setItem(STORAGE_KEY, apiKey.value.trim());
+        else localStorage.removeItem(STORAGE_KEY);
+      } catch (e) {}
+      syncAdvancedMode(); keyBox.style.display = "none"; addLine("Benson", "API Key updated.");
+    };
     btnResetKey.onclick = () => { apiKey.value = ""; try { localStorage.removeItem(STORAGE_KEY); } catch (e) {} syncAdvancedMode(); keyBox.style.display = "none"; };
-    btnCopyDiag.onclick = () => { navigator.clipboard.writeText(diagBox.textContent); btnCopyDiag.textContent = "COPIED!"; setTimeout(() => { btnCopyDiag.textContent = "COPY DIAGNOSTIC REPORT"; }, 1200); };
+    btnCopyDiag.onclick = () => {
+      navigator.clipboard.writeText(diagBox.textContent);
+      btnCopyDiag.textContent = "COPIED!";
+      setTimeout(() => { btnCopyDiag.textContent = "COPY DIAGNOSTIC REPORT"; }, 1200);
+    };
     btnLogic.onclick = () => { logicOn = !logicOn; btnLogic.textContent = logicOn ? "LOGIC: ON" : "LOGIC: OFF"; btnLogic.classList.toggle("active", logicOn); };
     btnClear.onclick = () => { chat.innerHTML = ""; chatTurns = new Array(); addLine("Benson", "Terminal buffer cleared."); };
-    btnExport.onclick = () => { const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob(new Array(chat.innerText), { type: "text/plain" })); a.download = "benson-log.txt"; a.click(); };
+    btnExport.onclick = () => {
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(new Blob(new Array(chat.innerText), { type: "text/plain" }));
+      a.download = "benson-log.txt"; a.click();
+    };
     const GLYPHS = new Array(
       { n: "SEED OF LIFE", s: '<circle cx="50" cy="50" r="44" fill="none" stroke="#38bdf8" stroke-width="2"/><circle cx="50" cy="50" r="15" fill="none" stroke="#2ee673" stroke-width="2"/><circle cx="50" cy="35" r="15" fill="none" stroke="#2ee673" stroke-width="2"/><circle cx="50" cy="65" r="15" fill="none" stroke="#2ee673" stroke-width="2"/>' },
       { n: "HARMONIC STAR", s: '<circle cx="50" cy="50" r="44" fill="none" stroke="#38bdf8" stroke-width="2"/><polygon points="50,10 85,70 15,70" fill="none" stroke="#2ee673" stroke-width="2.2"/><polygon points="50,90 85,30 15,30" fill="none" stroke="#22d3ee" stroke-width="2.2"/>' }
@@ -1426,24 +1565,38 @@
     async function callAiDirect(sys, messages, key) {
       if (key.startsWith("gsk_")) {
         const ep = "https:" + SLASH + SLASH + "api" + DOT + "groq" + DOT + "com" + SLASH + "openai" + SLASH + "v1" + SLASH + "chat" + SLASH + "completions";
-        const r = await fetch(ep, { method: "POST", headers: { "Content-Type": "application/json", "Authorization": "Bearer " + key }, body: JSON.stringify({ model: "allam-2-7b", messages: new Array({ role: "system", content: sys }).concat(messages) }) });
+        const r = await fetch(ep, {
+          method: "POST",
+          headers: { "Content-Type": "application/json", "Authorization": "Bearer " + key },
+          body: JSON.stringify({ model: "allam-2-7b", messages: new Array({ role: "system", content: sys }).concat(messages) })
+        });
         const d = await r.json(); if (d.error) throw new Error(d.error.message);
         const ch = firstOf(d.choices); return { text: stripEmojis((ch && ch.message && ch.message.content) || "") };
       }
-      const g = "googleapis" + DOT + "com", ep = "https:" + SLASH + SLASH + "generativelanguage" + DOT + g + SLASH + "v1beta" + SLASH + "models" + SLASH + "gemini-2.5-flash:generateContent?key=" + encodeURIComponent(key);
-      const r = await fetch(ep, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ system_instruction: { parts: new Array({ text: sys }) }, contents: messages.map((m) => ({ role: m.role === "assistant" ? "model" : "user", parts: new Array({ text: m.content }) })) }) });
+      const g = "googleapis" + DOT + "com";
+      const ep = "https:" + SLASH + SLASH + "generativelanguage" + DOT + g + SLASH + "v1beta" + SLASH + "models" + SLASH + "gemini-2.5-flash:generateContent?key=" + encodeURIComponent(key);
+      const r = await fetch(ep, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          system_instruction: { parts: new Array({ text: sys }) },
+          contents: messages.map((m) => ({ role: m.role === "assistant" ? "model" : "user", parts: new Array({ text: m.content }) }))
+        })
+      });
       const d = await r.json(); if (d.error) throw new Error(d.error.message);
-      const cand = firstOf(d.candidates), part = firstOf(cand && cand.content && cand.content.parts); return { text: stripEmojis((part && part.text) || "") };
+      const cand = firstOf(d.candidates), part = firstOf(cand && cand.content && cand.content.parts);
+      return { text: stripEmojis((part && part.text) || "") };
     }
     btnSpGen.onclick = async () => {
       const p = spPrompt.value.trim(), key = apiKey.value.trim(); if (!p || !key) return;
       renderSuperphase("<!DOCTYPE html><html><body style='background:#010306;color:#2ee673;font-family:monospace;padding:20px'>GENERATING...</body></html>");
-      try { const res = await callAiDirect(SUPER_PROMPT, new Array({ role: "user", content: p }), key); renderSuperphase(res.text); } catch (e) { renderSuperphase("<pre style='color:#ef4444'>" + e.message + "</pre>"); }
+      try { const res = await callAiDirect(SUPER_PROMPT, new Array({ role: "user", content: p }), key); renderSuperphase(res.text); }
+      catch (e) { renderSuperphase("<pre style='color:#ef4444'>" + e.message + "</pre>"); }
     };
     form.onsubmit = async (e) => {
       e.preventDefault(); const q = input.value.trim(); if (!q) return; input.value = ""; addLine("You", q);
       const span = addLine("Benson", "Thinking..."), key = apiKey.value.trim();
-      if (!key) { span.textContent = "Local Console v5.1 active. Add an API key for live AI."; return; }
+      if (!key) { span.textContent = "Local Console v5.2 active. Add an API key for live AI."; return; }
       try {
         const ql = q.toLowerCase();
         if (ql.includes("superphase") && (ql.includes("edit") || ql.includes("make") || ql.includes("build"))) {
@@ -1456,7 +1609,7 @@
         chatTurns.push({ role: "assistant", content: res.text }); span.textContent = res.text; say(res.text);
       } catch (err) { span.textContent = "API Error: " + err.message; }
     };
-    addLine("Benson", "BENSON v5.1 CLOAKING CEPHALOPOD TERMINAL ONLINE. All subsystems verified.");
+    addLine("Benson", "BENSON v5.2 CLOAKING CEPHALOPOD TERMINAL ONLINE. All subsystems verified.");
   </script>
 </body>
 </html>
