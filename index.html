@@ -1511,3 +1511,311 @@
       if (!voiceOn && "speechSynthesis" in window) window.speechSynthesis.cancel();
       else addLine("Benson", "Ethereal voice channel active.");
     };
+    const FRACTAL_SCALES = {
+      abyssal: new Array(110, 130.81, 146.83, 164.81, 196, 220),
+      hz432: new Array(108, 136.1, 144, 162, 192, 216),
+      pentatonic: new Array(130.81, 146.83, 164.81, 196, 220, 261.63),
+      void: new Array(55, 65.41, 73.42, 82.41, 98, 110)
+    };
+    function drawFractalLoop() {
+      if (!musicOn) return;
+      const c = fractalCanvas, g = c.getContext("2d");
+      const w = c.width, h = c.height, mode = fractalMode.value;
+      const cx = w / 2, cy = h / 2;
+      g.fillStyle = "rgba(1,3,6,0.16)"; g.fillRect(0, 0, w, h);
+      if (mode === "orbit") {
+        for (let r = 1; r <= 10; r++) {
+          g.strokeStyle = r % 2 === 0 ? "#2ee673" : "#38bdf8";
+          g.lineWidth = 2; g.beginPath();
+          g.arc(cx + Math.cos(fractalT + r * 0.4) * 35, cy, r * 14 + Math.sin(fractalT * 2 + r) * 8, 0, 6.28);
+          g.stroke();
+        }
+      } else if (mode === "web") {
+        for (let k = 0; k < 12; k++) {
+          const a = fractalT * 0.5 + (k * Math.PI) / 6;
+          g.strokeStyle = k % 2 === 0 ? "#2ee673" : "#f59e0b";
+          g.lineWidth = 1.6; g.beginPath();
+          g.moveTo(cx, cy);
+          g.lineTo(cx + Math.cos(a) * 380, cy + Math.sin(a) * 85);
+          g.stroke();
+        }
+      } else {
+        for (let b = 0; b < 6; b++) {
+          const baseA = fractalT * 0.4 + (b * Math.PI) / 3;
+          let px = cx, py = cy;
+          for (let s = 1; s <= 7; s++) {
+            const ang = baseA + Math.sin(fractalT * 1.3 + s * 0.65) * 0.85;
+            const len = (36 / s) + Math.cos(fractalT + b) * 6;
+            const nx = px + Math.cos(ang) * len * 1.9, ny = py + Math.sin(ang) * len;
+            g.strokeStyle = s % 2 === 0 ? "#2ee673" : "#38bdf8";
+            g.lineWidth = Math.max(1, 3.2 - s * 0.35);
+            g.beginPath(); g.moveTo(px, py); g.lineTo(nx, ny); g.stroke();
+            px = nx; py = ny;
+          }
+        }
+      }
+      fractalT += 0.025; fractalAnim = requestAnimationFrame(drawFractalLoop);
+    }
+    btnMusic.onclick = () => {
+      musicOn = !musicOn;
+      lblMusic.textContent = musicOn ? "FRACTAL MUSIC: ON" : "FRACTAL MUSIC: OFF";
+      btnMusic.classList.toggle("music-on", musicOn);
+      vuMusic.classList.toggle("on", musicOn);
+      fractalWrap.style.display = musicOn ? "block" : "none";
+      syncOctoDance(); updateBioField();
+      if (musicOn) {
+        const AC = window.AudioContext || window.webkitAudioContext; musicCtx = new AC();
+        const sc = FRACTAL_SCALES[musicScale.value] || FRACTAL_SCALES.abyssal;
+        let st = 0;
+        musicTimer = setInterval(() => {
+          if (!musicCtx || !mixState.frac) return;
+          const now = musicCtx.currentTime, o = musicCtx.createOscillator(), g = musicCtx.createGain();
+          o.type = "triangle"; o.frequency.value = sc[st % sc.length];
+          g.gain.setValueAtTime(0.0001, now);
+          g.gain.exponentialRampToValueAtTime(getChanGain("volFrac", "frac") * 0.08 + 0.002, now + 0.3);
+          g.gain.exponentialRampToValueAtTime(0.0001, now + 1.8);
+          o.connect(g); g.connect(musicCtx.destination);
+          o.start(now); o.stop(now + 1.85); st += 2;
+        }, parseInt(musicTempo.value, 10) || 950);
+        drawFractalLoop();
+      } else {
+        if (musicTimer) clearInterval(musicTimer);
+        if (fractalAnim) cancelAnimationFrame(fractalAnim);
+        if (musicCtx) { try { musicCtx.close(); } catch (e) {} musicCtx = null; }
+      }
+    };
+    let portalBeatOn = true, portalPadOn = true;
+    $("btnPortalBeat").onclick = () => {
+      portalBeatOn = !portalBeatOn;
+      $("btnPortalBeat").textContent = portalBeatOn ? "KICK/PERC: ON" : "KICK/PERC: OFF";
+    };
+    $("btnPortalDrone").onclick = () => {
+      portalPadOn = !portalPadOn;
+      $("btnPortalDrone").textContent = portalPadOn ? "PORTAL PAD: ON" : "PORTAL PAD: OFF";
+    };
+    function drawPortalLoop() {
+      if (!portalOn) return;
+      const c = $("portalCanvas"), g = c.getContext("2d");
+      const w = c.width, h = c.height, cx = w / 2, cy = h / 2;
+      g.fillStyle = "rgba(1,3,6,0.18)"; g.fillRect(0, 0, w, h);
+      for (let i = 0; i < 10; i++) {
+        const rad = ((portalT * 28 + i * 22) % 190) + 10;
+        g.strokeStyle = i % 2 === 0 ? "#22d3ee" : "#a855f7";
+        g.lineWidth = 2; g.beginPath();
+        g.ellipse(cx, cy, rad * 1.9, rad * 0.72, portalT * 0.22 + i * 0.08, 0, 6.28);
+        g.stroke();
+      }
+      portalT += 0.03; portalAnim = requestAnimationFrame(drawPortalLoop);
+    }
+    $("btnPortalMusic").onclick = () => {
+      portalOn = !portalOn;
+      $("lblPortalMusic").textContent = portalOn ? "PORTAL SYNTH: ON" : "PORTAL SYNTH: OFF";
+      $("btnPortalMusic").classList.toggle("music-on", portalOn);
+      $("vuPortal").classList.toggle("on", portalOn);
+      $("portalMusicWrap").style.display = portalOn ? "block" : "none";
+      syncOctoDance(); updateBioField();
+      if (portalOn) {
+        const AC = window.AudioContext || window.webkitAudioContext; portalCtx = new AC();
+        let st = 0; const notes = new Array(110, 130.81, 146.83, 164.81, 196, 220);
+        portalTimer = setInterval(() => {
+          if (!portalCtx || !mixState.port) return;
+          const now = portalCtx.currentTime, gv = getChanGain("volPort", "port") * 0.14;
+          if (portalBeatOn && st % 2 === 0) {
+            const ko = portalCtx.createOscillator(), kg = portalCtx.createGain();
+            ko.frequency.setValueAtTime(st % 4 === 0 ? 115 : 220, now);
+            ko.frequency.exponentialRampToValueAtTime(38, now + 0.14);
+            kg.gain.setValueAtTime(gv * 1.2, now);
+            kg.gain.exponentialRampToValueAtTime(0.0001, now + 0.16);
+            ko.connect(kg); kg.connect(portalCtx.destination);
+            ko.start(now); ko.stop(now + 0.17);
+          }
+          if (portalPadOn) {
+            const po = portalCtx.createOscillator(), pg = portalCtx.createGain();
+            po.type = "triangle"; po.frequency.value = notes[st % notes.length];
+            pg.gain.setValueAtTime(0.0001, now);
+            pg.gain.exponentialRampToValueAtTime(gv * 0.65, now + 0.18);
+            pg.gain.exponentialRampToValueAtTime(0.0001, now + 0.75);
+            po.connect(pg); pg.connect(portalCtx.destination);
+            po.start(now); po.stop(now + 0.8);
+          }
+          st++;
+        }, 320);
+        drawPortalLoop();
+      } else {
+        if (portalTimer) clearInterval(portalTimer);
+        if (portalAnim) cancelAnimationFrame(portalAnim);
+        if (portalCtx) { try { portalCtx.close(); } catch (e) {} portalCtx = null; }
+      }
+    };
+    btnGateway.onclick = () => window.openModal("gwWrap");
+    for (const b of gwWrap.querySelectorAll("button[data-gw]")) {
+      b.onclick = () => {
+        const hz = b.getAttribute("data-gw");
+        applyFrequency(parseFloat(hz)); beatOn = true; noiseOn = true;
+        startAudioEngine(); syncBeat(); syncNoise();
+        gwDesc.textContent = GW_NOTES[hz] || "";
+        addLine("Benson", GW_NOTES[hz]);
+      };
+    }
+    btnGwSend.onclick = () => {
+      const p = GW_PROTOCOLS[gwTool.value] || "";
+      gwDesc.textContent = p; window.closeAllModals(); addLine("Benson", p);
+    };
+    $("btnGateway2").onclick = () => {
+      window.openModal("gw2Wrap");
+      updateSkull2Brain(parseFloat(freq.value), Boolean(ctx) || musicOn || portalOn);
+    };
+    for (const b of $("gw2Wrap").querySelectorAll("button[data-gw2]")) {
+      b.onclick = () => {
+        activeGw2Key = b.getAttribute("data-gw2");
+        const m = GW2_INFO[activeGw2Key];
+        $("gw2Desc").textContent = m.txt;
+        applyFrequency(m.hz); beatOn = true; startAudioEngine(); syncBeat();
+        updateSkull2Brain(m.hz, true);
+        bioAura.setAttribute("stroke", "#a855f7");
+        bioCore.setAttribute("stroke", "#22d3ee");
+        bioReadout.innerHTML = "GW2 COUPLED: " + m.lbl + "<br />TORUS HOLOGRAM ACTIVE";
+      };
+    }
+    $("btnGw2Ask").onclick = () => {
+      const m = GW2_INFO[activeGw2Key];
+      window.closeAllModals();
+      addLine("Benson", "GATEWAY II // " + m.lbl + ": " + m.txt);
+    };
+    function renderSuperphase(codeStr) {
+      window.openModal("superWrap");
+      spCode.value = codeStr;
+      spFrame.srcdoc = codeStr;
+    }
+    btnSuper.onclick = () => {
+      window.openModal("superWrap");
+      if (!spCode.value.trim()) btnSpDemo.click();
+    };
+    btnSpRun.onclick = () => renderSuperphase(spCode.value);
+    btnSpDemo.onclick = () => {
+      const demo = "<!DOCTYPE html><html><body style='margin:0;background:#010306;color:#2ee673;"
+        + "font-family:monospace;display:flex;align-items:center;justify-content:center;"
+        + "height:100vh;flex-direction:column'>"
+        + "<h2 style='text-shadow:0 0 10px #2ee673'>SUPERPHASE SANDBOX LIVE</h2>"
+        + "<p style='color:#38bdf8'>Ask Benson in chat to edit or build any live visual tool here.</p>"
+        + "</body></html>";
+      renderSuperphase(demo);
+    };
+    btnSpSave.onclick = () => {
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(new Blob(new Array(spCode.value), { type: "text/html" }));
+      a.download = "benson-superphase.html"; a.click();
+    };
+    let qrngOn = false, qrngN = 0, qrngOnes = 0, qrngTimer = null;
+    $("btnQrng").onclick = () => window.openModal("qrngWrap");
+    function sampleQrng(n) {
+      const b = new Uint8Array(Math.ceil(n / 8)); crypto.getRandomValues(b); let ones = 0;
+      for (let i = 0; i < n; i++) if ((b[i >> 3] >> (i & 7)) & 1) ones++;
+      qrngN += n; qrngOnes += ones;
+      const z = (qrngOnes - qrngN * 0.5) / Math.sqrt(qrngN * 0.25);
+      qrngZScore = z.toFixed(3); updateAiSignaler();
+      $("qrngStats").textContent = "BITS: " + qrngN + " | Z-SCORE: " + qrngZScore;
+      $("qrngLog").textContent = "[" + new Date().toLocaleTimeString() + "] +" + n + " bits -> Z=" + qrngZScore + NL + $("qrngLog").textContent.slice(0, 800);
+    }
+    $("btnQrngBurst").onclick = () => sampleQrng(200);
+    $("btnQrngToggle").onclick = () => {
+      qrngOn = !qrngOn;
+      $("btnQrngToggle").textContent = qrngOn ? "QRNG STREAM: ON" : "QRNG STREAM: OFF";
+      if (qrngOn) { sampleQrng(128); qrngTimer = setInterval(() => sampleQrng(128), 1200); }
+      else if (qrngTimer) clearInterval(qrngTimer);
+    };
+    function loadBrowserTopic(raw, push) {
+      let q = raw.trim(); if (!q) return;
+      if (!q.includes(" ") && q.includes(DOT) && !q.startsWith("http")) q = "https:" + SLASH + SLASH + q;
+      if (push) browserHistory.push(q);
+      browserQuery.value = q; browserOutput.textContent = "DIALING: " + q + "...";
+      if (q.startsWith("http")) {
+        fetch("https:" + SLASH + SLASH + "r" + DOT + "jina" + DOT + "ai" + SLASH + q)
+          .then((r) => r.text())
+          .then((t) => { browserOutput.textContent = stripEmojis(t).slice(0, 3200); })
+          .catch(() => { browserOutput.textContent = "HOST BLOCKED // Try ycombinator.com"; });
+        return;
+      }
+      const wp = "https:" + SLASH + SLASH + "en" + DOT + "wikipedia" + DOT + "org";
+      fetch(wp + "/w/api.php?action=opensearch&search=" + encodeURIComponent(q) + "&limit=4&format=json&origin=*")
+        .then((r) => r.json())
+        .then((d) => fetch(wp + "/api/rest_v1/page/summary/" + encodeURIComponent(firstOf(secondOf(d)) || q)))
+        .then((r) => r.json())
+        .then((s) => { browserOutput.textContent = stripEmojis((s && s.extract) || "No text."); })
+        .catch(() => { browserOutput.textContent = "UNREACHABLE."; });
+    }
+    btnBrowser.onclick = () => window.openModal("browserWrap");
+    btnBrowserGo.onclick = () => loadBrowserTopic(browserQuery.value, true);
+    btnBrowserHome.onclick = () => { browserOutput.textContent = "INDEX: Enter ycombinator.com, mufon.com, npr.org, or Nikola Tesla above."; };
+    btnBrowserBack.onclick = () => { if (browserHistory.length > 1) { browserHistory.pop(); loadBrowserTopic(browserHistory[browserHistory.length - 1], false); } };
+    let treeAbort = false;
+    $("btnTree").onclick = () => window.openModal("treeWrap");
+    $("btnTreeStop").onclick = () => { treeAbort = true; };
+    $("btnTreeRun").onclick = async () => {
+      window.closeAllModals();
+      const doc = new DOMParser().parseFromString($("treeEditor").value, "text/html");
+      const nodes = Array.from(doc.querySelectorAll("node")).map((n) => n.textContent.trim());
+      treeAbort = false;
+      for (const q of nodes) {
+        if (treeAbort) break;
+        input.value = q; form.dispatchEvent(new Event("submit"));
+        await new Promise((r) => setTimeout(r, 900));
+      }
+    };
+    btnKey.onclick = () => window.openModal("keyBox");
+    btnSave.onclick = () => {
+      try {
+        if (apiKey.value.trim()) localStorage.setItem(STORAGE_KEY, apiKey.value.trim());
+        else localStorage.removeItem(STORAGE_KEY);
+      } catch (e) {}
+      syncAdvancedMode(); window.closeAllModals(); addLine("Benson", "API Key updated.");
+    };
+    btnResetKey.onclick = () => { apiKey.value = ""; try { localStorage.removeItem(STORAGE_KEY); } catch (e) {} syncAdvancedMode(); window.closeAllModals(); };
+    btnCopyDiag.onclick = () => { navigator.clipboard.writeText(diagBox.textContent); btnCopyDiag.textContent = "COPIED!"; setTimeout(() => { btnCopyDiag.textContent = "COPY DIAGNOSTIC REPORT"; }, 1200); };
+    btnLogic.onclick = () => { logicOn = !logicOn; btnLogic.textContent = logicOn ? "LOGIC: ON" : "LOGIC: OFF"; btnLogic.classList.toggle("active", logicOn); };
+    btnClear.onclick = () => { chat.innerHTML = ""; chatTurns = new Array(); addLine("Benson", "Terminal buffer cleared."); };
+    btnExport.onclick = () => { const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob(new Array(chat.innerText), { type: "text/plain" })); a.download = "benson-log.txt"; a.click(); };
+    const GLYPHS = new Array(
+      { n: "SEED OF LIFE", s: '<circle cx="50" cy="50" r="44" fill="none" stroke="#38bdf8" stroke-width="2"/><circle cx="50" cy="50" r="15" fill="none" stroke="#2ee673" stroke-width="2"/><circle cx="50" cy="35" r="15" fill="none" stroke="#2ee673" stroke-width="2"/><circle cx="50" cy="65" r="15" fill="none" stroke="#2ee673" stroke-width="2"/>' },
+      { n: "HARMONIC STAR", s: '<circle cx="50" cy="50" r="44" fill="none" stroke="#38bdf8" stroke-width="2"/><polygon points="50,10 85,70 15,70" fill="none" stroke="#2ee673" stroke-width="2.2"/><polygon points="50,90 85,30 15,30" fill="none" stroke="#22d3ee" stroke-width="2.2"/>' }
+    );
+    function renderGlyph() { const it = GLYPHS[glyphIdx % GLYPHS.length]; mysticGlyph.innerHTML = it.s; glyphName.textContent = it.n; }
+    renderGlyph(); glyphWrap.onclick = () => { glyphIdx++; renderGlyph(); }; setInterval(() => { glyphIdx++; renderGlyph(); }, 5000);
+    async function callAiDirect(sys, messages, key) {
+      if (key.startsWith("gsk_")) {
+        const ep = "https:" + SLASH + SLASH + "api" + DOT + "groq" + DOT + "com" + SLASH + "openai" + SLASH + "v1" + SLASH + "chat" + SLASH + "completions";
+        const r = await fetch(ep, { method: "POST", headers: { "Content-Type": "application/json", "Authorization": "Bearer " + key }, body: JSON.stringify({ model: "allam-2-7b", messages: new Array({ role: "system", content: sys }).concat(messages) }) });
+        const d = await r.json(); if (d.error) throw new Error(d.error.message);
+        const ch = firstOf(d.choices); return { text: stripEmojis((ch && ch.message && ch.message.content) || "") };
+      }
+      const g = "googleapis" + DOT + "com", ep = "https:" + SLASH + SLASH + "generativelanguage" + DOT + g + SLASH + "v1beta" + SLASH + "models" + SLASH + "gemini-2.5-flash:generateContent?key=" + encodeURIComponent(key);
+      const r = await fetch(ep, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ system_instruction: { parts: new Array({ text: sys }) }, contents: messages.map((m) => ({ role: m.role === "assistant" ? "model" : "user", parts: new Array({ text: m.content }) })) }) });
+      const d = await r.json(); if (d.error) throw new Error(d.error.message);
+      const cand = firstOf(d.candidates), part = firstOf(cand && cand.content && cand.content.parts); return { text: stripEmojis((part && part.text) || "") };
+    }
+    btnSpGen.onclick = async () => {
+      const p = spPrompt.value.trim(), key = apiKey.value.trim(); if (!p || !key) return;
+      renderSuperphase("<!DOCTYPE html><html><body style='background:#010306;color:#2ee673;font-family:monospace;padding:20px'>GENERATING...</body></html>");
+      try { const res = await callAiDirect(SUPER_PROMPT, new Array({ role: "user", content: p }), key); renderSuperphase(res.text); }
+      catch (e) { renderSuperphase("<pre style='color:#ef4444'>" + e.message + "</pre>"); }
+    };
+    form.onsubmit = async (e) => {
+      e.preventDefault(); const q = input.value.trim(); if (!q) return; input.value = ""; addLine("You", q);
+      const span = addLine("Benson", "Thinking..."), key = apiKey.value.trim();
+      if (!key) { span.textContent = "Local Console v6.1 active. Add an API key for live AI."; return; }
+      try {
+        const ql = q.toLowerCase();
+        if (ql.includes("superphase") && (ql.includes("edit") || ql.includes("make") || ql.includes("build"))) {
+          const res = await callAiDirect(SUPER_PROMPT, new Array({ role: "user", content: "CODE:\n" + spCode.value + "\nREQUEST:\n" + q }), key);
+          renderSuperphase(res.text); span.textContent = "Superphase updated and rendered live."; return;
+        }
+        chatTurns.push({ role: "user", content: q });
+        const sys = logicOn ? BASE_PROMPT + " Break answer into 3 numbered logical steps." : BASE_PROMPT;
+        const res = await callAiDirect(sys, chatTurns.slice(-8), key);
+        chatTurns.push({ role: "assistant", content: res.text }); span.textContent = res.text; say(res.text);
+      } catch (err) { span.textContent = "API Error: " + err.message; }
+    };
+    addLine("Benson", "BENSON v6.1 CLOAKING CEPHALOPOD TERMINAL ONLINE. All subsystems verified.");
+  </script>
+</body>
+</html>
