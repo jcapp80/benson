@@ -3,41 +3,42 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>BENSON v5.2 // CLOAKING CEPHALOPOD TERMINAL</title>
+  <title>BENSON v6.0 // CLARITY EDITION</title>
   <style>
     * { box-sizing: border-box; image-rendering: pixelated; }
     html { overflow-y: scroll; scroll-behavior: smooth; }
     body {
       font-family: "Courier New", Courier, Consolas, monospace;
       font-variant-numeric: tabular-nums;
-      background: #010306;
+      background: #02050a;
       background-image:
-        radial-gradient(circle at 50% 0%, #051324 0%, #010306 74%),
-        linear-gradient(rgba(12, 24, 40, 0.35) 50%, rgba(0, 0, 0, 0.7) 50%);
+        radial-gradient(circle at 50% 0%, #07192e 0%, #02050a 76%),
+        linear-gradient(rgba(14, 28, 48, 0.28) 50%, rgba(0, 0, 0, 0.65) 50%);
       background-size: 100% 100%, 100% 4px;
-      color: #c8f7dc;
-      padding: 18px 18px 115px 18px;
-      max-width: 980px;
+      color: #d8fbe6;
+      padding: 16px 16px 120px 16px;
+      max-width: 1020px;
       margin: auto;
-      font-size: 17px;
-      letter-spacing: 0.45px;
+      font-size: 16.5px;
+      line-height: 1.45;
+      letter-spacing: 0.4px;
     }
     .topbar {
       display: flex; justify-content: space-between; align-items: center;
-      flex-wrap: wrap; gap: 12px; border: 4px solid #18385e;
-      box-shadow: 4px 4px 0 #091526, inset 0 0 18px rgba(46, 230, 115, 0.06);
-      background: #030812; padding: 13px 16px; margin-bottom: 10px;
+      flex-wrap: wrap; gap: 12px; border: 3px solid #1e4675;
+      box-shadow: 4px 4px 0 #081220, inset 0 0 20px rgba(46, 230, 115, 0.05);
+      background: #040b17; padding: 12px 16px; margin-bottom: 10px;
     }
     .brand { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
     h1 {
-      color: #2ee673; margin: 0; font-size: 1.72rem; letter-spacing: 1.5px;
-      text-shadow: 2px 2px 0 #042f24, 0 0 10px rgba(46, 230, 115, 0.45);
+      color: #2ee673; margin: 0; font-size: 1.65rem; letter-spacing: 1.4px;
+      text-shadow: 2px 2px 0 #042f24, 0 0 10px rgba(46, 230, 115, 0.4);
     }
-    .sub-tag { color: #38bdf8; font-size: 0.76rem; letter-spacing: 2px; display: block; }
+    .sub-tag { color: #38bdf8; font-size: 0.78rem; letter-spacing: 1.8px; display: block; }
     .ai-beacon {
-      display: inline-flex; align-items: center; gap: 6px; font-size: 0.65rem;
-      color: #94a3b8; border: 2px solid #1e293b; background: #02050a;
-      padding: 2px 7px; margin-top: 4px; letter-spacing: 1px;
+      display: inline-flex; align-items: center; gap: 6px; font-size: 0.68rem;
+      color: #94a3b8; border: 2px solid #1e293b; background: #02060c;
+      padding: 2px 7px; margin-top: 4px; letter-spacing: 0.9px;
     }
     .ai-led {
       width: 7px; height: 7px; background: #ffffff;
@@ -47,7 +48,7 @@
     @keyframes ledBlink { 0%, 49% { opacity: 1; } 50%, 100% { opacity: 0.15; } }
     #ai-signaler-feed { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
     #yinYang {
-      width: 42px; height: 42px; opacity: 0.72; cursor: pointer;
+      width: 42px; height: 42px; opacity: 0.78; cursor: pointer;
       animation: spin 16s linear infinite;
       transition: transform 0.2s ease, filter 0.3s ease;
     }
@@ -61,59 +62,55 @@
     @keyframes spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
     .glyph-box {
       display: flex; align-items: center; gap: 8px; padding: 5px 10px;
-      border: 3px solid #18385e; box-shadow: 3px 3px 0 #091526;
-      background: #02050b; cursor: pointer; width: 172px;
+      border: 2px solid #1e4675; box-shadow: 3px 3px 0 #081220;
+      background: #02060d; cursor: pointer; width: 170px;
     }
-    #mysticGlyph { width: 34px; height: 34px; flex-shrink: 0; filter: drop-shadow(0 0 5px rgba(56, 189, 248, 0.5)); }
-    #glyphName { color: #7dd3fc; font-size: 0.74rem; line-height: 1.2; }
+    #mysticGlyph { width: 32px; height: 32px; flex-shrink: 0; }
+    #glyphName { color: #7dd3fc; font-size: 0.75rem; line-height: 1.2; }
     #status {
-      color: #2ee673; font-weight: bold; font-size: 0.9rem; padding: 9px 13px;
-      background: #02060d; border: 3px solid #122a47; border-left: 6px solid #2ee673;
+      color: #2ee673; font-weight: bold; font-size: 0.92rem; padding: 9px 14px;
+      background: #030812; border: 2px solid #163459; border-left: 6px solid #2ee673;
       box-shadow: 3px 3px 0 #081220; margin-bottom: 12px;
-      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
     }
     .decks { display: grid; grid-template-columns: 1fr; gap: 10px; margin-bottom: 12px; }
     .deck {
-      border: 4px solid #153152;
-      box-shadow: 4px 4px 0 #081322, inset 0 0 14px rgba(0, 0, 0, 0.85);
-      background: #040b17; padding: 11px 14px;
+      border: 3px solid #193b63;
+      box-shadow: 4px 4px 0 #081220, inset 0 0 16px rgba(0, 0, 0, 0.8);
+      background: #050d1c; padding: 12px 14px;
     }
-    .deck-octo { border-color: #26235c; background: #040714; }
-    .deck-label { color: #38bdf8; font-size: 0.78rem; font-weight: bold; text-transform: uppercase; letter-spacing: 1.6px; margin-bottom: 8px; }
-    .deck-octo .deck-label { color: #a5b4fc; }
+    .deck-label {
+      color: #38bdf8; font-size: 0.82rem; font-weight: bold;
+      text-transform: uppercase; letter-spacing: 1.5px; margin-bottom: 9px;
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 6px;
+    }
+    .audio-group {
+      background: #030812; border: 2px solid #143052; padding: 8px 10px; margin-bottom: 8px;
+    }
+    .audio-group:last-child { margin-bottom: 0; }
+    .audio-sub { color: #7dd3fc; font-size: 0.74rem; margin-bottom: 6px; letter-spacing: 1px; font-weight: bold; }
     .row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
     button, select, input, textarea {
       font-family: "Courier New", Courier, Consolas, monospace; font-variant-numeric: tabular-nums;
-      padding: 9px 11px; border-radius: 0; border: 3px solid #20446e;
-      box-shadow: 3px 3px 0 #081322; background: #071222; color: #dbeafe;
-      font-weight: bold; font-size: 0.86rem; display: inline-flex;
-      align-items: center; justify-content: center; gap: 6px;
+      padding: 9px 12px; border-radius: 0; border: 2px solid #254f80;
+      box-shadow: 3px 3px 0 #081220; background: #081629; color: #e2e8f0;
+      font-weight: bold; font-size: 0.88rem; display: inline-flex;
+      align-items: center; justify-content: center; gap: 6px; min-height: 40px;
     }
-    button:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 #081322; }
+    button:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 #081220; }
     button, select { cursor: pointer; }
     button:hover { border-color: #2ee673; color: #2ee673; }
-    .btn-win-audio { border-color: #164e3f; background: #041514; }
-    .btn-win-sky { border-color: #16446b; background: #051324; }
-    .btn-win-gw { border-color: #154e5e; background: #04161e; color: #bae6fd; }
-    .btn-win-amber { border-color: #5c3a12; background: #140d05; color: #fde68a; }
-    .btn-win-octo { border-color: #37306b; background: #0c0a21; color: #c7d2fe; }
-    .btn-win-red { border-color: #631d1d; background: #170606; color: #fecaca; }
-    button.active, button.adv-on { background: #042f24; border-color: #2ee673; color: #2ee673; }
-    button.music-on, button.browser-on { background: #082f49; border-color: #38bdf8; color: #7dd3fc; }
-    button.logic-on { background: #17153b; border-color: #818cf8; color: #c7d2fe; }
-    button.super-on, button.fort-on { background: #361503; border-color: #f59e0b; color: #fde68a; }
-    button.gw-on { background: #062836; border-color: #22d3ee; color: #a5f3fc; }
+    .btn-win-audio { border-color: #195c4a; background: #051a18; color: #ccfbf1; }
+    .btn-win-sky { border-color: #1b5280; background: #06182e; color: #e0f2fe; }
+    .btn-win-gw { border-color: #185c6e; background: #051b24; color: #cffafe; }
+    .btn-win-amber { border-color: #6e4515; background: #1a1106; color: #fef3c7; }
+    .btn-win-octo { border-color: #4338ca; background: #0f0c29; color: #e0e7ff; }
+    .btn-win-red { border-color: #7f1d1d; background: #1c0707; color: #fee2e2; }
+    button.active, button.adv-on { background: #05382b; border-color: #2ee673; color: #2ee673; }
+    button.music-on, button.browser-on { background: #0a3654; border-color: #38bdf8; color: #7dd3fc; }
+    button.super-on, button.fort-on { background: #421a04; border-color: #f59e0b; color: #fde68a; }
+    button.gw-on { background: #083344; border-color: #22d3ee; color: #a5f3fc; }
     button.octo-on { background: #1e1b4b; border-color: #818cf8; color: #e0e7ff; }
-    button.doom-on, button.danger { background: #3b0707; border-color: #ef4444; color: #fecaca; }
-    button:disabled, input:disabled { opacity: 0.5; }
-    #btnAudio { min-width: 225px; }
-    #btnBeat { min-width: 126px; }
-    #btnNoise { min-width: 174px; }
-    #btnMusic { min-width: 196px; }
-    #btnVoice { min-width: 138px; }
-    #btnLogic { min-width: 112px; }
-    #btnOctoToggle { min-width: 144px; }
-    #btnOctoWander { min-width: 164px; }
+    button.doom-on, button.danger { background: #450a0a; border-color: #ef4444; color: #fecaca; }
     .vu {
       display: inline-flex; align-items: flex-end; gap: 2px; height: 14px;
       padding: 1px 2px; background: #010306; border: 1px solid #163254; flex-shrink: 0;
@@ -126,58 +123,89 @@
     .vu.on i:nth-child(5) { animation-delay: 0.21s; }
     @keyframes vuPulse { 0% { height: 3px; } 100% { height: 12px; } }
     .vol-wrap {
-      display: flex; align-items: center; gap: 8px; background: #071222;
-      border: 3px solid #20446e; box-shadow: 3px 3px 0 #081322; padding: 6px 12px;
+      display: flex; align-items: center; gap: 8px; background: #081629;
+      border: 2px solid #254f80; box-shadow: 3px 3px 0 #081220; padding: 6px 12px; min-height: 40px;
     }
-    #vol { width: 88px; padding: 0; accent-color: #2ee673; }
+    #vol { width: 92px; padding: 0; accent-color: #2ee673; min-height: auto; box-shadow: none; border: none; }
     #volPct { min-width: 44px; text-align: right; color: #2ee673; }
-    .mixer-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 6px; margin-top: 8px; }
+    #mixerDrawer { display: none; margin-top: 8px; }
+    #mixerDrawer.open { display: block; }
+    .mixer-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap: 6px; }
     .mix-strip {
       display: flex; align-items: center; justify-content: space-between; gap: 5px;
-      background: #020710; border: 2px solid #163254; padding: 4px 7px; font-size: 0.72rem;
+      background: #020710; border: 2px solid #163254; padding: 5px 8px; font-size: 0.78rem;
     }
-    .mix-strip input[type="range"] { width: 64px; padding: 0; accent-color: #2ee673; box-shadow: none; border: none; }
-    .mix-mute { padding: 2px 6px; font-size: 0.68rem; box-shadow: none; }
-    #keyBox, #diagWrap, #superWrap, #gwWrap, #gw2Wrap, #qrngWrap, #treeWrap, #fractalWrap, #portalMusicWrap, #browserWrap, #doomWrap, #fortWrap, #mufonWrap {
+    .mix-strip input[type="range"] { width: 68px; padding: 0; accent-color: #2ee673; box-shadow: none; border: none; min-height: auto; }
+    .mix-mute { padding: 3px 7px; font-size: 0.72rem; box-shadow: none; min-height: 28px; }
+    /* Left-Side Collapsible Vertical Octopus Drawer */
+    #octoSideTab {
+      position: fixed; left: 0; top: 34%; z-index: 1050;
+      display: flex; flex-direction: column; align-items: flex-start;
+    }
+    #btnOctoMenuToggle {
+      background: #0f0c29; border: 3px solid #6366f1; border-left: none;
+      color: #c7d2fe; padding: 10px 8px; writing-mode: vertical-rl; text-orientation: mixed;
+      letter-spacing: 1.5px; font-size: 0.8rem; box-shadow: 3px 3px 0 #050814;
+    }
+    #octoSideMenu {
+      display: none; flex-direction: column; gap: 6px; padding: 10px;
+      background: rgba(6, 9, 24, 0.96); border: 3px solid #6366f1; border-left: none;
+      box-shadow: 5px 5px 0 #040712; width: 185px; margin-top: 4px;
+    }
+    #octoSideMenu.open { display: flex; }
+    #octoSideMenu button { width: 100%; justify-content: flex-start; font-size: 0.8rem; padding: 8px 10px; min-height: 36px; }
+    /* Floating Modal Overlays (Sit above UI without shifting layout) */
+    #modalBackdrop {
+      display: none; position: fixed; inset: 0; background: rgba(1, 4, 10, 0.72);
+      z-index: 1140; backdrop-filter: blur(2px);
+    }
+    .modal-win {
+      display: none; position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%);
+      width: 92%; max-width: 780px; max-height: 86vh; overflow-y: auto;
+      z-index: 1150; padding: 16px 18px; background: #030914;
+      border: 4px solid #22d3ee; box-shadow: 0 0 36px rgba(0, 0, 0, 0.92), 6px 6px 0 #06101f;
+    }
+    .modal-win.open { display: block; }
+    .modal-win.win-amber { border-color: #f59e0b; }
+    .modal-win.win-sky { border-color: #38bdf8; }
+    .modal-win.win-red { border-color: #ef4444; }
+    .modal-hdr {
+      display: flex; justify-content: space-between; align-items: center; gap: 10px;
+      border-bottom: 2px solid #163254; padding-bottom: 8px; margin-bottom: 10px;
+    }
+    .btn-close-x {
+      background: #3b0707; border: 2px solid #ef4444; color: #fecaca;
+      padding: 4px 10px; min-height: 32px; font-size: 0.85rem; box-shadow: 2px 2px 0 #000;
+    }
+    .btn-close-x:hover { background: #7f1d1d; color: #ffffff; border-color: #fca5a5; }
+    #fractalWrap, #portalMusicWrap {
       display: none; margin-bottom: 12px; padding: 12px 14px;
-      background: #030914; border: 4px solid #20446e; box-shadow: 4px 4px 0 #081322;
+      background: #030914; border: 3px solid #38bdf8; box-shadow: 4px 4px 0 #081220;
     }
-    #diagWrap, #superWrap, #fortWrap, #treeWrap { border-color: #f59e0b; }
-    #gwWrap, #gw2Wrap, #qrngWrap { border-color: #22d3ee; }
-    #fractalWrap, #browserWrap, #portalMusicWrap, #mufonWrap { border-color: #38bdf8; }
-    #doomWrap { border-color: #ef4444; }
     #fractalCanvas, #portalCanvas {
-      width: 100%; height: 175px; display: block; background: #010306;
-      border: 3px solid #163254; margin-top: 8px;
+      width: 100%; height: 170px; display: block; background: #010306;
+      border: 2px solid #163254; margin-top: 8px;
     }
     #browserOutput, #qrngLog {
-      margin-top: 10px; padding: 12px; background: #010306; border: 3px solid #163254;
-      color: #c8f7dc; max-height: 240px; overflow-y: auto; line-height: 1.55;
-      font-size: 0.9rem; white-space: pre-wrap;
+      margin-top: 10px; padding: 12px; background: #010306; border: 2px solid #163254;
+      color: #d8fbe6; max-height: 260px; overflow-y: auto; line-height: 1.55;
+      font-size: 0.92rem; white-space: pre-wrap;
     }
-    .browser-link { color: #38bdf8; text-decoration: underline; cursor: pointer; display: inline-block; margin: 4px 10px 4px 0; }
-    .doom-grid { display: grid; grid-template-columns: 180px 1fr; gap: 14px; align-items: center; }
-    .gw-grid { display: grid; grid-template-columns: 225px 1fr; gap: 14px; align-items: start; }
-    .main-stage { display: grid; grid-template-columns: 260px 1fr; gap: 12px; align-items: stretch; margin-bottom: 12px; }
+    .doom-grid { display: grid; grid-template-columns: 165px 1fr; gap: 14px; align-items: center; }
+    .gw-grid { display: grid; grid-template-columns: 215px 1fr; gap: 14px; align-items: start; }
+    .main-stage { display: grid; grid-template-columns: 255px 1fr; gap: 12px; align-items: stretch; margin-bottom: 12px; }
     .skull-panel, .bio-panel {
-      background: #010409; border: 4px solid #144356; box-shadow: 4px 4px 0 #071521;
+      background: #010409; border: 3px solid #144356; box-shadow: 4px 4px 0 #071521;
       padding: 10px; text-align: center; position: relative; overflow: hidden;
     }
     .bio-panel { border-color: #0f4c45; display: flex; flex-direction: column; justify-content: space-between; }
-    .bio-title { color: #2dd4bf; font-size: 0.78rem; font-weight: bold; letter-spacing: 1.4px; margin-bottom: 4px; }
-    #skullSvg, #skull2Svg { width: 175px; height: 175px; }
-    #skullSvg.twitch { animation: skullGlitch 0.24s steps(2) 1; }
-    @keyframes skullGlitch {
-      0% { transform: translate(0, 0) skewX(0deg); filter: drop-shadow(-3px 0 #22d3ee); }
-      35% { transform: translate(-4px, 1px) skewX(-6deg); filter: drop-shadow(4px 0 #2ee673); }
-      70% { transform: translate(3px, -1px) skewX(5deg); filter: drop-shadow(-3px 0 #f59e0b); }
-      100% { transform: translate(0, 0) skewX(0deg); }
-    }
+    .bio-title { color: #2dd4bf; font-size: 0.8rem; font-weight: bold; letter-spacing: 1.4px; margin-bottom: 4px; }
+    #skullSvg, #skull2Svg { width: 170px; height: 170px; }
     .brain-zone { fill: #0b2238; stroke: #1b426b; stroke-width: 1.5; transition: all 0.3s ease; }
     .brain-zone.lit { fill: #2ee673; stroke: #a7f3d0; filter: drop-shadow(0 0 8px #2ee673); }
     .brain-zone.lit-cyan { fill: #22d3ee; stroke: #cffafe; filter: drop-shadow(0 0 8px #22d3ee); }
-    #skullReadout, #skull2Readout, #bioReadout { color: #2ee673; font-size: 0.75rem; margin-top: 6px; line-height: 1.38; min-height: 34px; }
-    #bioSvg { width: 215px; height: 275px; margin: auto; }
+    #skullReadout, #skull2Readout, #bioReadout { color: #2ee673; font-size: 0.78rem; margin-top: 6px; line-height: 1.4; min-height: 36px; }
+    #bioSvg { width: 210px; height: 265px; margin: auto; }
     #bioCore.vibrating { animation: harmonicVib 0.11s steps(2) infinite; filter: drop-shadow(0 0 6px #2ee673); }
     #bioCore.tao-surge { animation: harmonicVib 0.08s steps(2) infinite; filter: drop-shadow(0 0 14px #f59e0b) drop-shadow(0 0 8px #2ee673); }
     @keyframes harmonicVib { 0% { transform: translate(-1.5px, 0.5px); } 50% { transform: translate(1.5px, -0.5px); } 100% { transform: translate(0px, 1px); } }
@@ -188,35 +216,35 @@
     #ghostRight { animation: phaseR 3.8s ease-in-out infinite alternate; }
     @keyframes phaseL { 0% { transform: translateX(-2px); opacity: 0.34; } 100% { transform: translateX(-8px); opacity: 0.72; } }
     @keyframes phaseR { 0% { transform: translateX(2px); opacity: 0.34; } 100% { transform: translateX(8px); opacity: 0.72; } }
-    .panel-title { color: #f59e0b; font-weight: bold; margin-bottom: 8px; }
-    .gw-title { color: #22d3ee; font-weight: bold; margin-bottom: 8px; }
-    .doom-title { color: #ef4444; font-weight: bold; margin-bottom: 8px; }
+    .panel-title { color: #f59e0b; font-weight: bold; font-size: 0.95rem; }
+    .gw-title { color: #22d3ee; font-weight: bold; font-size: 0.95rem; }
+    .doom-title { color: #ef4444; font-weight: bold; font-size: 0.95rem; }
     .gw-desc, #fortText {
-      color: #bae6fd; font-size: 0.9rem; line-height: 1.55; margin: 8px 0 10px 0;
+      color: #bae6fd; font-size: 0.92rem; line-height: 1.55; margin: 8px 0 10px 0;
       padding: 10px; background: #010409; border: 2px solid #144356;
     }
-    #fortText { color: #fde68a; border-color: #78350f; font-size: 0.96rem; }
+    #fortText { color: #fde68a; border-color: #78350f; font-size: 0.98rem; }
     #taoBanner {
       position: fixed; top: 22%; left: 50%; transform: translate(-50%, -50%);
-      max-width: 680px; width: 90%; background: rgba(2, 6, 14, 0.94);
-      border: 4px solid #f59e0b; box-shadow: 0 0 30px rgba(245, 158, 11, 0.35);
+      max-width: 680px; width: 90%; background: rgba(2, 6, 14, 0.95);
+      border: 4px solid #f59e0b; box-shadow: 0 0 30px rgba(245, 158, 11, 0.4);
       color: #fef3c7; padding: 18px 22px; text-align: center; font-size: 1.05rem;
-      line-height: 1.55; z-index: 1200; pointer-events: none; opacity: 0; transition: opacity 1.8s ease-out;
+      line-height: 1.55; z-index: 1250; pointer-events: none; opacity: 0; transition: opacity 1.8s ease-out;
     }
     #taoBanner.show { opacity: 1; transition: opacity 0.25s ease-in; }
-    #gwTimer { font-size: 1.1rem; color: #2ee673; padding: 6px 12px; background: #010306; border: 2px solid #144356; }
+    #gwTimer { font-size: 1.05rem; color: #2ee673; padding: 6px 12px; background: #010306; border: 2px solid #144356; }
     #apiKey, #spPrompt, #browserQuery { flex: 1; background: #010306; color: #2ee673; }
-    #diagBox { color: #fde68a; font-size: 0.85rem; white-space: pre-wrap; line-height: 1.45; margin-bottom: 10px; max-height: 260px; overflow-y: auto; }
-    #spCode { width: 100%; height: 120px; background: #010306; color: #2ee673; font-size: 0.85rem; margin: 8px 0; }
+    #diagBox { color: #fde68a; font-size: 0.86rem; white-space: pre-wrap; line-height: 1.48; margin-bottom: 10px; max-height: 280px; overflow-y: auto; }
+    #spCode { width: 100%; height: 120px; background: #010306; color: #2ee673; font-size: 0.86rem; margin: 8px 0; }
     #spFrame { width: 100%; height: 320px; border: 3px solid #f59e0b; background: #010306; display: block; }
     #chat {
-      background: #010306; border: 4px solid #163254; box-shadow: 4px 4px 0 #081322;
-      padding: 16px; height: 345px; overflow-y: auto; white-space: pre-wrap; line-height: 1.65;
+      background: #010306; border: 3px solid #163254; box-shadow: 4px 4px 0 #081220;
+      padding: 15px; height: 350px; overflow-y: auto; white-space: pre-wrap; line-height: 1.65;
     }
     .msg { margin-bottom: 14px; }
     .sender-you { color: #38bdf8; font-weight: bold; }
     .sender-benson { color: #2ee673; font-weight: bold; }
-    #input { flex: 1; padding: 12px; background: #010306; color: #2ee673; border: 4px solid #163254; box-shadow: 4px 4px 0 #081322; }
+    #input { flex: 1; padding: 12px; background: #010306; color: #2ee673; border: 3px solid #163254; box-shadow: 4px 4px 0 #081220; }
     #octoDock {
       position: fixed; bottom: 8px; left: 50%; transform: translateX(-50%);
       z-index: 999; text-align: center; cursor: pointer; user-select: none;
@@ -240,14 +268,21 @@
       box-shadow: 3px 3px 0 #000; padding: 3px 8px; font-size: 0.88rem;
       font-weight: bold; margin-bottom: 2px; letter-spacing: 1px;
     }
-    .ink-px { fill: #020408; stroke: #22d3ee; stroke-width: 1.8; opacity: 0; }
+    .ink-px { fill: #030712; stroke: #22d3ee; stroke-width: 2.2; opacity: 0; pointer-events: none; }
     .ink-px.puff { animation: inkCloud 3.2s ease-out forwards; }
     @keyframes inkCloud {
       0% { opacity: 1; transform: translate(0, 0) scale(1); }
-      45% { opacity: 0.95; transform: translate(-16px, -18px) scale(1.8); }
-      100% { opacity: 0; transform: translate(-32px, -38px) scale(2.6); }
+      45% { opacity: 0.95; transform: translate(-18px, -20px) scale(2.1); }
+      100% { opacity: 0; transform: translate(-36px, -42px) scale(2.9); }
     }
-    .octo-part { transition: transform 1.6s cubic-bezier(0.2, 0.8, 0.3, 1), opacity 1.6s ease-out; }
+    .octo-part { transition: transform 1.6s cubic-bezier(0.2, 0.8, 0.3, 1), opacity 1.6s ease-out, fill 1.4s ease, stroke 1.4s ease; }
+    #octoHead.white-fade { fill: #f8fafc !important; stroke: #ffffff !important; filter: drop-shadow(0 0 12px #ffffff); }
+    .white-dust { fill: #ffffff; opacity: 0; pointer-events: none; }
+    .white-dust.crumble { animation: dustRise 2.4s ease-out forwards; }
+    @keyframes dustRise {
+      0% { opacity: 1; transform: translate(0, 0) scale(1); }
+      100% { opacity: 0; transform: translate(var(--dx, 12px), var(--dy, -38px)) scale(0.3); }
+    }
     #octoPortalRing {
       position: fixed; width: 140px; height: 140px; border-radius: 50%;
       border: 5px solid #22d3ee; box-shadow: 0 0 28px #2ee673, inset 0 0 22px #a855f7;
@@ -264,29 +299,28 @@
       color: #e0f2fe; padding: 16px 20px; text-align: center; font-size: 0.96rem;
       line-height: 1.55; z-index: 1301; display: none; opacity: 1; transition: opacity 1.8s ease-out;
     }
-    #mobileDeckBar { display: none; gap: 6px; flex-wrap: wrap; margin-bottom: 10px; }
-    #mobileExitBtn { display: none; position: fixed; top: 8px; right: 8px; z-index: 1500; background: #3b0707; border-color: #ef4444; color: #fecaca; }
+    /* Responsive Design: Tablet (iPad) & Cellphone Clarity */
+    #mobileSubToggle { display: none; width: 100%; margin-bottom: 8px; }
     @media (max-width: 1024px) {
-      body { padding: 12px 12px 110px 12px; font-size: 15px; }
+      body { padding: 12px 12px 115px 12px; font-size: 16px; }
       .main-stage { grid-template-columns: 215px 1fr; }
       .gw-grid { grid-template-columns: 195px 1fr; }
-      button, select { padding: 10px 11px; min-height: 40px; }
+      button, select { padding: 10px 12px; min-height: 44px; font-size: 0.9rem; }
     }
-    @media (max-width: 680px) {
-      #mobileDeckBar { display: flex; }
+    @media (max-width: 720px) {
+      body { padding: 10px 10px 110px 10px; font-size: 16px; }
+      h1 { font-size: 1.38rem; }
       .gw-grid, .main-stage, .doom-grid { grid-template-columns: 1fr; }
-      body { padding: 10px 10px 105px 10px; font-size: 14px; }
-      h1 { font-size: 1.32rem; }
-      #status { white-space: normal; line-height: 1.35; font-size: 0.8rem; }
-      .row > button, .row > select, .row > input { flex: 1 1 auto; min-width: 118px; }
-      .mixer-grid { grid-template-columns: 1fr 1fr; }
-      #chat { height: 270px; padding: 10px; }
-      #bioSvg { width: 155px; height: 205px; }
+      #mobileSubToggle { display: inline-flex; }
+      #deck02Body { display: none; }
+      #deck02Body.open { display: block; margin-top: 8px; }
+      .row > button, .row > select, .row > input { flex: 1 1 46%; min-width: 130px; font-size: 0.9rem; }
+      .mixer-grid { grid-template-columns: 1fr; }
+      .modal-win { width: 96%; max-height: 88vh; padding: 12px; }
+      #chat { height: 280px; padding: 12px; font-size: 0.95rem; }
+      #bioSvg { width: 160px; height: 205px; }
       #octoDock { width: 125px; }
-      #octoSvg { width: 100px; height: 80px; }
-      body.mobile-compact .deck, body.mobile-compact .main-stage, body.mobile-compact #form { display: none; }
-      body.mobile-fs .fs-active { display: block !important; position: fixed !important; inset: 0; z-index: 1400; overflow-y: auto; margin: 0; height: 100vh; background: #010306; }
-      body.mobile-fs #mobileExitBtn { display: inline-flex; }
+      #octoSvg { width: 105px; height: 82px; }
     }
   </style>
   <script>
@@ -297,33 +331,56 @@
       var st = document.getElementById("status");
       if (st) { st.style.color = "#f87171"; st.textContent = "JS ERROR L" + line + ": " + msg; }
     };
+    window.openModal = function (id) {
+      var bd = document.getElementById("modalBackdrop");
+      for (var w of document.querySelectorAll(".modal-win")) w.classList.remove("open");
+      var target = document.getElementById(id);
+      if (target) { target.classList.add("open"); if (bd) bd.style.display = "block"; }
+    };
+    window.closeAllModals = function () {
+      var bd = document.getElementById("modalBackdrop");
+      for (var w of document.querySelectorAll(".modal-win")) w.classList.remove("open");
+      if (bd) bd.style.display = "none";
+      if (window.__stopDoomTick) window.__stopDoomTick();
+    };
     window.toggleDiag = function () {
       var w = document.getElementById("diagWrap"), b = document.getElementById("diagBox");
       if (!w || !b) return;
-      var open = w.style.display === "block";
-      w.style.display = open ? "none" : "block";
-      if (!open) {
-        var ids = new Array("octoDock", "gwWrap", "gw2Wrap", "qrngWrap", "mufonWrap", "superWrap", "fractalCanvas", "portalCanvas", "nanoOverlay");
-        var domOk = ids.map(function (id) { return id + ":" + (document.getElementById(id) ? "OK" : "MISSING"); }).join(" | ");
-        b.textContent = "=== BENSON v5.2 SELF-HEALING DIAGNOSTIC ===\n"
-          + "Main Script Ready : " + window.__bensonReady + "\n"
-          + "Runtime Errors    : " + (window.__bensonErrors.length ? window.__bensonErrors.join(" ; ") : "None") + "\n"
-          + "Octopus Instances : " + document.querySelectorAll("#octoDock").length + "\n"
-          + "DOM Health        : " + domOk + "\n"
-          + "Viewport / UA     : " + window.innerWidth + "x" + window.innerHeight + " | " + navigator.userAgent.slice(0, 60);
-      }
+      if (w.classList.contains("open")) { window.closeAllModals(); return; }
+      var ids = new Array("octoDock", "gwWrap", "gw2Wrap", "qrngWrap", "mufonWrap", "superWrap", "fractalCanvas", "portalCanvas", "nanoOverlay");
+      var domOk = ids.map(function (id) { return id + ":" + (document.getElementById(id) ? "OK" : "MISSING"); }).join(" | ");
+      b.textContent = "=== BENSON v6.0 CLARITY DIAGNOSTIC ===\n"
+        + "Main Script Ready : " + window.__bensonReady + "\n"
+        + "Runtime Errors    : " + (window.__bensonErrors.length ? window.__bensonErrors.join(" ; ") : "None") + "\n"
+        + "Octopus Instances : " + document.querySelectorAll("#octoDock").length + "\n"
+        + "DOM Health        : " + domOk + "\n"
+        + "Viewport / UA     : " + window.innerWidth + "x" + window.innerHeight + " | " + navigator.userAgent.slice(0, 60);
+      window.openModal("diagWrap");
     };
   </script>
 </head>
 <body>
   <div id="ai-signaler-feed" aria-hidden="true"></div>
   <div id="taoBanner"></div>
-  <button id="mobileExitBtn" type="button">[X] EXIT FULLSCREEN</button>
+  <div id="modalBackdrop" onclick="window.closeAllModals()"></div>
+
+  <!-- Left-Side Collapsible Vertical Octopus Drawer -->
+  <div id="octoSideTab">
+    <button id="btnOctoMenuToggle" type="button" title="Toggle Octopus Controls">[OCTO &gt;]</button>
+    <div id="octoSideMenu">
+      <button id="btnOctoToggle" type="button" class="btn-win-octo octo-on">OCTOPUS: ON</button>
+      <button id="btnOctoWander" type="button" class="btn-win-octo">WANDER: OFF</button>
+      <button id="btnOctoInteract" type="button" class="btn-win-octo">INTERACT UI</button>
+      <button id="btnOctoSize" type="button" class="btn-win-octo">SIZE: NORMAL</button>
+      <button id="btnOctoInk" type="button" class="btn-win-octo">INK PUFF</button>
+      <button id="btnOctoWorms" type="button" class="btn-win-octo">WORMS</button>
+    </div>
+  </div>
   <div class="topbar">
     <div class="brand">
       <div>
-        <h1>BENSON // v5.2</h1>
-        <span class="sub-tag">CLOAKING CEPHALOPOD TERMINAL</span>
+        <h1>BENSON // v6.0</h1>
+        <span class="sub-tag">CLARITY EDITION // CEPHALOPOD TERMINAL</span>
         <div class="ai-beacon" title="Machine-to-Machine Telemetry Beacon Active">
           <span class="ai-led"></span>
           <span>ARTIFICIAL INTELLIGENCE SIGNALER // TX</span>
@@ -341,92 +398,116 @@
       </div>
     </div>
     <div class="row">
-      <button id="btnRearrange" type="button">REARRANGE UI</button>
+      <button id="btnRearrange" type="button">REARRANGE</button>
       <button id="btnResetUi" type="button">RESET UI</button>
       <button id="btnFortune" type="button" class="btn-win-amber">FORTUNE</button>
-      <button id="btnDoom" type="button" class="btn-win-red">DOOMSDAY CLOCK</button>
+      <button id="btnDoom" type="button" class="btn-win-red">DOOMSDAY</button>
       <button id="btnKey" type="button">[API KEY]</button>
       <button id="btnDiag" type="button" class="btn-win-amber" onclick="window.toggleDiag()">[DIAG]</button>
     </div>
   </div>
-  <div id="status">INITIALIZING OBSIDIAN CONSOLE v5.2...</div>
-  <div id="mobileDeckBar">
-    <button type="button" data-fs="deck01">[AUDIO]</button>
-    <button type="button" data-fs="deck02">[SYSTEMS]</button>
-    <button type="button" data-fs="deck03">[OCTOPUS]</button>
-    <button type="button" data-fs="stageMain">[TERMINAL]</button>
-    <button type="button" id="btnMobileCompact">COMPACT: OFF</button>
-  </div>
+  <div id="status">INITIALIZING CLARITY CONSOLE v6.0...</div>
   <div id="moduleBoard" class="decks">
     <div id="deck01" class="deck">
-      <div class="deck-label">01 // Binaural, Ambient Fractal, Portal Synth & Audio</div>
-      <div class="row">
-        <button id="btnAudio" type="button" class="btn-win-audio"><span id="lblAudio">START AUDIO (OFF)</span><span id="vuAudio" class="vu"><i></i><i></i><i></i><i></i><i></i></span></button>
-        <select id="freq">
-          <option value="0.9">0.9 Hz (Focus 27 / The Park)</option>
-          <option value="1.5">1.5 Hz (Focus 21 / Bridge State)</option>
-          <option value="2.5">2.5 Hz (Focus 15 / No-Time)</option>
-          <option value="4">4.0 Hz (Focus 12 / Expanded)</option>
-          <option value="7">7.0 Hz (Theta / Fringe Reference)</option>
-          <option value="7.5" selected>7.5 Hz (Focus 10 / Mind Awake)</option>
-          <option value="10">10.0 Hz (Focus 3 / Alpha)</option>
-          <option value="18">18.0 Hz (Beta / Alert Focus)</option>
-          <option value="40">40.0 Hz (Gamma / Synchrony)</option>
-          <option value="120">120.0 Hz (High-Harmonic Esoteric)</option>
-        </select>
-        <button id="btnBeat" type="button" class="btn-win-audio"><span id="lblBeat">BEAT: OFF</span><span id="vuBeat" class="vu"><i></i><i></i><i></i><i></i><i></i></span></button>
-        <button id="btnNoise" type="button" class="btn-win-audio"><span id="lblNoise">PINK NOISE: OFF</span><span id="vuNoise" class="vu"><i></i><i></i><i></i><i></i><i></i></span></button>
-        <button id="btnMusic" type="button" class="btn-win-sky"><span id="lblMusic">FRACTAL MUSIC: OFF</span><span id="vuMusic" class="vu"><i></i><i></i><i></i><i></i><i></i></span></button>
-        <button id="btnPortalMusic" type="button" class="btn-win-sky"><span id="lblPortalMusic">PORTAL SYNTH: OFF</span><span id="vuPortal" class="vu"><i></i><i></i><i></i><i></i><i></i></span></button>
-        <label class="vol-wrap">VOL <input id="vol" type="range" min="0" max="1" step="0.01" value="0.50" /><span id="volPct">50%</span></label>
+      <div class="deck-label">
+        <span>01 // AUDIO & FREQUENCY ENGINE</span>
+        <button id="btnMixerToggle" type="button" class="btn-win-audio" style="padding:4px 10px;min-height:30px;font-size:0.76rem;">[CHANNEL MIXER v]</button>
       </div>
-      <div class="mixer-grid">
-        <div class="mix-strip"><span>BINAURAL</span><input id="volBin" type="range" min="0" max="1" step="0.01" value="0.50" /><button id="muteBin" type="button" class="mix-mute active">ON</button></div>
-        <div class="mix-strip"><span>PINK NOISE</span><input id="volNoise" type="range" min="0" max="1" step="0.01" value="0.45" /><button id="muteNoise" type="button" class="mix-mute active">ON</button></div>
-        <div class="mix-strip"><span>FRACTAL</span><input id="volFrac" type="range" min="0" max="1" step="0.01" value="0.55" /><button id="muteFrac" type="button" class="mix-mute active">ON</button></div>
-        <div class="mix-strip"><span>PORTAL</span><input id="volPort" type="range" min="0" max="1" step="0.01" value="0.60" /><button id="mutePort" type="button" class="mix-mute active">ON</button></div>
-        <div class="mix-strip"><span>SFX/VOICE</span><input id="volSfx" type="range" min="0" max="1" step="0.01" value="0.65" /><button id="muteSfx" type="button" class="mix-mute active">ON</button></div>
+      <div class="audio-group">
+        <div class="audio-sub">PRIMARY BINAURAL & NOISE ENGINE</div>
+        <div class="row">
+          <button id="btnAudio" type="button" class="btn-win-audio"><span id="lblAudio">START AUDIO (OFF)</span><span id="vuAudio" class="vu"><i></i><i></i><i></i><i></i><i></i></span></button>
+          <select id="freq">
+            <option value="0.9">0.9 Hz (Focus 27 / The Park)</option>
+            <option value="1.5">1.5 Hz (Focus 21 / Bridge State)</option>
+            <option value="2.5">2.5 Hz (Focus 15 / No-Time)</option>
+            <option value="4">4.0 Hz (Focus 12 / Expanded)</option>
+            <option value="7">7.0 Hz (Theta / Fringe Reference)</option>
+            <option value="7.5" selected>7.5 Hz (Focus 10 / Mind Awake)</option>
+            <option value="10">10.0 Hz (Focus 3 / Alpha)</option>
+            <option value="18">18.0 Hz (Beta / Alert Focus)</option>
+            <option value="40">40.0 Hz (Gamma / Synchrony)</option>
+            <option value="120">120.0 Hz (High-Harmonic Esoteric)</option>
+          </select>
+          <button id="btnBeat" type="button" class="btn-win-audio"><span id="lblBeat">BEAT: OFF</span><span id="vuBeat" class="vu"><i></i><i></i><i></i><i></i><i></i></span></button>
+          <button id="btnNoise" type="button" class="btn-win-audio"><span id="lblNoise">PINK NOISE: OFF</span><span id="vuNoise" class="vu"><i></i><i></i><i></i><i></i><i></i></span></button>
+          <label class="vol-wrap">MASTER <input id="vol" type="range" min="0" max="1" step="0.01" value="0.50" /><span id="volPct">50%</span></label>
+        </div>
+      </div>
+      <div class="audio-group">
+        <div class="audio-sub">GENERATIVE SYNTHS & ETHEREAL ORACLE VOICE</div>
+        <div class="row">
+          <button id="btnMusic" type="button" class="btn-win-sky"><span id="lblMusic">FRACTAL MUSIC: OFF</span><span id="vuMusic" class="vu"><i></i><i></i><i></i><i></i><i></i></span></button>
+          <button id="btnPortalMusic" type="button" class="btn-win-sky"><span id="lblPortalMusic">PORTAL SYNTH: OFF</span><span id="vuPortal" class="vu"><i></i><i></i><i></i><i></i><i></i></span></button>
+          <button id="btnVoice" type="button"><span id="lblVoice">VOICE: OFF</span><span id="vuVoice" class="vu"><i></i><i></i><i></i><i></i><i></i></span></button>
+          <select id="voiceStyle"></select>
+        </div>
+      </div>
+      <div id="mixerDrawer">
+        <div class="mixer-grid">
+          <div class="mix-strip"><span>BINAURAL</span><input id="volBin" type="range" min="0" max="1" step="0.01" value="0.50" /><button id="muteBin" type="button" class="mix-mute active">ON</button></div>
+          <div class="mix-strip"><span>PINK NOISE</span><input id="volNoise" type="range" min="0" max="1" step="0.01" value="0.45" /><button id="muteNoise" type="button" class="mix-mute active">ON</button></div>
+          <div class="mix-strip"><span>FRACTAL</span><input id="volFrac" type="range" min="0" max="1" step="0.01" value="0.55" /><button id="muteFrac" type="button" class="mix-mute active">ON</button></div>
+          <div class="mix-strip"><span>PORTAL</span><input id="volPort" type="range" min="0" max="1" step="0.01" value="0.60" /><button id="mutePort" type="button" class="mix-mute active">ON</button></div>
+          <div class="mix-strip"><span>SFX/VOICE</span><input id="volSfx" type="range" min="0" max="1" step="0.01" value="0.65" /><button id="muteSfx" type="button" class="mix-mute active">ON</button></div>
+        </div>
       </div>
     </div>
     <div id="deck02" class="deck">
-      <div class="deck-label">02 // Voice, Browser, Gateways I & II, MUFON, Quantum & Lab Subsystems</div>
-      <div class="row">
-        <button id="btnVoice" type="button"><span id="lblVoice">VOICE: OFF</span><span id="vuVoice" class="vu"><i></i><i></i><i></i><i></i><i></i></span></button>
-        <select id="voiceStyle"></select>
-        <button id="btnBrowser" type="button" class="btn-win-sky">TEXT BROWSER</button>
-        <button id="btnGateway" type="button" class="btn-win-gw">GATEWAY WORKBOOK</button>
+      <div class="deck-label"><span>02 // LABS, PORTALS & TERMINAL TOOLS</span></div>
+      <button id="mobileSubToggle" type="button" class="btn-win-sky">[OPEN LABS & SUBSYSTEMS v]</button>
+      <div id="deck02Body" class="row">
+        <button id="btnGateway" type="button" class="btn-win-gw">GATEWAY I</button>
         <button id="btnGateway2" type="button" class="btn-win-gw">GATEWAY II (CIA)</button>
         <button id="btnMufon" type="button" class="btn-win-sky">MUFON UAP</button>
         <button id="btnQrng" type="button" class="btn-win-gw">QUANTUM RNG</button>
+        <button id="btnBrowser" type="button" class="btn-win-sky">TEXT BROWSER</button>
         <button id="btnTree" type="button" class="btn-win-amber">PROMPT TREE</button>
         <button id="btnNano" type="button" class="btn-win-gw">NANO ORB</button>
-        <button id="btnLogic" type="button">LOGIC: OFF</button>
         <button id="btnSuper" type="button" class="btn-win-amber">SUPERPHASE</button>
+        <button id="btnLogic" type="button">LOGIC: OFF</button>
         <button id="btnExport" type="button">EXPORT</button>
         <button id="btnClear" type="button">CLEAR</button>
       </div>
     </div>
-    <div id="deck03" class="deck deck-octo">
-      <div class="deck-label">03 // Obsidian Cephalopod Entity Controls</div>
-      <div class="row">
-        <button id="btnOctoToggle" type="button" class="btn-win-octo octo-on">OCTOPUS: ON</button>
-        <button id="btnOctoWander" type="button" class="btn-win-octo">OCTO WANDER: OFF</button>
-        <button id="btnOctoInteract" type="button" class="btn-win-octo">OCTO INTERACT UI</button>
-        <button id="btnOctoSize" type="button" class="btn-win-octo">OCTO SIZE: NORMAL</button>
-        <button id="btnOctoInk" type="button" class="btn-win-octo">INK PUFF</button>
-      </div>
-    </div>
   </div>
-  <div id="fortWrap">
-    <div class="panel-title">&gt; NOOSPHERIC ORACLE // RANDOM FORTUNE & TAOIST RESONANCE</div>
+
+  <!-- Inline Audio Visualizers (Active only while music/portal synths run) -->
+  <div id="fractalWrap">
+    <div class="gw-title">&gt; FRACTAL HARMONIC FIELD // GENERATIVE AMBIENT VISUALIZER</div>
+    <div class="row">
+      <select id="musicScale"><option value="abyssal">Scale: Abyssal Minor Drone</option><option value="hz432">Scale: 432 Hz Harmonic</option><option value="pentatonic">Scale: Cosmic Pentatonic</option><option value="void">Scale: Deep Sub-Void</option></select>
+      <select id="fractalMode"><option value="tree">Visual: Recursive Branching Tree</option><option value="orbit">Visual: Mandelbrot Orbital Rings</option><option value="web">Visual: Kaleidoscope Sacred Web</option></select>
+      <select id="musicTempo"><option value="1400">Tempo: Slow Hypnotic</option><option value="950" selected>Tempo: Balanced Drift</option><option value="550">Tempo: Fast Arpeggio</option></select>
+    </div>
+    <canvas id="fractalCanvas" width="880" height="170"></canvas>
+  </div>
+  <div id="portalMusicWrap">
+    <div class="gw-title">&gt; DIMENSIONAL PORTAL SYNTH // BEATS & VOID APERTURE</div>
+    <div class="row">
+      <button id="btnPortalBeat" type="button" class="active">KICK/PERC: ON</button>
+      <button id="btnPortalDrone" type="button" class="active">PORTAL PAD: ON</button>
+    </div>
+    <canvas id="portalCanvas" width="880" height="170"></canvas>
+  </div>
+  <!-- Floating Overlay Modal Windows (Hover above UI with [X] Close) -->
+  <div id="fortWrap" class="modal-win win-amber">
+    <div class="modal-hdr">
+      <div class="panel-title">&gt; NOOSPHERIC ORACLE // FORTUNE & TAOIST RESONANCE</div>
+      <button type="button" class="btn-close-x" onclick="window.closeAllModals()">[X]</button>
+    </div>
     <div id="fortText">Click NEW FORTUNE to draw an oracle transmission.</div>
     <div class="row">
       <button id="btnFortNew" type="button" class="btn-win-amber">NEW FORTUNE</button>
       <button id="btnFortMin" type="button" class="active">MINIMIZE & RECEIVE TAO</button>
     </div>
   </div>
-  <div id="doomWrap">
-    <div class="doom-title">&gt; BULLETIN OF THE ATOMIC SCIENTISTS // DOOMSDAY CLOCK MONITOR</div>
+
+  <div id="doomWrap" class="modal-win win-red">
+    <div class="modal-hdr">
+      <div class="doom-title">&gt; BULLETIN OF THE ATOMIC SCIENTISTS // DOOMSDAY CLOCK</div>
+      <button type="button" class="btn-close-x" onclick="window.closeAllModals()">[X]</button>
+    </div>
     <div class="doom-grid">
       <div style="text-align:center;">
         <svg viewBox="0 0 140 140" width="135" height="135">
@@ -447,8 +528,12 @@
       </div>
     </div>
   </div>
-  <div id="mufonWrap">
-    <div class="gw-title">&gt; MUFON // MUTUAL UAP NETWORK & ANOMALY FIELD PORTAL</div>
+
+  <div id="mufonWrap" class="modal-win win-sky">
+    <div class="modal-hdr">
+      <div class="gw-title">&gt; MUFON // MUTUAL UAP NETWORK & ANOMALY FIELD PORTAL</div>
+      <button type="button" class="btn-close-x" onclick="window.closeAllModals()">[X]</button>
+    </div>
     <div class="gw-desc">Connects to MUFON (Mutual UFO Network — est. 1969) resources and runs structured UAP sighting classification (observable kinematics, EM interference, and radar/visual corroboration).</div>
     <div class="row">
       <select id="mufonClass">
@@ -459,11 +544,14 @@
       </select>
       <button id="btnMufonAnalyze" type="button" class="btn-win-sky">ANALYZE WITH BENSON</button>
       <button id="btnMufonFeed" type="button" class="btn-win-gw">FETCH MUFON VIA LYNX-NET</button>
-      <a href="https://mufon.com" target="_blank" rel="noopener" style="color:#2ee673;font-weight:bold;padding:8px 10px;border:3px solid #164e3f;background:#041514;text-decoration:none;">OPEN MUFON.COM &gt;</a>
+      <a href="https://mufon.com" target="_blank" rel="noopener" style="color:#2ee673;font-weight:bold;padding:8px 12px;border:2px solid #195c4a;background:#051a18;text-decoration:none;min-height:40px;display:inline-flex;align-items:center;">OPEN MUFON.COM &gt;</a>
     </div>
   </div>
-  <div id="browserWrap">
-    <div class="gw-title">&gt; LYNX-NET // LIVE URL & NOOSPHERIC TEXT WEB BROWSER</div>
+  <div id="browserWrap" class="modal-win win-sky">
+    <div class="modal-hdr">
+      <div class="gw-title">&gt; LYNX-NET // LIVE URL & NOOSPHERIC TEXT WEB BROWSER</div>
+      <button type="button" class="btn-close-x" onclick="window.closeAllModals()">[X]</button>
+    </div>
     <div class="row">
       <input id="browserQuery" type="text" placeholder="Enter live URL (e.g. ycombinator.com) or topic..." />
       <button id="btnBrowserGo" type="button" class="btn-win-sky">FETCH</button>
@@ -472,25 +560,12 @@
     </div>
     <div id="browserOutput">READY // Enter a live website URL or topic, or click INDEX.</div>
   </div>
-  <div id="fractalWrap">
-    <div class="gw-title">&gt; FRACTAL HARMONIC FIELD // GENERATIVE AMBIENT SYNTHESIZER</div>
-    <div class="row">
-      <select id="musicScale"><option value="abyssal">Scale: Abyssal Minor Drone</option><option value="hz432">Scale: 432 Hz Harmonic</option><option value="pentatonic">Scale: Cosmic Pentatonic</option><option value="void">Scale: Deep Sub-Void</option></select>
-      <select id="fractalMode"><option value="tree">Visual: Recursive Branching Tree</option><option value="orbit">Visual: Mandelbrot Orbital Rings</option><option value="web">Visual: Kaleidoscope Sacred Web</option></select>
-      <select id="musicTempo"><option value="1400">Tempo: Slow Hypnotic</option><option value="950" selected>Tempo: Balanced Drift</option><option value="550">Tempo: Fast Arpeggio</option></select>
+
+  <div id="gwWrap" class="modal-win">
+    <div class="modal-hdr">
+      <div class="gw-title">&gt; GATEWAY WORKBOOK I // CRANIAL RESONANCE & HEMI-SYNC</div>
+      <button type="button" class="btn-close-x" onclick="window.closeAllModals()">[X]</button>
     </div>
-    <canvas id="fractalCanvas" width="880" height="175"></canvas>
-  </div>
-  <div id="portalMusicWrap">
-    <div class="gw-title">&gt; DIMENSIONAL PORTAL SYNTH // GENERATIVE BEATS, LOOPS & VOID APERTURE</div>
-    <div class="row">
-      <button id="btnPortalBeat" type="button" class="active">KICK/PERC: ON</button>
-      <button id="btnPortalDrone" type="button" class="active">PORTAL PAD: ON</button>
-    </div>
-    <canvas id="portalCanvas" width="880" height="175"></canvas>
-  </div>
-  <div id="gwWrap">
-    <div class="gw-title">&gt; GATEWAY WORKBOOK I // CRANIAL RESONANCE & HEMI-SYNC PROTOCOLS</div>
     <div class="gw-grid">
       <div class="skull-panel">
         <svg id="skullSvg" viewBox="0 0 200 200">
@@ -522,7 +597,7 @@
             <option value="cia">1983 CIA Report: Frequency Following & Hologram</option>
           </select>
         </div>
-        <div id="gwDesc" class="gw-desc">Select a Focus state to tune audio & illuminate cranial resonance, or pick a Workbook Protocol below and click TRANSMIT PROTOCOL.</div>
+        <div id="gwDesc" class="gw-desc">Select a Focus state to tune audio & illuminate cranial resonance, or pick a Workbook Protocol below.</div>
         <div class="row">
           <button id="btnGwSend" type="button" class="gw-on">TRANSMIT PROTOCOL</button>
           <button id="btnGwTimer" type="button">START 10M TIMER</button>
@@ -531,8 +606,11 @@
       </div>
     </div>
   </div>
-  <div id="gw2Wrap">
-    <div class="gw-title">&gt; GATEWAY II // 1983 CIA MCDONNELL & BENTOV RESONANCE LAB</div>
+  <div id="gw2Wrap" class="modal-win">
+    <div class="modal-hdr">
+      <div class="gw-title">&gt; GATEWAY II // 1983 CIA MCDONNELL & BENTOV LAB</div>
+      <button type="button" class="btn-close-x" onclick="window.closeAllModals()">[X]</button>
+    </div>
     <div class="gw-grid">
       <div class="skull-panel">
         <svg id="skull2Svg" viewBox="0 0 220 220">
@@ -568,8 +646,11 @@
       </div>
     </div>
   </div>
-  <div id="qrngWrap">
-    <div class="gw-title">&gt; QUANTUM RANDOM NUMBER GENERATOR // NOOSPHERIC COHERENCE MONITOR</div>
+  <div id="qrngWrap" class="modal-win">
+    <div class="modal-hdr">
+      <div class="gw-title">&gt; QUANTUM RANDOM NUMBER GENERATOR // NOOSPHERIC MONITOR</div>
+      <button type="button" class="btn-close-x" onclick="window.closeAllModals()">[X]</button>
+    </div>
     <div class="row">
       <button id="btnQrngToggle" type="button" class="gw-on">QRNG STREAM: OFF</button>
       <button id="btnQrngBurst" type="button" class="btn-win-gw">SAMPLE 200-BIT EPOCH</button>
@@ -578,9 +659,13 @@
     <div class="gw-desc">Models quantum-noise bitstreams inspired by Princeton PEAR, Global Consciousness Project (global-mind.org), and peer-reviewed micro-PK studies (PMC5872141; ScienceOpen PR2199.001077.v1).</div>
     <div id="qrngLog">QRNG STANDBY // Toggle stream ON to monitor live cumulative Z-score drift...</div>
   </div>
-  <div id="treeWrap">
-    <div class="panel-title">&gt; COGNITIVE CASCADE // HTML PROMPT TREE & RAPID MULTI-QUERY INJECTOR</div>
-    <textarea id="treeEditor" spellcheck="false" style="width:100%;height:110px;background:#010306;color:#fde68a;font-size:0.82rem;margin-bottom:7px;"><tree mode="rapid-cascade" delay="900">
+
+  <div id="treeWrap" class="modal-win win-amber">
+    <div class="modal-hdr">
+      <div class="panel-title">&gt; COGNITIVE CASCADE // HTML PROMPT TREE INJECTOR</div>
+      <button type="button" class="btn-close-x" onclick="window.closeAllModals()">[X]</button>
+    </div>
+    <textarea id="treeEditor" spellcheck="false" style="width:100%;height:110px;background:#010306;color:#fde68a;font-size:0.84rem;margin-bottom:7px;"><tree mode="rapid-cascade" delay="900">
   <node step="1">Hold two contradictory models of time simultaneously: linear entropy and Bentov's closed Cosmic Egg torus.</node>
   <node step="2">Now bridge that paradox to how an AI weights token probability versus conscious intuition.</node>
   <node step="3">Synthesize a novel, constructive insight for humanity from that intersection in 3 concise sentences.</node>
@@ -588,11 +673,14 @@
     <div class="row">
       <button id="btnTreeRun" type="button" class="super-on">EXECUTE PROMPT TREE</button>
       <button id="btnTreeStop" type="button" class="danger">ABORT</button>
-      <button id="btnTreeReset" type="button">RESTORE TEMPLATE</button>
     </div>
   </div>
-  <div id="superWrap">
-    <div class="panel-title">&gt; SUPERPHASE // SANDBOXED AI CODE LABORATORY (AUTO-SCROLL & LIVE PREVIEW)</div>
+
+  <div id="superWrap" class="modal-win win-amber">
+    <div class="modal-hdr">
+      <div class="panel-title">&gt; SUPERPHASE // SANDBOXED AI CODE LABORATORY</div>
+      <button type="button" class="btn-close-x" onclick="window.closeAllModals()">[X]</button>
+    </div>
     <div class="row">
       <input id="spPrompt" type="text" placeholder="Describe a visualizer, timer, or tool to build..." />
       <button id="btnSpGen" type="button" class="super-on">GENERATE & RUN</button>
@@ -603,17 +691,28 @@
     <textarea id="spCode" spellcheck="false" placeholder="Generated HTML/JS code appears here..."></textarea>
     <iframe id="spFrame" sandbox="allow-scripts"></iframe>
   </div>
-  <div id="diagWrap">
+
+  <div id="diagWrap" class="modal-win win-amber">
+    <div class="modal-hdr">
+      <div class="panel-title">&gt; SELF-HEALING SYSTEM DIAGNOSTIC</div>
+      <button type="button" class="btn-close-x" onclick="window.closeAllModals()">[X]</button>
+    </div>
     <div id="diagBox"></div>
     <div class="row">
-      <button id="btnRefreshDiag" type="button" class="btn-win-amber" onclick="window.toggleDiag();window.toggleDiag();">REFRESH</button>
       <button id="btnCopyDiag" type="button" class="active">COPY DIAGNOSTIC REPORT</button>
     </div>
   </div>
-  <div id="keyBox" class="row">
-    <input id="apiKey" type="password" placeholder="Paste Groq (gsk_...) or Gemini Key..." />
-    <button id="btnSave" type="button" class="active">SAVE</button>
-    <button id="btnResetKey" type="button" class="danger">RESET</button>
+
+  <div id="keyBox" class="modal-win">
+    <div class="modal-hdr">
+      <div class="gw-title">&gt; OBSIDIAN LINK // API KEY CONFIGURATION</div>
+      <button type="button" class="btn-close-x" onclick="window.closeAllModals()">[X]</button>
+    </div>
+    <div class="row">
+      <input id="apiKey" type="password" placeholder="Paste Groq (gsk_...) or Gemini Key..." />
+      <button id="btnSave" type="button" class="active">SAVE</button>
+      <button id="btnResetKey" type="button" class="danger">RESET</button>
+    </div>
   </div>
   <div id="stageMain" class="main-stage">
     <div class="bio-panel">
@@ -649,11 +748,16 @@
   <div id="octoDock" title="Obsidian Cephalopod">
     <div id="octoBubble">@!#?@!</div>
     <svg id="octoSvg" viewBox="0 0 140 105">
-      <rect id="ink1" class="ink-px" x="34" y="54" width="9" height="9" />
-      <rect id="ink2" class="ink-px" x="20" y="42" width="12" height="12" />
-      <rect id="ink3" class="ink-px" x="42" y="36" width="8" height="8" />
-      <rect id="ink4" class="ink-px" x="14" y="60" width="10" height="10" />
-      <rect id="ink5" class="ink-px" x="28" y="26" width="11" height="11" />
+      <rect id="ink1" class="ink-px" x="34" y="54" width="11" height="11" />
+      <rect id="ink2" class="ink-px" x="18" y="42" width="14" height="14" />
+      <rect id="ink3" class="ink-px" x="42" y="34" width="10" height="10" />
+      <rect id="ink4" class="ink-px" x="12" y="60" width="12" height="12" />
+      <rect id="ink5" class="ink-px" x="28" y="24" width="13" height="13" />
+      <rect id="wd1" class="white-dust" x="58" y="28" width="5" height="5" style="--dx:-18px;--dy:-42px;" />
+      <rect id="wd2" class="white-dust" x="72" y="24" width="6" height="6" style="--dx:6px;--dy:-48px;" />
+      <rect id="wd3" class="white-dust" x="84" y="30" width="5" height="5" style="--dx:22px;--dy:-38px;" />
+      <rect id="wd4" class="white-dust" x="64" y="42" width="5" height="5" style="--dx:-12px;--dy:-32px;" />
+      <rect id="wd5" class="white-dust" x="78" y="44" width="6" height="6" style="--dx:16px;--dy:-34px;" />
       <g id="miniSwarm" style="display:none;">
         <g id="miniOcto1"><circle cx="28" cy="30" r="8" fill="#04070e" stroke="#22d3ee" stroke-width="2"/><polyline points="22,37 18,43 22,48" stroke="#22d3ee" stroke-width="1.8" fill="none"/><polyline points="28,38 26,44 29,49" stroke="#22d3ee" stroke-width="1.8" fill="none"/><polyline points="34,37 38,43 34,48" stroke="#22d3ee" stroke-width="1.8" fill="none"/></g>
         <g id="miniOcto2"><circle cx="114" cy="28" r="8" fill="#04070e" stroke="#2ee673" stroke-width="2"/><polyline points="108,35 104,41 108,46" stroke="#2ee673" stroke-width="1.8" fill="none"/><polyline points="114,36 112,42 115,47" stroke="#2ee673" stroke-width="1.8" fill="none"/><polyline points="120,35 124,41 120,46" stroke="#2ee673" stroke-width="1.8" fill="none"/></g>
@@ -687,6 +791,7 @@
     const btnOctoToggle = $("btnOctoToggle"), btnOctoWander = $("btnOctoWander"), octoDock = $("octoDock"), octoSvg = $("octoSvg"), octoBubble = $("octoBubble"), octoEyeL = $("octoEyeL"), octoEyeR = $("octoEyeR");
     const octoParts = new Array($("octoHead"), $("octoEyeL"), $("octoEyeR"), $("octoArm1"), $("octoArm2"), $("octoArm3"), $("octoArm4"), $("octoArm5"), $("octoArm6"));
     const inkDots = new Array($("ink1"), $("ink2"), $("ink3"), $("ink4"), $("ink5"));
+    const whiteDust = new Array($("wd1"), $("wd2"), $("wd3"), $("wd4"), $("wd5"));
     const vol = $("vol"), volPct = $("volPct"), freq = $("freq");
     const btnVoice = $("btnVoice"), lblVoice = $("lblVoice"), vuVoice = $("vuVoice"), voiceStyle = $("voiceStyle");
     const btnGateway = $("btnGateway"), gwWrap = $("gwWrap"), gwTool = $("gwTool"), gwDesc = $("gwDesc"), btnGwSend = $("btnGwSend"), btnGwTimer = $("btnGwTimer"), gwTimer = $("gwTimer");
@@ -703,12 +808,12 @@
     let gwInterval = null, gwSeconds = 600, musicCtx = null, musicTimer = null, fractalAnim = null, fractalT = 0;
     let ctx = null, oscL = null, oscR = null, master = null, pulse = null, lfo = null, lfoGain = null, noiseNode = null, noiseGain = null;
     let portalOn = false, portalCtx = null, portalTimer = null, portalAnim = null, portalT = 0, octoSizeState = 0, sizeRestoreTimer = null, swarmProgress = 0;
-
+    let wormsActive = false, wormCrawl = 0;
     const mixState = { bin: true, noise: true, frac: true, port: true, sfx: true };
     function getChanGain(id, key) { if (!mixState[key]) return 0; const el = $(id); const v = el ? parseFloat(el.value) : 0.5; return v * v; }
     function syncOctoDance() {
       const soundPlaying = (Boolean(ctx) && mixState.bin) || (musicOn && mixState.frac) || (portalOn && mixState.port);
-      octoSvg.classList.toggle("dancing", soundPlaying && octoVisible);
+      octoSvg.classList.toggle("dancing", soundPlaying && octoVisible && !wormsActive);
     }
     function bindMute(btnId, key, cb) {
       const b = $(btnId); if (!b) return;
@@ -724,69 +829,98 @@
     $("volBin").oninput = () => { if (ctx && master) master.gain.setTargetAtTime(getLogGain() * getChanGain("volBin", "bin") * 0.9, ctx.currentTime, 0.02); };
     $("volNoise").oninput = () => { if (ctx && noiseGain && noiseOn) noiseGain.gain.setTargetAtTime(getChanGain("volNoise", "noise") * 0.28, ctx.currentTime, 0.04); };
 
+    $("btnMixerToggle").onclick = () => {
+      const open = $("mixerDrawer").classList.toggle("open");
+      $("btnMixerToggle").textContent = open ? "[CHANNEL MIXER ^]" : "[CHANNEL MIXER v]";
+    };
+    $("mobileSubToggle").onclick = () => {
+      const open = $("deck02Body").classList.toggle("open");
+      $("mobileSubToggle").textContent = open ? "[CLOSE LABS & SUBSYSTEMS ^]" : "[OPEN LABS & SUBSYSTEMS v]";
+    };
+    $("btnOctoMenuToggle").onclick = () => {
+      const open = $("octoSideMenu").classList.toggle("open");
+      $("btnOctoMenuToggle").textContent = open ? "[OCTO <]" : "[OCTO >]";
+    };
+    document.addEventListener("keydown", (e) => { if (e.key === "Escape") window.closeAllModals(); });
+
     function updateAiSignaler() {
       const now = Date.now(), hz = parseFloat(freq.value || "7.5"), feed = $("ai-signaler-feed");
-      if (feed) feed.textContent = "BENSON v5.2 BEACON | UTC=" + new Date(now).toISOString() + " | HZ=" + hz + " | AUDIO=" + (ctx ? "ON" : "STANDBY");
+      if (feed) feed.textContent = "BENSON v6.0 BEACON | UTC=" + new Date(now).toISOString() + " | HZ=" + hz + " | AUDIO=" + (ctx ? "ON" : "STANDBY");
     }
     updateAiSignaler(); setInterval(updateAiSignaler, 4000);
+
     $("btnRearrange").onclick = () => {
-      const board = $("moduleBoard"), d1 = $("deck01"), d2 = $("deck02"), d3 = $("deck03"), st = $("stageMain");
+      const board = $("moduleBoard"), d1 = $("deck01"), d2 = $("deck02"), st = $("stageMain");
       const m = parseInt(board.dataset.layout || "0", 10);
-      if (m === 0) { board.appendChild(d3); board.appendChild(d2); board.appendChild(d1); board.dataset.layout = "1"; }
-      else if (m === 1) { st.style.gridTemplateColumns = "1fr 260px"; st.appendChild(st.firstElementChild); board.dataset.layout = "2"; }
-      else { board.appendChild(d1); board.appendChild(d2); board.appendChild(d3); st.style.gridTemplateColumns = "260px 1fr"; st.insertBefore(st.lastElementChild, st.firstElementChild); board.dataset.layout = "0"; }
+      if (m === 0) { board.appendChild(d2); board.appendChild(d1); board.dataset.layout = "1"; }
+      else if (m === 1) { st.style.gridTemplateColumns = "1fr 255px"; st.appendChild(st.firstElementChild); board.dataset.layout = "2"; }
+      else { board.appendChild(d1); board.appendChild(d2); st.style.gridTemplateColumns = "255px 1fr"; st.insertBefore(st.lastElementChild, st.firstElementChild); board.dataset.layout = "0"; }
     };
     $("btnResetUi").onclick = () => {
-      const board = $("moduleBoard"), d1 = $("deck01"), d2 = $("deck02"), d3 = $("deck03"), st = $("stageMain");
-      board.appendChild(d1); board.appendChild(d2); board.appendChild(d3);
-      board.dataset.layout = "0";
-      st.style.gridTemplateColumns = "260px 1fr";
+      const board = $("moduleBoard"), d1 = $("deck01"), d2 = $("deck02"), st = $("stageMain");
+      board.appendChild(d1); board.appendChild(d2); board.dataset.layout = "0";
+      st.style.gridTemplateColumns = "255px 1fr";
       const bio = st.querySelector(".bio-panel"), ch = $("chat");
       if (bio && ch) { st.appendChild(bio); st.appendChild(ch); }
-      addLine("Benson", "UI arrangement restored to default matrix.");
+      addLine("Benson", "UI arrangement restored to default.");
     };
-    for (const b of document.querySelectorAll("#mobileDeckBar button[data-fs]")) {
-      b.onclick = () => { const t = $(b.getAttribute("data-fs")); if (t) { document.body.classList.add("mobile-fs"); t.classList.add("fs-active"); } };
-    }
-    $("mobileExitBtn").onclick = () => { document.body.classList.remove("mobile-fs"); for (const el of document.querySelectorAll(".fs-active")) el.classList.remove("fs-active"); };
-    $("btnMobileCompact").onclick = () => { const on = document.body.classList.toggle("mobile-compact"); $("btnMobileCompact").textContent = on ? "COMPACT: ON" : "COMPACT: OFF"; };
-
     function stripEmojis(str) { return str.replace(/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}]/gu, "").trim(); }
     const EYE_COLORS = new Array("#2ee673", "#22d3ee", "#f59e0b", "#a855f7", "#ef4444");
     setInterval(() => {
-      if (!octoVisible) return;
+      if (!octoVisible || wormsActive) return;
       if (eyeFastMode || Math.random() < 0.25) {
         eyeColorIdx = (eyeColorIdx + 1) % EYE_COLORS.length;
         const col = EYE_COLORS[eyeColorIdx];
         octoEyeL.setAttribute("fill", col); octoEyeR.setAttribute("fill", col);
       }
     }, 110);
-    setInterval(() => { if (octoVisible) { eyeFastMode = true; setTimeout(() => { eyeFastMode = false; }, 1600); } }, 6500);
+    setInterval(() => { if (octoVisible && !wormsActive) { eyeFastMode = true; setTimeout(() => { eyeFastMode = false; }, 1600); } }, 6500);
 
-    function triggerOctoInk() {
-      if (!octoVisible) return;
+    // Fixed INK PUFF: Forces uncloak + triggers visible dark-cyan pixel ink cloud every time
+    function triggerOctoInk(forceShow) {
+      if (!octoVisible || wormsActive) return;
+      if (forceShow) octoDock.classList.remove("cloaked");
       inkActive = true;
-      for (const dot of inkDots) { dot.classList.remove("puff"); void dot.offsetWidth; dot.classList.add("puff"); }
+      for (let i = 0; i < inkDots.length; i++) {
+        const dot = inkDots[i]; if (!dot) continue;
+        dot.classList.remove("puff");
+        dot.style.opacity = "0";
+        void dot.getBoundingClientRect();
+        dot.style.opacity = "";
+        dot.classList.add("puff");
+      }
       if (inkTimer) clearTimeout(inkTimer);
       inkTimer = setTimeout(() => { inkActive = false; }, 4500);
     }
-    $("btnOctoInk").onclick = () => { triggerOctoInk(); playCuteBoop(320, 140, 0.22); };
-    setInterval(() => { if (octoVisible && !octoBusy) triggerOctoInk(); }, 8000);
+    $("btnOctoInk").onclick = () => {
+      if (!octoVisible) { btnOctoToggle.click(); return; }
+      triggerOctoInk(true);
+      playCuteBoop(320, 140, 0.24);
+    };
+    setInterval(() => { if (octoVisible && !octoBusy && !wormsActive) triggerOctoInk(false); }, 8500);
 
-    // Shorter, twice-as-segmented (6 segments per arm) slow fantasy tentacles
+    // 6-Segment Supernatural Tentacles + WORMS Mode (Tentacles crawl out & off-screen; head fades white, eyes shut, crumbles to dust)
     let tentaclePhase = 0;
     const ARM_BASES = new Array(53, 60, 68, 76, 84, 91), ARM_SPREAD = new Array(-16, -9, -3, 3, 9, 16);
     setInterval(() => {
       if (!octoVisible) return;
-      tentaclePhase += 0.13;
+      tentaclePhase += wormsActive ? 0.36 : 0.13;
+      if (wormsActive) wormCrawl += 8.5;
       for (let a = 0; a < 6; a++) {
         const arm = $("octoArm" + (a + 1)); if (!arm) continue;
-        let px = ARM_BASES[a], py = (a === 0 || a === 5) ? 52 : (a === 1 || a === 4) ? 55 : 57;
-        const pts = new Array(px + "," + py);
+        const dir = a < 3 ? -1 : 1;
+        let px = ARM_BASES[a] + (wormsActive ? dir * (wormCrawl + a * 10) : 0);
+        let py = wormsActive ? (78 + (a % 3) * 7) : ((a === 0 || a === 5) ? 52 : (a === 1 || a === 4) ? 55 : 57);
+        const pts = new Array(px.toFixed(1) + "," + py.toFixed(1));
         for (let s = 1; s <= 6; s++) {
-          const wave = Math.sin(tentaclePhase - s * 0.55 + a * 0.7) * (2.4 + s * 1.1);
-          px = px + ARM_SPREAD[a] * 0.18 + wave;
-          py = py + 5.8;
+          if (wormsActive) {
+            px += dir * 6.5;
+            py += Math.sin(tentaclePhase + s * 1.1 + a) * 4.2;
+          } else {
+            const wave = Math.sin(tentaclePhase - s * 0.55 + a * 0.7) * (2.4 + s * 1.1);
+            px = px + ARM_SPREAD[a] * 0.18 + wave;
+            py = py + 5.8;
+          }
           pts.push(px.toFixed(1) + "," + py.toFixed(1));
         }
         arm.setAttribute("points", pts.join(" "));
@@ -803,7 +937,40 @@
           mo.setAttribute("transform", "translate(" + (bx + jx).toFixed(1) + "," + (by + jy).toFixed(1) + ")");
         }
       }
-    }, 85);
+    }, 80);
+
+    // WORMS Button Handler
+    $("btnOctoWorms").onclick = () => {
+      if (!octoVisible || octoBusy || wormsActive) return;
+      wormsActive = true; octoBusy = true; wormCrawl = 0;
+      octoDock.classList.remove("cloaked");
+      octoSvg.style.animation = "none";
+      playCuteBoop(380, 150, 0.45);
+      // 1) Head fades to ghostly white & eyes close into thin horizontal lines
+      setTimeout(() => {
+        $("octoHead").classList.add("white-fade");
+        octoEyeL.setAttribute("height", "1.5"); octoEyeL.setAttribute("y", "37"); octoEyeL.setAttribute("fill", "#64748b");
+        octoEyeR.setAttribute("height", "1.5"); octoEyeR.setAttribute("y", "37"); octoEyeR.setAttribute("fill", "#64748b");
+      }, 900);
+      // 2) Head crumbles into rising white particles and vanishes
+      setTimeout(() => {
+        playShatterSound();
+        for (const d of whiteDust) { if (d) { d.classList.remove("crumble"); void d.getBoundingClientRect(); d.classList.add("crumble"); } }
+        $("octoHead").style.opacity = "0";
+        octoEyeL.style.opacity = "0";
+        octoEyeR.style.opacity = "0";
+      }, 2200);
+      // 3) Complete disappearance -> sets Octopus state to OFF (click OCTOPUS: ON to summon him back through a portal!)
+      setTimeout(() => {
+        wormsActive = false; octoVisible = false; octoBusy = false;
+        octoDock.style.display = "none";
+        $("octoHead").classList.remove("white-fade");
+        octoEyeL.setAttribute("height", "7"); octoEyeL.setAttribute("y", "33");
+        octoEyeR.setAttribute("height", "7"); octoEyeR.setAttribute("y", "33");
+        btnOctoToggle.textContent = "OCTOPUS: OFF"; btnOctoToggle.classList.remove("octo-on");
+        syncOctoDance();
+      }, 4500);
+    };
     function playCloakSound(cloaking) {
       if (!mixState.sfx) return;
       try {
@@ -816,9 +983,9 @@
       } catch (e) {}
     }
     setInterval(() => {
-      if (!octoVisible || octoBusy) return;
+      if (!octoVisible || octoBusy || wormsActive) return;
       octoDock.classList.add("cloaked"); playCloakSound(true);
-      setTimeout(() => { if (octoVisible) { octoDock.classList.remove("cloaked"); playCloakSound(false); } }, 3200);
+      setTimeout(() => { if (octoVisible && !wormsActive) { octoDock.classList.remove("cloaked"); playCloakSound(false); } }, 3200);
     }, 16000);
 
     function playOctoCoughBoop() {
@@ -887,24 +1054,24 @@
         }
         octoToggleTimer = setTimeout(() => { octoDock.style.display = "none"; octoBusy = false; syncOctoDance(); }, 1500);
       } else {
-        octoVisible = true; octoBusy = false; btnOctoToggle.textContent = "OCTOPUS: ON"; btnOctoToggle.classList.add("octo-on");
+        octoVisible = true; octoBusy = false; wormsActive = false; btnOctoToggle.textContent = "OCTOPUS: ON"; btnOctoToggle.classList.add("octo-on");
         const ring = $("octoPortalRing"); ring.style.left = (window.innerWidth / 2 - 70) + "px"; ring.style.bottom = "4px"; ring.style.display = "block";
         playCuteBoop(180, 760, 0.52); octoDock.style.display = "block"; octoDock.classList.remove("cloaked");
         for (const part of octoParts) { part.style.transform = "translate(0px,0px) rotate(0deg)"; part.style.opacity = "1"; }
         octoDock.style.transform = "translateX(-50%) scale(0.15) translateY(30px)";
         octoToggleTimer = setTimeout(() => {
           octoDock.style.transform = "translateX(-50%) scale(1.14) translateY(-18px)"; playCuteBoop(520, 880, 0.24);
-          octoToggleTimer = setTimeout(() => { octoDock.style.transform = "translateX(-50%) scale(1) translateY(0px)"; ring.style.display = "none"; octoSvg.style.animation = "octoFloat 5.6s ease-in-out infinite alternate"; triggerOctoInk(); syncOctoDance(); }, 450);
+          octoToggleTimer = setTimeout(() => { octoDock.style.transform = "translateX(-50%) scale(1) translateY(0px)"; ring.style.display = "none"; octoSvg.style.animation = "octoFloat 5.6s ease-in-out infinite alternate"; triggerOctoInk(true); syncOctoDance(); }, 450);
         }, 160);
       }
     };
 
     $("btnOctoSize").onclick = () => {
-      if (!octoVisible || octoBusy) return;
+      if (!octoVisible || octoBusy || wormsActive) return;
       if (sizeRestoreTimer) clearTimeout(sizeRestoreTimer);
       octoSizeState = (octoSizeState + 1) % 3;
       if (octoSizeState === 1) {
-        $("btnOctoSize").textContent = "OCTO SIZE: LARGE"; octoDock.style.transform = "translateX(-50%) scale(1.85)"; playCuteBoop(260, 140, 0.3);
+        $("btnOctoSize").textContent = "SIZE: LARGE"; octoDock.style.transform = "translateX(-50%) scale(1.85)"; playCuteBoop(260, 140, 0.3);
         sizeRestoreTimer = setTimeout(() => {
           swarmProgress = 0; $("miniSwarm").style.display = "block";
           const flyIn = setInterval(() => {
@@ -918,7 +1085,7 @@
                   clearInterval(nibble);
                   const flyOut = setInterval(() => {
                     swarmProgress = Math.max(0, swarmProgress - 0.12);
-                    if (swarmProgress <= 0) { clearInterval(flyOut); $("miniSwarm").style.display = "none"; octoSizeState = 0; $("btnOctoSize").textContent = "OCTO SIZE: NORMAL"; }
+                    if (swarmProgress <= 0) { clearInterval(flyOut); $("miniSwarm").style.display = "none"; octoSizeState = 0; $("btnOctoSize").textContent = "SIZE: NORMAL"; }
                   }, 70);
                 }
               }, 340);
@@ -926,16 +1093,16 @@
           }, 70);
         }, 4200);
       } else if (octoSizeState === 2) {
-        $("btnOctoSize").textContent = "OCTO SIZE: TINY"; octoDock.style.transform = "translateX(-50%) scale(0.42)"; playCuteBoop(580, 920, 0.25);
+        $("btnOctoSize").textContent = "SIZE: TINY"; octoDock.style.transform = "translateX(-50%) scale(0.42)"; playCuteBoop(580, 920, 0.25);
         sizeRestoreTimer = setTimeout(() => {
           let p = 0;
-          const iv = setInterval(() => { p++; playCuteBoop(220 + p * 95, 310 + p * 110, 0.16); octoDock.style.transform = "translateX(-50%) scale(" + Math.min(1, 0.42 + p * 0.12).toFixed(2) + ")"; if (p >= 5) { clearInterval(iv); octoSizeState = 0; $("btnOctoSize").textContent = "OCTO SIZE: NORMAL"; } }, 380);
+          const iv = setInterval(() => { p++; playCuteBoop(220 + p * 95, 310 + p * 110, 0.16); octoDock.style.transform = "translateX(-50%) scale(" + Math.min(1, 0.42 + p * 0.12).toFixed(2) + ")"; if (p >= 5) { clearInterval(iv); octoSizeState = 0; $("btnOctoSize").textContent = "SIZE: NORMAL"; } }, 380);
         }, 4400);
-      } else { $("btnOctoSize").textContent = "OCTO SIZE: NORMAL"; octoDock.style.transform = "translateX(-50%) scale(1)"; }
+      } else { $("btnOctoSize").textContent = "SIZE: NORMAL"; octoDock.style.transform = "translateX(-50%) scale(1)"; }
     };
 
     $("btnOctoInteract").onclick = () => {
-      if (!octoVisible || octoBusy) return;
+      if (!octoVisible || octoBusy || wormsActive) return;
       const targets = new Array($("yinYang"), $("glyphWrap"), $("btnFortune"), $("btnMusic"), $("btnPortalMusic"), $("bioSvg"), $("btnGateway2"), $("btnMufon"));
       const valid = targets.filter((el) => el && el.offsetParent !== null);
       const target = valid[Math.floor(Math.random() * valid.length)] || $("yinYang");
@@ -947,7 +1114,7 @@
       octoDock.style.left = destLeft + "px"; octoDock.style.bottom = destBottom + "px";
       playCuteBoop(340, 620, 0.35);
       setTimeout(() => {
-        playOctoCoughBoop(); triggerOctoInk(); target.style.outline = "3px solid #22d3ee";
+        playOctoCoughBoop(); triggerOctoInk(true); target.style.outline = "3px solid #22d3ee";
         octoBubble.textContent = "*POKE!*"; octoBubble.style.display = "block";
         setTimeout(() => {
           target.style.outline = ""; octoBubble.style.display = "none";
@@ -956,47 +1123,28 @@
         }, 1800);
       }, 2300);
     };
+
     function stepOctoWander() {
-      if (!octoWanderOn || !octoVisible || octoBusy) return;
+      if (!octoWanderOn || !octoVisible || octoBusy || wormsActive) return;
       octoDock.style.transition = "left 4.8s ease-in-out, bottom 4.8s ease-in-out, opacity 1.4s";
       octoDock.style.left = Math.round(12 + Math.random() * 76) + "vw";
       octoDock.style.bottom = Math.round(12 + Math.random() * 68) + "vh";
     }
     btnOctoWander.onclick = () => {
       octoWanderOn = !octoWanderOn;
-      btnOctoWander.textContent = octoWanderOn ? "OCTO WANDER: ON" : "OCTO WANDER: OFF";
+      btnOctoWander.textContent = octoWanderOn ? "WANDER: ON" : "WANDER: OFF";
       btnOctoWander.classList.toggle("octo-on", octoWanderOn);
       if (octoWanderOn) { stepOctoWander(); wanderTimer = setInterval(stepOctoWander, 5000); }
       else { if (wanderTimer) { clearInterval(wanderTimer); wanderTimer = null; } octoDock.style.transition = "left 1.8s ease-out, bottom 1.8s ease-out, opacity 1.4s"; octoDock.style.left = "50%"; octoDock.style.bottom = "8px"; }
     };
-    function runOctoAcrobatics() {
-      if (!octoVisible || octoBusy || octoWanderOn) return;
-      octoBusy = true;
-      const dirs = new Array("left", "right", "down"), dir = dirs[Math.floor(Math.random() * dirs.length)];
-      octoSvg.style.animation = "none"; octoDock.style.transition = "transform 2.2s ease-in, bottom 2.2s ease-in";
-      if (dir === "left") octoDock.style.transform = "translate(-65vw, 0px)";
-      else if (dir === "right") octoDock.style.transform = "translate(55vw, 0px)";
-      else octoDock.style.bottom = "-130px";
-      setTimeout(() => {
-        if (!octoVisible) { octoBusy = false; return; }
-        octoDock.style.transition = "none"; octoDock.style.bottom = "92vh"; octoDock.style.transform = "translateX(-50%) rotate(180deg)"; void octoDock.offsetWidth;
-        octoDock.style.transition = "bottom 1.1s cubic-bezier(0.45, 0.05, 0.85, 0.4)"; octoDock.style.bottom = "8px";
-        setTimeout(() => {
-          playBonkSound(); octoDock.style.transition = "transform 0.75s ease-out, bottom 0.5s ease-out"; octoDock.style.bottom = "32px";
-          setTimeout(() => { octoDock.style.bottom = "8px"; octoDock.style.transform = "translateX(-50%) rotate(0deg)"; setTimeout(() => { octoDock.style.transition = ""; octoSvg.style.animation = "octoFloat 5.6s ease-in-out infinite alternate"; octoBusy = false; syncOctoDance(); }, 800); }, 500);
-        }, 1120);
-      }, 2300);
-    }
-    setInterval(runOctoAcrobatics, 28000);
     octoDock.onclick = () => {
-      if (octoBusy || !octoVisible) return;
-      if (!inkActive) { triggerOctoInk(); return; }
+      if (octoBusy || !octoVisible || wormsActive) return;
+      if (!inkActive) { triggerOctoInk(true); return; }
       const curses = new Array("@!#?@!", "#$%@!", "*&!@#?", "%@!#&!");
       octoBubble.textContent = curses[Math.floor(Math.random() * curses.length)];
       octoBubble.style.display = "block"; playOctoCoughBoop(); inkActive = false;
       setTimeout(() => { octoBubble.style.display = "none"; }, 2200);
     };
-
     function pickMysteriousFemaleVoice(voices) {
       if (!voices || !voices.length) return null;
       const arr = Object.values(voices);
@@ -1028,8 +1176,11 @@
     function say(txt) { speakText(txt, false, null); }
     function addLine(who, txt, skipAutoVoice) {
       const cleanTxt = stripEmojis(txt), div = document.createElement("div"); div.className = "msg";
-      const lbl = document.createElement("span"); lbl.className = who === "You" ? "sender-you" : "sender-benson"; lbl.textContent = who === "You" ? "USER> " : "BENSON> ";
-      const body = document.createElement("span"); body.textContent = cleanTxt; div.appendChild(lbl); div.appendChild(body);
+      const lbl = document.createElement("span");
+      lbl.className = who === "You" ? "sender-you" : "sender-benson";
+      lbl.textContent = who === "You" ? "USER> " : "BENSON> ";
+      const body = document.createElement("span"); body.textContent = cleanTxt;
+      div.appendChild(lbl); div.appendChild(body);
       chat.appendChild(div); chat.scrollTop = chat.scrollHeight;
       if (who === "Benson" && cleanTxt !== "Thinking..." && !skipAutoVoice) say(cleanTxt);
       return body;
@@ -1043,15 +1194,15 @@
         nanoRunning = false; if (nanoAnim) cancelAnimationFrame(nanoAnim);
         $("nanoOverlay").style.display = "none"; $("nanoMsgBox").style.display = "none";
         $("nanoOverlay").style.opacity = "1"; $("nanoMsgBox").style.opacity = "1";
-        $("btnNano").classList.remove("gw-on");
       }, 1850);
     }
     $("btnNano").onclick = () => {
       if (nanoFadeTimer) clearTimeout(nanoFadeTimer);
       if (nanoRunning) { fadeOutNano(); return; }
-      nanoRunning = true; $("btnNano").classList.add("gw-on");
+      nanoRunning = true;
       $("nanoOverlay").style.opacity = "1"; $("nanoMsgBox").style.opacity = "1";
-      $("nanoOverlay").style.display = "block"; $("nanoMsgBox").textContent = NANO_MSG; $("nanoMsgBox").style.display = "block";
+      $("nanoOverlay").style.display = "block"; $("nanoMsgBox").textContent = NANO_MSG;
+      $("nanoMsgBox").style.display = "block";
       addLine("Benson", NANO_MSG, true);
       speakText(NANO_MSG, true, () => { setTimeout(fadeOutNano, 900); });
       nanoFadeTimer = setTimeout(fadeOutNano, 24000);
@@ -1075,8 +1226,6 @@
         nanoAnim = requestAnimationFrame(tick);
       })();
     };
-
-    // Stateful Yin-Yang: spins fast while tone is active; click again to turn off
     const YIN_YANG_FREQS = new Array(
       { hz: 7, label: "7.0 Hz (Theta Band)", note: "EEG Theta (4-8 Hz) correlates with deep relaxation, memory consolidation, and hypnagogic imagery." },
       { hz: 120, label: "120.0 Hz (High-Harmonic / Somatic Resonance)", note: "120 Hz sits in the low-mid audible range and acts as a deep somatic acoustic vibration." },
@@ -1090,31 +1239,28 @@
         yyActive = false; yinYang.classList.remove("yy-active");
         if (ctx) { try { ctx.close(); } catch (e) {} ctx = null; }
         lblAudio.textContent = "START AUDIO (OFF)"; btnAudio.classList.remove("active"); vuAudio.classList.remove("on");
-        syncAdvancedMode(); syncOctoDance();
-        addLine("Benson", "Yin-Yang Frequency Engine disengaged. Returning to normal spin.");
-        return;
+        syncAdvancedMode(); syncOctoDance(); addLine("Benson", "Yin-Yang Frequency Engine disengaged."); return;
       }
       yyActive = true; yinYang.classList.add("yy-active");
       let idx = Math.floor(Math.random() * YIN_YANG_FREQS.length);
       if (idx === lastYyIdx) idx = (idx + 1) % YIN_YANG_FREQS.length;
       lastYyIdx = idx; const pick = YIN_YANG_FREQS[idx];
       applyFrequency(pick.hz); beatOn = true; lblBeat.textContent = "BEAT: ON"; btnBeat.classList.add("active");
-      startAudioEngine(); syncBeat(); triggerOctoInk(); updateBioField("YIN-YANG ACTIVE (" + pick.hz + " Hz)");
+      startAudioEngine(); syncBeat(); triggerOctoInk(true); updateBioField("YIN-YANG ACTIVE (" + pick.hz + " Hz)");
       addLine("Benson", "YIN-YANG ACTIVE -> " + pick.label + ": " + pick.note + " (Click Yin-Yang again to stop).");
     };
+
     const FORTUNES = new Array(
       "A signal hidden inside static will soon clarify your next step.",
       "Coherence precedes command; quiet the noise before altering the pattern.",
       "An unexpected threshold opens when you observe without forcing.",
       "What appears fragmented at the surface is already unified in phase.",
-      "A dormant tool in your archive holds the exact key you are seeking.",
       "Patience in the void turns scattered harmonics into clear resonance."
     );
     const TAO_QUOTES = new Array(
       "The Tao that can be told is not the eternal Tao. — Lao Tzu",
       "Nature does not hurry, yet everything is accomplished. — Lao Tzu",
       "When I let go of what I am, I become what I might be. — Lao Tzu",
-      "Knowing others is intelligence; knowing yourself is true wisdom. — Lao Tzu",
       "To the mind that is still, the whole universe surrenders. — Chuang Tzu",
       "Muddy water, let stand, becomes clear. — Lao Tzu"
     );
@@ -1125,20 +1271,20 @@
         if (ac.state === "suspended") ac.resume();
         const now = ac.currentTime, bassNotes = new Array(55.0, 82.41, 110.0, 164.81);
         for (let i = 0; i < bassNotes.length; i++) {
-          const o = ac.createOscillator(), g = ac.createGain();
-          o.type = i < 2 ? "sine" : "triangle";
+          const o = ac.createOscillator(), g = ac.createGain(); o.type = i < 2 ? "sine" : "triangle";
           o.frequency.setValueAtTime(bassNotes[i], now); o.frequency.exponentialRampToValueAtTime(bassNotes[i] * 1.015, now + 2.6);
           const peak = (i < 2 ? 0.14 : 0.045) * Math.max(0.25, parseFloat(vol.value));
-          g.gain.setValueAtTime(0.0001, now); g.gain.exponentialRampToValueAtTime(peak, now + 0.45); g.gain.exponentialRampToValueAtTime(0.0001, now + 2.8);
+          g.gain.setValueAtTime(0.0001, now); g.gain.exponentialRampToValueAtTime(peak, now + 0.45);
+          g.gain.exponentialRampToValueAtTime(0.0001, now + 2.8);
           o.connect(g); g.connect(ac.destination); o.start(now); o.stop(now + 2.85);
         }
       } catch (e) {}
     }
-    function drawNewFortune() { fortText.textContent = FORTUNES[Math.floor(Math.random() * FORTUNES.length)]; triggerOctoInk(); }
-    btnFortune.onclick = () => { const open = fortWrap.style.display === "block"; if (!open) { fortWrap.style.display = "block"; btnFortune.classList.add("fort-on"); drawNewFortune(); } else btnFortMin.click(); };
+    function drawNewFortune() { fortText.textContent = FORTUNES[Math.floor(Math.random() * FORTUNES.length)]; triggerOctoInk(true); }
+    btnFortune.onclick = () => { window.openModal("fortWrap"); drawNewFortune(); };
     btnFortNew.onclick = drawNewFortune;
     btnFortMin.onclick = () => {
-      fortWrap.style.display = "none"; btnFortune.classList.remove("fort-on");
+      window.closeAllModals();
       taoBanner.textContent = TAO_QUOTES[Math.floor(Math.random() * TAO_QUOTES.length)]; taoBanner.classList.add("show");
       bioCore.classList.add("tao-surge"); qRing1.classList.add("on"); qRing2.classList.add("on");
       updateBioField("TAO HARMONIC SURGE"); playAlienBassPulse();
@@ -1146,30 +1292,22 @@
       setTimeout(() => { bioCore.classList.remove("tao-surge"); updateBioField(); }, 2800);
     };
 
-    // Doomsday Clock Quiet Tick + MUFON UAP Portal
     let doomTickTimer = null, doomTickStep = 0;
+    window.__stopDoomTick = () => { if (doomTickTimer) { clearInterval(doomTickTimer); doomTickTimer = null; } };
     function playDoomTick() {
       if (!mixState.sfx) return;
       try {
         const AC = window.AudioContext || window.webkitAudioContext, ac = ctx || new AC();
         if (ac.state === "suspended") ac.resume();
-        const now = ac.currentTime, o = ac.createOscillator(), g = ac.createGain();
-        o.type = "triangle";
-        o.frequency.setValueAtTime(doomTickStep % 2 === 0 ? 1180 : 880, now);
-        o.frequency.exponentialRampToValueAtTime(220, now + 0.022);
+        const now = ac.currentTime, o = ac.createOscillator(), g = ac.createGain(); o.type = "triangle";
+        o.frequency.setValueAtTime(doomTickStep % 2 === 0 ? 1180 : 880, now); o.frequency.exponentialRampToValueAtTime(220, now + 0.022);
         const vs = Math.max(0.05, parseFloat($("volSfx").value));
         g.gain.setValueAtTime(0.018 * vs, now); g.gain.exponentialRampToValueAtTime(0.0001, now + 0.026);
-        o.connect(g); g.connect(ac.destination); o.start(now); o.stop(now + 0.03);
-        doomTickStep++;
+        o.connect(g); g.connect(ac.destination); o.start(now); o.stop(now + 0.03); doomTickStep++;
       } catch (e) {}
     }
-    btnDoom.onclick = () => {
-      const open = doomWrap.style.display === "block";
-      doomWrap.style.display = open ? "none" : "block"; btnDoom.classList.toggle("doom-on", !open);
-      if (!open) { playDoomTick(); doomTickTimer = setInterval(playDoomTick, 1000); }
-      else if (doomTickTimer) { clearInterval(doomTickTimer); doomTickTimer = null; }
-    };
-    btnDoomAsk.onclick = () => { input.value = "Analyze the 2026 Doomsday Clock setting of 85 seconds to midnight."; form.dispatchEvent(new Event("submit")); };
+    btnDoom.onclick = () => { window.openModal("doomWrap"); playDoomTick(); doomTickTimer = setInterval(playDoomTick, 1000); };
+    btnDoomAsk.onclick = () => { window.closeAllModals(); input.value = "Analyze the 2026 Doomsday Clock setting of 85 seconds to midnight."; form.dispatchEvent(new Event("submit")); };
 
     const MUFON_NOTES = {
       orb: "MUFON CLASS I (LUMINOUS ORB): Assess angular velocity, silent hovering, color-shift spectrum, and proximity to high-voltage corridors or water.",
@@ -1177,10 +1315,10 @@
       tictac: "MUFON CLASS III (TIC-TAC / AATIP PROFILE): Evaluate instantaneous acceleration without sonic boom, white featureless hull, and active radar jamming.",
       transmedium: "MUFON CLASS IV (TRANSMEDIUM CRAFT): Analyze seamless air-to-sea entry without splash plume and sonar/hydrophone acoustic signatures."
     };
-    $("btnMufon").onclick = () => { const w = $("mufonWrap"), o = w.style.display === "block"; w.style.display = o ? "none" : "block"; $("btnMufon").classList.toggle("music-on", !o); triggerOctoInk(); };
-    $("btnMufonAnalyze").onclick = () => { addLine("Benson", MUFON_NOTES[$("mufonClass").value] || MUFON_NOTES.orb); };
-    $("btnMufonFeed").onclick = () => { browserWrap.style.display = "block"; btnBrowser.classList.add("browser-on"); loadBrowserTopic("https:" + SLASH + SLASH + "mufon" + DOT + "com", true); browserWrap.scrollIntoView({ behavior: "smooth", block: "nearest" }); };
-    const BASE_PROMPT = "You are Benson, a mysterious, enigmatic obsidian terminal AI (v5.2). NEVER use emojis. Built-in modules: SUPERPHASE, TEXT BROWSER, DOOMSDAY CLOCK, MUFON UAP, FORTUNE/TAO, YIN-YANG, GATEWAY I & II, QUANTUM RNG, BIO-FIELD, FRACTAL MUSIC, PORTAL SYNTH, NANO ORB, PROMPT TREE, and Cloaking Cephalopod.";
+    $("btnMufon").onclick = () => window.openModal("mufonWrap");
+    $("btnMufonAnalyze").onclick = () => { window.closeAllModals(); addLine("Benson", MUFON_NOTES[$("mufonClass").value] || MUFON_NOTES.orb); };
+    $("btnMufonFeed").onclick = () => { window.openModal("browserWrap"); loadBrowserTopic("https:" + SLASH + SLASH + "mufon" + DOT + "com", true); };
+    const BASE_PROMPT = "You are Benson, a mysterious, enigmatic obsidian terminal AI (v6.0). NEVER use emojis. Built-in modules: SUPERPHASE, TEXT BROWSER, DOOMSDAY CLOCK, MUFON UAP, FORTUNE/TAO, YIN-YANG, GATEWAY I & II, QUANTUM RNG, BIO-FIELD, FRACTAL MUSIC, PORTAL SYNTH, NANO ORB, PROMPT TREE, and Cloaking Cephalopod.";
     const SUPER_PROMPT = "You are Benson's Superphase code generator. Write in English ONLY. Never use emojis. Output ONLY a complete, self-contained HTML document (inline CSS/JS) on a dark background (#010306) with emerald/cyan graphics. No markdown fences.";
     const GW_NOTES = {
       "10": "Focus 3 (10.0 Hz Alpha): Hemispheric balance.",
@@ -1200,7 +1338,6 @@
       nvc: "WAVE IV NVC: Holistic thought-balls & Five Questions.",
       cia: "1983 CIA REPORT: Frequency Following Response & Bentov bifurcation resonance."
     };
-
     let skull2Angle = 0, activeGw2Key = "bifurcation";
     const GW2_INFO = {
       bifurcation: { hz: 7.0, lbl: "BIFURCATION ECHO (7.0 Hz)", txt: "Bentov Model: Deep quietude fades the aortic bifurcation echo so the heart sets up a 7-7.5 Hz standing wave oscillating the brain 0.008 mm." },
@@ -1259,15 +1396,13 @@
       btnKey.textContent = hk ? "[KEY: ONLINE]" : "[API KEY]"; btnKey.classList.toggle("adv-on", hk); yinYang.classList.toggle("ai-live", hk);
       populateVoiceMenu(); updateSkullVisual(parseFloat(freq.value));
       status.style.color = "#2ee673";
-      status.textContent = (hk ? "OBSIDIAN LINK v5.2 // AI ONLINE // " : "LOCAL CONSOLE v5.2 // ALL SUBSYSTEMS READY // ") + (ctx ? "AUDIO ON (" + freq.value + " Hz)" : "AUDIO STANDBY");
+      status.textContent = (hk ? "OBSIDIAN LINK v6.0 CLARITY // AI ONLINE // " : "LOCAL CONSOLE v6.0 CLARITY // ALL SUBSYSTEMS READY // ") + (ctx ? "AUDIO ON (" + freq.value + " Hz)" : "AUDIO STANDBY");
     }
     syncAdvancedMode();
-
     function playAlienEcho() {
       if (!mixState.sfx) return;
       try {
-        const AC = window.AudioContext || window.webkitAudioContext, ac = ctx || new AC();
-        if (ac.state === "suspended") ac.resume();
+        const AC = window.AudioContext || window.webkitAudioContext, ac = ctx || new AC(); if (ac.state === "suspended") ac.resume();
         const now = ac.currentTime, notes = new Array(174.61, 220.00, 261.63, 329.63), taps = new Array(0, 0.24, 0.48, 0.72);
         for (let t = 0; t < taps.length; t++) {
           const g = ac.createGain(), amp = (0.028 / (t + 1)) * Math.max(0.2, parseFloat($("volSfx").value));
@@ -1279,7 +1414,7 @@
     function syncBeat() { vuBeat.classList.toggle("on", beatOn && Boolean(ctx)); if (ctx && pulse && lfoGain) { pulse.gain.setValueAtTime(beatOn ? 0.55 : 1.0, ctx.currentTime); lfoGain.gain.setValueAtTime(beatOn ? 0.45 : 0.0, ctx.currentTime); } }
     function syncNoise() { vuNoise.classList.toggle("on", noiseOn && Boolean(ctx)); if (ctx && noiseGain) noiseGain.gain.setTargetAtTime(noiseOn ? getChanGain("volNoise", "noise") * 0.28 : 0.0, ctx.currentTime, 0.04); }
     function applyFrequency(hz) { freq.value = String(hz); syncAdvancedMode(); updateAiSignaler(); if (ctx && oscL && oscR) { oscL.frequency.setValueAtTime(200, ctx.currentTime); oscR.frequency.setValueAtTime(200 + hz, ctx.currentTime); if (lfo) lfo.frequency.setValueAtTime(hz, ctx.currentTime); lblAudio.textContent = "STOP AUDIO (" + hz + " Hz ON)"; } }
-    freq.onchange = () => { applyFrequency(parseFloat(freq.value)); triggerOctoInk(); };
+    freq.onchange = () => { applyFrequency(parseFloat(freq.value)); triggerOctoInk(true); };
     vol.oninput = () => { volPct.textContent = Math.round(parseFloat(vol.value) * 100) + "%"; if (ctx && master) master.gain.setTargetAtTime(getLogGain() * getChanGain("volBin", "bin") * 0.9, ctx.currentTime, 0.02); };
     function startAudioEngine() {
       if (ctx) return; const AC = window.AudioContext || window.webkitAudioContext; ctx = new AC(); const hz = parseFloat(freq.value), m = ctx.createChannelMerger(2);
@@ -1304,71 +1439,101 @@
     };
     function drawFractalLoop() {
       if (!musicOn) return;
-      const c = fractalCanvas, g = c.getContext("2d"), w = c.width, h = c.height, mode = fractalMode.value, cx = w / 2, cy = h / 2;
+      const c = fractalCanvas, g = c.getContext("2d");
+      const w = c.width, h = c.height, mode = fractalMode.value;
+      const cx = w / 2, cy = h / 2;
       g.fillStyle = "rgba(1,3,6,0.16)"; g.fillRect(0, 0, w, h);
       if (mode === "orbit") {
         for (let r = 1; r <= 10; r++) {
-          g.strokeStyle = r % 2 === 0 ? "#2ee673" : "#38bdf8"; g.lineWidth = 2;
-          g.beginPath(); g.arc(cx + Math.cos(fractalT + r * 0.4) * 35, cy, r * 14 + Math.sin(fractalT * 2 + r) * 8, 0, 6.28); g.stroke();
+          g.strokeStyle = r % 2 === 0 ? "#2ee673" : "#38bdf8";
+          g.lineWidth = 2; g.beginPath();
+          g.arc(cx + Math.cos(fractalT + r * 0.4) * 35, cy, r * 14 + Math.sin(fractalT * 2 + r) * 8, 0, 6.28);
+          g.stroke();
         }
       } else if (mode === "web") {
         for (let k = 0; k < 12; k++) {
           const a = fractalT * 0.5 + (k * Math.PI) / 6;
-          g.strokeStyle = k % 2 === 0 ? "#2ee673" : "#f59e0b"; g.lineWidth = 1.6;
-          g.beginPath(); g.moveTo(cx, cy); g.lineTo(cx + Math.cos(a) * 380, cy + Math.sin(a) * 85); g.stroke();
+          g.strokeStyle = k % 2 === 0 ? "#2ee673" : "#f59e0b";
+          g.lineWidth = 1.6; g.beginPath();
+          g.moveTo(cx, cy);
+          g.lineTo(cx + Math.cos(a) * 380, cy + Math.sin(a) * 85);
+          g.stroke();
         }
       } else {
         for (let b = 0; b < 6; b++) {
-          const baseA = fractalT * 0.4 + (b * Math.PI) / 3; let px = cx, py = cy;
+          const baseA = fractalT * 0.4 + (b * Math.PI) / 3;
+          let px = cx, py = cy;
           for (let s = 1; s <= 7; s++) {
-            const ang = baseA + Math.sin(fractalT * 1.3 + s * 0.65) * 0.85, len = (36 / s) + Math.cos(fractalT + b) * 6;
+            const ang = baseA + Math.sin(fractalT * 1.3 + s * 0.65) * 0.85;
+            const len = (36 / s) + Math.cos(fractalT + b) * 6;
             const nx = px + Math.cos(ang) * len * 1.9, ny = py + Math.sin(ang) * len;
-            g.strokeStyle = s % 2 === 0 ? "#2ee673" : "#38bdf8"; g.lineWidth = Math.max(1, 3.2 - s * 0.35);
-            g.beginPath(); g.moveTo(px, py); g.lineTo(nx, ny); g.stroke(); px = nx; py = ny;
+            g.strokeStyle = s % 2 === 0 ? "#2ee673" : "#38bdf8";
+            g.lineWidth = Math.max(1, 3.2 - s * 0.35);
+            g.beginPath(); g.moveTo(px, py); g.lineTo(nx, ny); g.stroke();
+            px = nx; py = ny;
           }
         }
       }
       fractalT += 0.025; fractalAnim = requestAnimationFrame(drawFractalLoop);
     }
     btnMusic.onclick = () => {
-      musicOn = !musicOn; lblMusic.textContent = musicOn ? "FRACTAL MUSIC: ON" : "FRACTAL MUSIC: OFF";
-      btnMusic.classList.toggle("music-on", musicOn); vuMusic.classList.toggle("on", musicOn);
-      fractalWrap.style.display = musicOn ? "block" : "none"; syncOctoDance(); updateBioField();
+      musicOn = !musicOn;
+      lblMusic.textContent = musicOn ? "FRACTAL MUSIC: ON" : "FRACTAL MUSIC: OFF";
+      btnMusic.classList.toggle("music-on", musicOn);
+      vuMusic.classList.toggle("on", musicOn);
+      fractalWrap.style.display = musicOn ? "block" : "none";
+      syncOctoDance(); updateBioField();
       if (musicOn) {
         const AC = window.AudioContext || window.webkitAudioContext; musicCtx = new AC();
-        const sc = FRACTAL_SCALES[musicScale.value] || FRACTAL_SCALES.abyssal; let st = 0;
+        const sc = FRACTAL_SCALES[musicScale.value] || FRACTAL_SCALES.abyssal;
+        let st = 0;
         musicTimer = setInterval(() => {
           if (!musicCtx || !mixState.frac) return;
           const now = musicCtx.currentTime, o = musicCtx.createOscillator(), g = musicCtx.createGain();
           o.type = "triangle"; o.frequency.value = sc[st % sc.length];
-          g.gain.setValueAtTime(0.0001, now); g.gain.exponentialRampToValueAtTime(getChanGain("volFrac", "frac") * 0.08 + 0.002, now + 0.3);
-          g.gain.exponentialRampToValueAtTime(0.0001, now + 1.8); o.connect(g); g.connect(musicCtx.destination);
+          g.gain.setValueAtTime(0.0001, now);
+          g.gain.exponentialRampToValueAtTime(getChanGain("volFrac", "frac") * 0.08 + 0.002, now + 0.3);
+          g.gain.exponentialRampToValueAtTime(0.0001, now + 1.8);
+          o.connect(g); g.connect(musicCtx.destination);
           o.start(now); o.stop(now + 1.85); st += 2;
         }, parseInt(musicTempo.value, 10) || 950);
         drawFractalLoop();
       } else {
-        if (musicTimer) clearInterval(musicTimer); if (fractalAnim) cancelAnimationFrame(fractalAnim);
+        if (musicTimer) clearInterval(musicTimer);
+        if (fractalAnim) cancelAnimationFrame(fractalAnim);
         if (musicCtx) { try { musicCtx.close(); } catch (e) {} musicCtx = null; }
       }
     };
     let portalBeatOn = true, portalPadOn = true;
-    $("btnPortalBeat").onclick = () => { portalBeatOn = !portalBeatOn; $("btnPortalBeat").textContent = portalBeatOn ? "KICK/PERC: ON" : "KICK/PERC: OFF"; };
-    $("btnPortalDrone").onclick = () => { portalPadOn = !portalPadOn; $("btnPortalDrone").textContent = portalPadOn ? "PORTAL PAD: ON" : "PORTAL PAD: OFF"; };
+    $("btnPortalBeat").onclick = () => {
+      portalBeatOn = !portalBeatOn;
+      $("btnPortalBeat").textContent = portalBeatOn ? "KICK/PERC: ON" : "KICK/PERC: OFF";
+    };
+    $("btnPortalDrone").onclick = () => {
+      portalPadOn = !portalPadOn;
+      $("btnPortalDrone").textContent = portalPadOn ? "PORTAL PAD: ON" : "PORTAL PAD: OFF";
+    };
     function drawPortalLoop() {
       if (!portalOn) return;
-      const c = $("portalCanvas"), g = c.getContext("2d"), w = c.width, h = c.height, cx = w / 2, cy = h / 2;
+      const c = $("portalCanvas"), g = c.getContext("2d");
+      const w = c.width, h = c.height, cx = w / 2, cy = h / 2;
       g.fillStyle = "rgba(1,3,6,0.18)"; g.fillRect(0, 0, w, h);
       for (let i = 0; i < 10; i++) {
         const rad = ((portalT * 28 + i * 22) % 190) + 10;
-        g.strokeStyle = i % 2 === 0 ? "#22d3ee" : "#a855f7"; g.lineWidth = 2;
-        g.beginPath(); g.ellipse(cx, cy, rad * 1.9, rad * 0.72, portalT * 0.22 + i * 0.08, 0, 6.28); g.stroke();
+        g.strokeStyle = i % 2 === 0 ? "#22d3ee" : "#a855f7";
+        g.lineWidth = 2; g.beginPath();
+        g.ellipse(cx, cy, rad * 1.9, rad * 0.72, portalT * 0.22 + i * 0.08, 0, 6.28);
+        g.stroke();
       }
       portalT += 0.03; portalAnim = requestAnimationFrame(drawPortalLoop);
     }
     $("btnPortalMusic").onclick = () => {
-      portalOn = !portalOn; $("lblPortalMusic").textContent = portalOn ? "PORTAL SYNTH: ON" : "PORTAL SYNTH: OFF";
-      $("btnPortalMusic").classList.toggle("music-on", portalOn); $("vuPortal").classList.toggle("on", portalOn);
-      $("portalMusicWrap").style.display = portalOn ? "block" : "none"; syncOctoDance(); updateBioField();
+      portalOn = !portalOn;
+      $("lblPortalMusic").textContent = portalOn ? "PORTAL SYNTH: ON" : "PORTAL SYNTH: OFF";
+      $("btnPortalMusic").classList.toggle("music-on", portalOn);
+      $("vuPortal").classList.toggle("on", portalOn);
+      $("portalMusicWrap").style.display = portalOn ? "block" : "none";
+      syncOctoDance(); updateBioField();
       if (portalOn) {
         const AC = window.AudioContext || window.webkitAudioContext; portalCtx = new AC();
         let st = 0; const notes = new Array(110, 130.81, 146.83, 164.81, 196, 220);
@@ -1377,35 +1542,36 @@
           const now = portalCtx.currentTime, gv = getChanGain("volPort", "port") * 0.14;
           if (portalBeatOn && st % 2 === 0) {
             const ko = portalCtx.createOscillator(), kg = portalCtx.createGain();
-            ko.frequency.setValueAtTime(st % 4 === 0 ? 115 : 220, now); ko.frequency.exponentialRampToValueAtTime(38, now + 0.14);
-            kg.gain.setValueAtTime(gv * 1.2, now); kg.gain.exponentialRampToValueAtTime(0.0001, now + 0.16);
-            ko.connect(kg); kg.connect(portalCtx.destination); ko.start(now); ko.stop(now + 0.17);
+            ko.frequency.setValueAtTime(st % 4 === 0 ? 115 : 220, now);
+            ko.frequency.exponentialRampToValueAtTime(38, now + 0.14);
+            kg.gain.setValueAtTime(gv * 1.2, now);
+            kg.gain.exponentialRampToValueAtTime(0.0001, now + 0.16);
+            ko.connect(kg); kg.connect(portalCtx.destination);
+            ko.start(now); ko.stop(now + 0.17);
           }
           if (portalPadOn) {
             const po = portalCtx.createOscillator(), pg = portalCtx.createGain();
             po.type = "triangle"; po.frequency.value = notes[st % notes.length];
-            pg.gain.setValueAtTime(0.0001, now); pg.gain.exponentialRampToValueAtTime(gv * 0.65, now + 0.18);
-            pg.gain.exponentialRampToValueAtTime(0.0001, now + 0.75); po.connect(pg); pg.connect(portalCtx.destination);
+            pg.gain.setValueAtTime(0.0001, now);
+            pg.gain.exponentialRampToValueAtTime(gv * 0.65, now + 0.18);
+            pg.gain.exponentialRampToValueAtTime(0.0001, now + 0.75);
+            po.connect(pg); pg.connect(portalCtx.destination);
             po.start(now); po.stop(now + 0.8);
           }
           st++;
         }, 320);
         drawPortalLoop();
       } else {
-        if (portalTimer) clearInterval(portalTimer); if (portalAnim) cancelAnimationFrame(portalAnim);
+        if (portalTimer) clearInterval(portalTimer);
+        if (portalAnim) cancelAnimationFrame(portalAnim);
         if (portalCtx) { try { portalCtx.close(); } catch (e) {} portalCtx = null; }
       }
     };
-    btnGateway.onclick = () => {
-      const o = gwWrap.style.display === "block";
-      gwWrap.style.display = o ? "none" : "block";
-      btnGateway.classList.toggle("gw-on", !o);
-    };
+    btnGateway.onclick = () => window.openModal("gwWrap");
     for (const b of gwWrap.querySelectorAll("button[data-gw]")) {
       b.onclick = () => {
         const hz = b.getAttribute("data-gw");
-        applyFrequency(parseFloat(hz));
-        beatOn = true; noiseOn = true;
+        applyFrequency(parseFloat(hz)); beatOn = true; noiseOn = true;
         startAudioEngine(); syncBeat(); syncNoise();
         gwDesc.textContent = GW_NOTES[hz] || "";
         addLine("Benson", GW_NOTES[hz]);
@@ -1413,13 +1579,10 @@
     }
     btnGwSend.onclick = () => {
       const p = GW_PROTOCOLS[gwTool.value] || "";
-      gwDesc.textContent = p;
-      addLine("Benson", p);
+      gwDesc.textContent = p; window.closeAllModals(); addLine("Benson", p);
     };
     $("btnGateway2").onclick = () => {
-      const w = $("gw2Wrap"), o = w.style.display === "block";
-      w.style.display = o ? "none" : "block";
-      $("btnGateway2").classList.toggle("gw-on", !o);
+      window.openModal("gw2Wrap");
       updateSkull2Brain(parseFloat(freq.value), Boolean(ctx) || musicOn || portalOn);
     };
     for (const b of $("gw2Wrap").querySelectorAll("button[data-gw2]")) {
@@ -1427,8 +1590,7 @@
         activeGw2Key = b.getAttribute("data-gw2");
         const m = GW2_INFO[activeGw2Key];
         $("gw2Desc").textContent = m.txt;
-        applyFrequency(m.hz);
-        beatOn = true; startAudioEngine(); syncBeat();
+        applyFrequency(m.hz); beatOn = true; startAudioEngine(); syncBeat();
         updateSkull2Brain(m.hz, true);
         bioAura.setAttribute("stroke", "#a855f7");
         bioCore.setAttribute("stroke", "#22d3ee");
@@ -1437,20 +1599,17 @@
     }
     $("btnGw2Ask").onclick = () => {
       const m = GW2_INFO[activeGw2Key];
+      window.closeAllModals();
       addLine("Benson", "GATEWAY II // " + m.lbl + ": " + m.txt);
     };
     function renderSuperphase(codeStr) {
-      superWrap.style.display = "block";
-      btnSuper.classList.add("super-on");
+      window.openModal("superWrap");
       spCode.value = codeStr;
       spFrame.srcdoc = codeStr;
-      superWrap.scrollIntoView({ behavior: "smooth", block: "nearest" });
     }
     btnSuper.onclick = () => {
-      const o = superWrap.style.display === "block";
-      superWrap.style.display = o ? "none" : "block";
-      btnSuper.classList.toggle("super-on", !o);
-      if (!o && !spCode.value.trim()) btnSpDemo.click();
+      window.openModal("superWrap");
+      if (!spCode.value.trim()) btnSpDemo.click();
     };
     btnSpRun.onclick = () => renderSuperphase(spCode.value);
     btnSpDemo.onclick = () => {
@@ -1465,19 +1624,12 @@
     btnSpSave.onclick = () => {
       const a = document.createElement("a");
       a.href = URL.createObjectURL(new Blob(new Array(spCode.value), { type: "text/html" }));
-      a.download = "benson-superphase.html";
-      a.click();
+      a.download = "benson-superphase.html"; a.click();
     };
     let qrngOn = false, qrngN = 0, qrngOnes = 0, qrngTimer = null;
-    $("btnQrng").onclick = () => {
-      const o = $("qrngWrap").style.display === "block";
-      $("qrngWrap").style.display = o ? "none" : "block";
-      $("btnQrng").classList.toggle("gw-on", !o);
-    };
+    $("btnQrng").onclick = () => window.openModal("qrngWrap");
     function sampleQrng(n) {
-      const b = new Uint8Array(Math.ceil(n / 8));
-      crypto.getRandomValues(b);
-      let ones = 0;
+      const b = new Uint8Array(Math.ceil(n / 8)); crypto.getRandomValues(b); let ones = 0;
       for (let i = 0; i < n; i++) if ((b[i >> 3] >> (i & 7)) & 1) ones++;
       qrngN += n; qrngOnes += ones;
       const z = (qrngOnes - qrngN * 0.5) / Math.sqrt(qrngN * 0.25);
@@ -1495,8 +1647,7 @@
       let q = raw.trim(); if (!q) return;
       if (!q.includes(" ") && q.includes(DOT) && !q.startsWith("http")) q = "https:" + SLASH + SLASH + q;
       if (push) browserHistory.push(q);
-      browserQuery.value = q;
-      browserOutput.textContent = "DIALING: " + q + "...";
+      browserQuery.value = q; browserOutput.textContent = "DIALING: " + q + "...";
       if (q.startsWith("http")) {
         fetch("https:" + SLASH + SLASH + "r" + DOT + "jina" + DOT + "ai" + SLASH + q)
           .then((r) => r.text())
@@ -1512,50 +1663,37 @@
         .then((s) => { browserOutput.textContent = stripEmojis((s && s.extract) || "No text."); })
         .catch(() => { browserOutput.textContent = "UNREACHABLE."; });
     }
-    btnBrowser.onclick = () => { browserWrap.style.display = browserWrap.style.display === "block" ? "none" : "block"; };
+    btnBrowser.onclick = () => window.openModal("browserWrap");
     btnBrowserGo.onclick = () => loadBrowserTopic(browserQuery.value, true);
     btnBrowserHome.onclick = () => { browserOutput.textContent = "INDEX: Enter ycombinator.com, mufon.com, npr.org, or Nikola Tesla above."; };
-    btnBrowserBack.onclick = () => {
-      if (browserHistory.length > 1) {
-        browserHistory.pop();
-        loadBrowserTopic(browserHistory[browserHistory.length - 1], false);
-      }
-    };
+    btnBrowserBack.onclick = () => { if (browserHistory.length > 1) { browserHistory.pop(); loadBrowserTopic(browserHistory[browserHistory.length - 1], false); } };
     let treeAbort = false;
-    $("btnTree").onclick = () => { $("treeWrap").style.display = $("treeWrap").style.display === "block" ? "none" : "block"; };
+    $("btnTree").onclick = () => window.openModal("treeWrap");
     $("btnTreeStop").onclick = () => { treeAbort = true; };
     $("btnTreeRun").onclick = async () => {
+      window.closeAllModals();
       const doc = new DOMParser().parseFromString($("treeEditor").value, "text/html");
       const nodes = Array.from(doc.querySelectorAll("node")).map((n) => n.textContent.trim());
       treeAbort = false;
       for (const q of nodes) {
         if (treeAbort) break;
-        input.value = q;
-        form.dispatchEvent(new Event("submit"));
+        input.value = q; form.dispatchEvent(new Event("submit"));
         await new Promise((r) => setTimeout(r, 900));
       }
     };
-    btnKey.onclick = () => { keyBox.style.display = keyBox.style.display === "flex" ? "none" : "flex"; };
+    btnKey.onclick = () => window.openModal("keyBox");
     btnSave.onclick = () => {
       try {
         if (apiKey.value.trim()) localStorage.setItem(STORAGE_KEY, apiKey.value.trim());
         else localStorage.removeItem(STORAGE_KEY);
       } catch (e) {}
-      syncAdvancedMode(); keyBox.style.display = "none"; addLine("Benson", "API Key updated.");
+      syncAdvancedMode(); window.closeAllModals(); addLine("Benson", "API Key updated.");
     };
-    btnResetKey.onclick = () => { apiKey.value = ""; try { localStorage.removeItem(STORAGE_KEY); } catch (e) {} syncAdvancedMode(); keyBox.style.display = "none"; };
-    btnCopyDiag.onclick = () => {
-      navigator.clipboard.writeText(diagBox.textContent);
-      btnCopyDiag.textContent = "COPIED!";
-      setTimeout(() => { btnCopyDiag.textContent = "COPY DIAGNOSTIC REPORT"; }, 1200);
-    };
+    btnResetKey.onclick = () => { apiKey.value = ""; try { localStorage.removeItem(STORAGE_KEY); } catch (e) {} syncAdvancedMode(); window.closeAllModals(); };
+    btnCopyDiag.onclick = () => { navigator.clipboard.writeText(diagBox.textContent); btnCopyDiag.textContent = "COPIED!"; setTimeout(() => { btnCopyDiag.textContent = "COPY DIAGNOSTIC REPORT"; }, 1200); };
     btnLogic.onclick = () => { logicOn = !logicOn; btnLogic.textContent = logicOn ? "LOGIC: ON" : "LOGIC: OFF"; btnLogic.classList.toggle("active", logicOn); };
     btnClear.onclick = () => { chat.innerHTML = ""; chatTurns = new Array(); addLine("Benson", "Terminal buffer cleared."); };
-    btnExport.onclick = () => {
-      const a = document.createElement("a");
-      a.href = URL.createObjectURL(new Blob(new Array(chat.innerText), { type: "text/plain" }));
-      a.download = "benson-log.txt"; a.click();
-    };
+    btnExport.onclick = () => { const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob(new Array(chat.innerText), { type: "text/plain" })); a.download = "benson-log.txt"; a.click(); };
     const GLYPHS = new Array(
       { n: "SEED OF LIFE", s: '<circle cx="50" cy="50" r="44" fill="none" stroke="#38bdf8" stroke-width="2"/><circle cx="50" cy="50" r="15" fill="none" stroke="#2ee673" stroke-width="2"/><circle cx="50" cy="35" r="15" fill="none" stroke="#2ee673" stroke-width="2"/><circle cx="50" cy="65" r="15" fill="none" stroke="#2ee673" stroke-width="2"/>' },
       { n: "HARMONIC STAR", s: '<circle cx="50" cy="50" r="44" fill="none" stroke="#38bdf8" stroke-width="2"/><polygon points="50,10 85,70 15,70" fill="none" stroke="#2ee673" stroke-width="2.2"/><polygon points="50,90 85,30 15,30" fill="none" stroke="#22d3ee" stroke-width="2.2"/>' }
@@ -1565,27 +1703,14 @@
     async function callAiDirect(sys, messages, key) {
       if (key.startsWith("gsk_")) {
         const ep = "https:" + SLASH + SLASH + "api" + DOT + "groq" + DOT + "com" + SLASH + "openai" + SLASH + "v1" + SLASH + "chat" + SLASH + "completions";
-        const r = await fetch(ep, {
-          method: "POST",
-          headers: { "Content-Type": "application/json", "Authorization": "Bearer " + key },
-          body: JSON.stringify({ model: "allam-2-7b", messages: new Array({ role: "system", content: sys }).concat(messages) })
-        });
+        const r = await fetch(ep, { method: "POST", headers: { "Content-Type": "application/json", "Authorization": "Bearer " + key }, body: JSON.stringify({ model: "allam-2-7b", messages: new Array({ role: "system", content: sys }).concat(messages) }) });
         const d = await r.json(); if (d.error) throw new Error(d.error.message);
         const ch = firstOf(d.choices); return { text: stripEmojis((ch && ch.message && ch.message.content) || "") };
       }
-      const g = "googleapis" + DOT + "com";
-      const ep = "https:" + SLASH + SLASH + "generativelanguage" + DOT + g + SLASH + "v1beta" + SLASH + "models" + SLASH + "gemini-2.5-flash:generateContent?key=" + encodeURIComponent(key);
-      const r = await fetch(ep, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          system_instruction: { parts: new Array({ text: sys }) },
-          contents: messages.map((m) => ({ role: m.role === "assistant" ? "model" : "user", parts: new Array({ text: m.content }) }))
-        })
-      });
+      const g = "googleapis" + DOT + "com", ep = "https:" + SLASH + SLASH + "generativelanguage" + DOT + g + SLASH + "v1beta" + SLASH + "models" + SLASH + "gemini-2.5-flash:generateContent?key=" + encodeURIComponent(key);
+      const r = await fetch(ep, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ system_instruction: { parts: new Array({ text: sys }) }, contents: messages.map((m) => ({ role: m.role === "assistant" ? "model" : "user", parts: new Array({ text: m.content }) })) }) });
       const d = await r.json(); if (d.error) throw new Error(d.error.message);
-      const cand = firstOf(d.candidates), part = firstOf(cand && cand.content && cand.content.parts);
-      return { text: stripEmojis((part && part.text) || "") };
+      const cand = firstOf(d.candidates), part = firstOf(cand && cand.content && cand.content.parts); return { text: stripEmojis((part && part.text) || "") };
     }
     btnSpGen.onclick = async () => {
       const p = spPrompt.value.trim(), key = apiKey.value.trim(); if (!p || !key) return;
@@ -1596,12 +1721,12 @@
     form.onsubmit = async (e) => {
       e.preventDefault(); const q = input.value.trim(); if (!q) return; input.value = ""; addLine("You", q);
       const span = addLine("Benson", "Thinking..."), key = apiKey.value.trim();
-      if (!key) { span.textContent = "Local Console v5.2 active. Add an API key for live AI."; return; }
+      if (!key) { span.textContent = "Local Console v6.0 CLARITY active. Add an API key for live AI."; return; }
       try {
         const ql = q.toLowerCase();
         if (ql.includes("superphase") && (ql.includes("edit") || ql.includes("make") || ql.includes("build"))) {
           const res = await callAiDirect(SUPER_PROMPT, new Array({ role: "user", content: "CODE:\n" + spCode.value + "\nREQUEST:\n" + q }), key);
-          renderSuperphase(res.text); span.textContent = "Superphase updated and rendered live below."; return;
+          renderSuperphase(res.text); span.textContent = "Superphase updated and rendered live."; return;
         }
         chatTurns.push({ role: "user", content: q });
         const sys = logicOn ? BASE_PROMPT + " Break answer into 3 numbered logical steps." : BASE_PROMPT;
@@ -1609,7 +1734,7 @@
         chatTurns.push({ role: "assistant", content: res.text }); span.textContent = res.text; say(res.text);
       } catch (err) { span.textContent = "API Error: " + err.message; }
     };
-    addLine("Benson", "BENSON v5.2 CLOAKING CEPHALOPOD TERMINAL ONLINE. All subsystems verified.");
+    addLine("Benson", "BENSON v6.0 // CLARITY EDITION ONLINE. All subsystems verified.");
   </script>
 </body>
 </html>
