@@ -2897,14 +2897,37 @@
       };
     }
 
-    async function callGeminiDirect(sys, messages, key) {
-      gemReqsWindow.push(Date.now()); updateQuotaDisplays();
-      const g = "googleapis" + DOT + "com", ep = "https:" + SLASH + SLASH + "generativelanguage" + DOT + g + SLASH + "v1beta" + SLASH + "models" + SLASH + "gemini-2.5-flash:generateContent?key=" + encodeURIComponent(key);
-      const r = await fetch(ep, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ system_instruction: { parts: new Array({ text: sys }) }, contents: messages.map((m) => ({ role: m.role === "assistant" ? "model" : "user", parts: new Array({ text: m.content }) })) }) });
-      const d = await r.json(); if (d.error) throw new Error(d.error.message);
-      const cand = firstOf(d.candidates), part = firstOf(cand && cand.content && cand.content.parts);
-      return { text: stripEmojis((part && part.text) || ""), engine: "GEMINI" };
+        async function callGeminiDirect(sys, messages, key) {
+      gemReqsWindow.push(Date.now());
+      updateQuotaDisplays();
+      const g = "googleapis" + DOT + "com";
+      const ep = "https:" + SLASH + SLASH + "generativelanguage" + DOT + g
+        + SLASH + "v1beta" + SLASH + "models" + SLASH
+        + "gemini-3.5-flash-lite:generateContent";
+      const r = await fetch(ep, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "x-goog-api-key": key
+        },
+        body: JSON.stringify({
+          system_instruction: { parts: new Array({ text: sys }) },
+          contents: messages.map((m) => ({
+            role: m.role === "assistant" ? "model" : "user",
+            parts: new Array({ text: m.content })
+          }))
+        })
+      });
+      const d = await r.json();
+      if (d.error) throw new Error(d.error.message);
+      const cand = firstOf(d.candidates);
+      const part = firstOf(cand && cand.content && cand.content.parts);
+      return {
+        text: stripEmojis((part && part.text) || ""),
+        engine: "GEMINI"
+      };
     }
+
     async function callSmartAi(sys, messages) {
       if (aiPaused) throw new Error("AI is PAUSED (0 credits used). Click AI: PAUSED to resume.");
       const gk = groqEnabled ? groqKeyInput.value.trim() : "", mk = geminiEnabled ? geminiKeyInput.value.trim() : "";
