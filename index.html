@@ -2868,14 +2868,35 @@
     function renderGlyph() { const it = GLYPHS[glyphIdx % GLYPHS.length]; mysticGlyph.innerHTML = it.s; glyphName.textContent = it.n; }
     renderGlyph(); glyphWrap.onclick = () => { glyphIdx++; renderGlyph(); }; setInterval(() => { glyphIdx++; renderGlyph(); }, 5000);
 
-    async function callGroqDirect(sys, messages, key) {
-      const ep = "https:" + SLASH + SLASH + "api" + DOT + "groq" + DOT + "com" + SLASH + "openai" + SLASH + "v1" + SLASH + "chat" + SLASH + "completions";
-      const r = await fetch(ep, { method: "POST", headers: { "Content-Type": "application/json", "Authorization": "Bearer " + key }, body: JSON.stringify({ model: "allam-2-7b", messages: new Array({ role: "system", content: sys }).concat(messages) }) });
-      const remR = r.headers.get("x-ratelimit-remaining-requests"), rstR = r.headers.get("x-ratelimit-reset-requests");
-      if (remR !== null) { groqQuotaText = remR + " REQS LEFT" + (rstR ? " (RST " + rstR + ")" : ""); updateQuotaDisplays(); }
-      const d = await r.json(); if (d.error) throw new Error(d.error.message);
-      const ch = firstOf(d.choices); return { text: stripEmojis((ch && ch.message && ch.message.content) || ""), engine: "GROQ" };
+        async function callGroqDirect(sys, messages, key) {
+      const ep = "https:" + SLASH + SLASH + "api" + DOT + "groq" + DOT + "com"
+        + SLASH + "openai" + SLASH + "v1" + SLASH + "chat" + SLASH + "completions";
+      const r = await fetch(ep, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "Authorization": "Bearer " + key
+        },
+        body: JSON.stringify({
+          model: "llama-3.3-70b-versatile",
+          messages: new Array({ role: "system", content: sys }).concat(messages)
+        })
+      });
+      const remR = r.headers.get("x-ratelimit-remaining-requests");
+      const rstR = r.headers.get("x-ratelimit-reset-requests");
+      if (remR !== null) {
+        groqQuotaText = remR + " REQS LEFT" + (rstR ? " (RST " + rstR + ")" : "");
+        updateQuotaDisplays();
+      }
+      const d = await r.json();
+      if (d.error) throw new Error(d.error.message);
+      const ch = firstOf(d.choices);
+      return {
+        text: stripEmojis((ch && ch.message && ch.message.content) || ""),
+        engine: "GROQ"
+      };
     }
+
     async function callGeminiDirect(sys, messages, key) {
       gemReqsWindow.push(Date.now()); updateQuotaDisplays();
       const g = "googleapis" + DOT + "com", ep = "https:" + SLASH + SLASH + "generativelanguage" + DOT + g + SLASH + "v1beta" + SLASH + "models" + SLASH + "gemini-2.5-flash:generateContent?key=" + encodeURIComponent(key);
